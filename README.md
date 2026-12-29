@@ -1,5 +1,5 @@
-# MUTI SCM Motorcycle Price Manager — V9 Cloud / Vercel Edition
-Read START_HERE.txt first for V7 and V8 upgrades, batch editing and backups.
+# MUTI SCM Motorcycle Price Manager — V10 Cloud / Vercel Edition
+Read START_HERE.txt first for V7–V9 upgrades, batch editing and backups.
 
 ## What is included
 

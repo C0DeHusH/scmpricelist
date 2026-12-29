@@ -1,13 +1,30 @@
-MUTI  |  MC PRICE MANAGER V9
+MUTI  |  MC PRICE MANAGER V10
 Mindanao and Luzon
 
-UPGRADING V7 OR V8
+V10 QUICK GUIDE
+Choose your region and brand in the sidebar. On phones, use the list next
+to the region buttons. Brand counts refer to active models.
+- Search by LP code, model, model code, promo or remarks. Multiple models
+  can share an LP code. Confirm model and variant before saving.
+- Select highlighted replaces the selection with visible price changes
+  (yellow) and new models (green). Use the colored filters for one type,
+  then click the same filter again to clear it. Filtering drops hidden rows.
+- Choose Edit selected. Prices & LP code shows the current calculation.
+  A revised LP code appears beneath the old code when it changes.
+  Use Other inputs for support and fees, or Model & promo for text fields.
+- Choose Highlight in the top dropdown and apply to all selected rows,
+  or change each row separately. Automatic follows the existing comparison
+  baseline. Price change, New model and No highlight override it.
+- Review changes before saving. Print & PDF opens the print controls.
+- Rev in the header counts saved catalog changes, not software releases.
+
+UPGRADING V7, V8 OR V9
 Keep the existing database. Back it up before deployment. Deploy this project
 to your private Vercel project with the same PostgreSQL database and environment
 variables. The app adds the required archive tables at startup. Do not run import_local.py
 for this upgrade. Retire older deployments that can still write to this database.
 For a local upgrade, stop the previous version first and copy its local-prices.sqlite3 into the
-new folder before opening V9. Keep the original file as a separate backup.
+new folder before opening V10. Keep the original file as a separate backup.
 
 FIRST LOCAL RUN ON WINDOWS
 Extract the ZIP. Install Python 3.12 with Python on PATH. In the extracted

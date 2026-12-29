@@ -110,7 +110,8 @@ def process(store,action,obj):
         for row in rows:
             try:
                 validate_row(row)
-                results.append(dict(values=price(row,obj['rates'])))
+                values=price(row,obj['rates'])
+                results.append(dict(values=values,mark=highlight(row,values)))
             except (ValueError,ArithmeticError,SyntaxError) as e:
                 results.append(dict(error=str(e)))
         return results
@@ -161,7 +162,8 @@ def process(store,action,obj):
             return store.snapshot(c,state,version,label.strip(),True)
         if action=='review':
             g=group_update(group_at(data,obj['index']),obj['group'])
-            return dict(values=validate_group(g),stats=print_stats(g))
+            values=validate_group(g)
+            return dict(values=values,stats=print_stats(g),marks=[highlight(r,v) for r,v in zip(g['rows'],values)])
         before=copy.deepcopy(state)
         description={'logos':'Logo change','baseline':'New comparison','save-settings':'Factorial settings','restore':'Full restore'}.get(action,'List change')
         if action=='restore':
