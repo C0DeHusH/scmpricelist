@@ -35,3 +35,9 @@ See README.md for cloud setup and workbook details.
 Select Price history to compare earlier and updated amounts by model.
 Expand Installments to check the effect of either downpayment change.
 Tracking starts with this release. Clearing the archive keeps the change log.
+
+Printing on long bond paper
+Choose 13 by 8.5 inches in landscape orientation and Actual size (100%).
+The PDF provides 0.25-inch margins. If the printer requires more clearance,
+choose Fit to printable area. Use automatic page limits to keep the larger
+type. A manually reduced page limit may shrink the text.

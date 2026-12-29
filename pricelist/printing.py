@@ -10,9 +10,12 @@ widths=json.loads((base/'metrics.json').read_text())
 FACTORIAL=json.loads((base/'factorial.json').read_text())
 logo_sizes=json.loads((base/'logo_sizes.json').read_text())
 W,H=936,612
-M=24
+M=18  # Quarter-inch print margins at 72 points per inch.
 TABLE=W-2*M
-BOTTOM=568
+BOTTOM=H-M-15
+INK=".02 .065 .115"
+DP_INK=".015 .21 .38"
+ROW_HEIGHTS=(29.5,29,28.5,28,27.5,27,26.5,26,25.5,25.2)
 navy='0.045 0.13 0.24'
 blue='0.02 0.32 0.55'
 gray='0.16 0.25 0.36'
@@ -72,10 +75,10 @@ class Page:
             self.image(name,x,y,48,39)
     def footer(self,n,total):
         # Leave the page number clear of the table and logo area.
-        self.txt(M,590,f'Page {n} of {total}',8.5,1,gray,TABLE,'center')
+        self.txt(M,H-M-3,f'Page {n} of {total}',8.5,1,gray,TABLE,'center')
 
 # Dedicated Model/Code, Remarks and Promo Period columns.
-COLS=[152,83,83,44,55,55,55,55,47]+[37]*7
+COLS=[152,68,65,45,58,58,54,54,52]+[42]*7
 assert sum(COLS)==TABLE
 X=[M+sum(COLS[:i]) for i in range(len(COLS)+1)]
 
@@ -100,8 +103,8 @@ def layout_for(g,num,notes):
     lines=wrap(notes,TABLE-left-right-190,8.2)
     if len(lines)>12:raise ValueError('Shorten the print notes to 12 lines')
     return dict(date_x=W-M-right-166,images=images,lines=lines,x=M+left,bottom=bottom,
-                start=49+max(48,len(lines)*9.8),
-                end=535 if bottom else 573)
+                start=M+33+max(39,len(lines)*9.8),
+                end=H-M-44 if bottom else BOTTOM)
 
 def highlight(row,values):
     choice=row.get('highlight','auto')
@@ -114,10 +117,10 @@ def date_block(page,layout,iso,region):
     x=layout['date_x']
     page.rect(x,M,166,39,'.925 .952 .985')
     page.rect(x,M,3,39,gold)
-    page.txt(x+10,37,region.upper()+'   /   EFFECTIVE DATE',8,1,blue,149)
-    page.txt(x+10,55,date.fromisoformat(iso).strftime('%d %B %Y'),13,1,navy,149)
+    page.txt(x+10,M+13,region.upper()+'   /   EFFECTIVE DATE',8,1,blue,149)
+    page.txt(x+10,M+31,date.fromisoformat(iso).strftime('%d %B %Y'),13,1,navy,149)
 
-def plan_pages(g,scale=1.0,combine=False):
+def plan_pages(g,scale=1.0,combine=False,row_height=ROW_HEIGHTS[0],prepared=None):
     pages=[];chunk=[];alternate=False
     both='\n'.join(dict.fromkeys((g['notes']+'\n'+g.get('extra','')).splitlines()))
     def begin():
@@ -130,16 +133,22 @@ def plan_pages(g,scale=1.0,combine=False):
         if row.get('omit') or row.get('inactive'):continue
         if not chunk:
             layout=begin();y=layout['start']
-        model_size=9 if width(row['model'],9.6*scale,1)>COLS[0]-9 else 9.6
-        model_lines=[(s,1,navy,model_size) for s in wrap(row['model'],COLS[0]-9,model_size*scale,1)]
-        code_size=8 if len(row['code'])>44 else 8.5
-        model_lines.extend((s,0,gray,code_size) for s in wrap(row['code'],COLS[0]-9,code_size*scale))
-        values=price(row,g['rates'])
-        mark=highlight(row,values)
-        remarks=wrap(row['remarks'],COLS[1]-9,8.5*scale)
-        if mark!='none':remarks.insert(0,'NEW MODEL' if mark=='new' else 'PRICE CHANGE')
-        promos=wrap(row.get('promo',''),COLS[2]-9,8.5*scale)
-        height=max(24.5,4+10*max(len(model_lines),len(remarks),len(promos)))*scale
+        if prepared is not None and id(row) in prepared:
+            model_lines,remarks,promos,values,height,mark=prepared[id(row)]
+        else:
+            model_size=9 if width(row['model'],9.6*scale,1)>COLS[0]-9 else 9.6
+            model_lines=[(s,1,navy,model_size) for s in wrap(row['model'],COLS[0]-9,model_size*scale,1)]
+            code_size=8 if len(row['code'])>44 else 8.5
+            model_lines.extend((s,0,gray,code_size) for s in wrap(row['code'],COLS[0]-9,code_size*scale))
+            values=price(row,g['rates'])
+            mark=highlight(row,values)
+            remarks=wrap(row['remarks'],COLS[1]-9,8.5*scale)
+            if mark!='none':remarks.insert(0,'NEW MODEL' if mark=='new' else 'PRICE CHANGE')
+            promos=wrap(row.get('promo',''),COLS[2]-9,8.5*scale)
+            height=4+10*max(len(model_lines),len(remarks),len(promos))
+            if prepared is not None:
+                prepared[id(row)]=(model_lines,remarks,promos,values,height,mark)
+        height=max(row_height,height)*scale
         if y+height>layout['end'] and chunk:
             finish();chunk=[];layout=begin();y=layout['start']
         if height>layout['end']-layout['start']:raise ValueError('Shorten model, remarks or promo period text')
@@ -149,18 +158,28 @@ def plan_pages(g,scale=1.0,combine=False):
     return pages
 
 def print_plan(g):
-    pages=plan_pages(g);limit=g.get('page_limit',0)
+    # Choose the roomiest rows that keep the minimum page count. Cache only
+    # for this layout pass, since edited prices and factors can change wrapping.
+    prepared={}
+    compact=plan_pages(g,row_height=ROW_HEIGHTS[-1],prepared=prepared)
+    pages=compact
+    for height in ROW_HEIGHTS[:-1]:
+        candidate=plan_pages(g,row_height=height,prepared=prepared)
+        if len(candidate)<=len(compact):
+            pages=candidate
+            break
+    limit=g.get('page_limit',0)
     if not limit or len(pages)<=limit:return pages,1.0
     # First try natural-size packing without forced source-page breaks.
-    pages=plan_pages(g,combine=True)
+    pages=plan_pages(g,combine=True,row_height=ROW_HEIGHTS[-1],prepared=prepared)
     if len(pages)<=limit:return pages,1.0
     lo,hi=.05,1.0
-    if len(plan_pages(g,lo,True))>limit:raise ValueError('Increase the page limit to fit all models')
+    if len(plan_pages(g,lo,True,ROW_HEIGHTS[-1]))>limit:raise ValueError('Increase the page limit to fit all models')
     for _ in range(18):
         mid=(lo+hi)/2
-        if len(plan_pages(g,mid,True))<=limit:lo=mid
+        if len(plan_pages(g,mid,True,ROW_HEIGHTS[-1]))<=limit:lo=mid
         else:hi=mid
-    return plan_pages(g,lo,True),lo
+    return plan_pages(g,lo,True,ROW_HEIGHTS[-1]),lo
 
 def print_stats(g):
     pages,scale=print_plan(g)
@@ -176,28 +195,28 @@ def price_pages(g):
         date_block(p,layout,g['date'],g['region'])
         for j,line in enumerate(layout['lines']):
             title=line.upper().startswith(('PRICE LIST FOR','REBATE '))
-            p.txt(layout['x'],25+j*9.8,line,8.2,int(title),blue if title else navy,layout['date_x']-layout['x']-8)
+            p.txt(layout['x'],M+7+j*9.8,line,8.2,int(title),blue if title else navy,layout['date_x']-layout['x']-8)
         y=layout['start']
         def cell(j,baseline,val,b=0,col=navy,size=9,align='right'):
             p.txt(X[j]+3,baseline,val,size,b,col,COLS[j]-6,align)
         p.rect(M,y-28,TABLE,2,gold)
         p.rect(M,y-26,TABLE,26,navy)
-        p.rect(X[8],y-26,COLS[8],26,navy)
+        p.rect(X[8],y-26,COLS[8],26,DP_INK)
         p.rect(X[9],y-26,W-M-X[9],26,blue)
         cell(0,y-15,g['brand'].upper(),1,gold,10.6,'left')
         cell(0,y-4,'Model / Code',1,white,8,'left')
         for j,title in enumerate(['Model / Code','Remarks','Promo Period','LP','Debit Card','Credit Card','COD','LCP','DP']):
             if j==0:continue
-            cell(j,y-9,title,1,white,9,'left' if j<3 else 'center')
+            cell(j,y-9,title,1,white,10.5 if j in (6,7,8) else 9.5,'left' if j<3 else 'center')
         p.txt(X[9],y-16,'MONTHLY INSTALLMENTS (MONTHS)',8.6,1,white,W-M-X[9],'center')
-        for j,t in enumerate(terms,9):cell(j,y-4,str(t),1,white,9.1,'center')
+        for j,t in enumerate(terms,9):cell(j,y-4,str(t),1,white,9.8,'center')
         for n,(lines,remarks,promos,v,h,mark) in enumerate(chunk):
             if mark!='none':
                 p.rect(M,y,TABLE,h,'.82 .96 .88' if mark=='new' else '1 .93 .66')
                 p.rect(M,y,2,h,'0 .45 .25' if mark=='new' else '.82 .45 0')
             elif n%2:p.rect(M,y,TABLE,h,stripe)
             p.rect(X[8],y,COLS[8],h,stripe if n%2 else white)
-            for x in X[1:3]:p.rect(x,y,.4,h,rule)
+            for x in X[1:-1]:p.rect(x,y,.45,h,rule)
             mid=y+h/2
             def body_cell(j,offset,val,b=0,col=navy,size=9,align='right'):
                 cell(j,mid+offset*scale,val,b,col,size*scale,align)
@@ -208,13 +227,21 @@ def price_pages(g):
                     special=col==1 and j==0 and mark!='none'
                     ink=('0 .32 .18' if mark=='new' else '.48 .23 0') if special else blue if col==1 else gray
                     body_cell(col,3+(j-(len(arr)-1)/2)*10,line,int(special),ink,8 if special else 8.5,'left')
-            for j,value in enumerate(v[1:6],3):body_cell(j,3,value,int(j in (3,6,7)),blue if j==3 else navy,9.6 if j in (6,7) else 9.2)
+            # Align all four price columns on one baseline. Keep the internal LP code separate.
+            body_cell(3,3.6,v[1],1,blue,9.5,'center')
+            for j,value in enumerate(v[2:6],4):
+                body_cell(j,3.8,value,1,INK,12 if j in (6,7) else 11.5)
             if v[5] is None:
                 p.txt(X[8],mid+3*scale,'No installment offer',9*scale,1,gray,W-M-X[8],'center')
             else:
                 p.rect(X[8],mid,W-M-X[8],.4*scale,rule)
-                for j,value in enumerate(v[6:]):
-                    body_cell(8+j%8,-3 if j<8 else 9,value,int(j%8==0),navy if j%8 else blue,9.45 if j%8 else 9.8)
+                # Two aligned payment lines with sufficient clearance for bold numerals.
+                pitch=min(14.75,h/(2*scale))
+                dp_size=min(12.5,pitch-.95)
+                for start,center in ((6,-pitch/2),(14,pitch/2)):
+                    body_cell(8,center+dp_size*.34,v[start],1,DP_INK,dp_size)
+                    for column,amount in enumerate(v[start+1:start+8],9):
+                        body_cell(column,center+3.65,amount,1,INK,10.7)
             y+=h
             if n+1<len(chunk):p.rect(M,y-.4*scale,TABLE,.4*scale,rule)
         result.append(p)
@@ -227,11 +254,11 @@ def factorial_page(groups,include_notes=False,decimals=9,region='Mindanao',logos
     p.logos(layout)
     p.bottom_logos=layout['bottom']
     date_block(p,layout,info['date'],region)
-    p.txt(layout['x'],39,'FACTORIAL',15,1,navy)
-    p.txt(layout['x'],55,'FACTORS BY TERM (MONTHS)',9,1,blue)
-    columns=[174]+[102]*7
+    p.txt(layout['x'],M+15,'FACTORIAL',15,1,navy)
+    p.txt(layout['x'],M+31,'FACTORS BY TERM (MONTHS)',9,1,blue)
+    columns=[TABLE-7*104]+[104]*7
     x=[M+sum(columns[:i]) for i in range(8)]
-    y=76
+    y=M+52
     p.rect(M,y-3,TABLE,3,gold)
     p.rect(M,y,TABLE,28,navy)
     for j,title in enumerate(['Brand']+list(map(str,terms))):
@@ -240,7 +267,7 @@ def factorial_page(groups,include_notes=False,decimals=9,region='Mindanao',logos
     for i,row in enumerate(info['rows']):
         if i%2==0:p.rect(M,y,TABLE,30,stripe)
         for j,val in enumerate([row['label']]+row['rates']):
-            p.txt(x[j]+7,y+19,val,10,1 if j==0 else 0,navy,columns[j]-14,'left' if j==0 else 'center')
+            p.txt(x[j]+7,y+19,val,11.5,1,INK,columns[j]-14,'left' if j==0 else 'center')
         y+=30
         p.rect(M,y-.5,TABLE,.5,rule)
     if include_notes:
