@@ -1,8 +1,9 @@
-# MUTI SCM Motorcycle Price Manager — V7 Cloud / Vercel Edition
+# MUTI SCM Motorcycle Price Manager — V8 Cloud / Vercel Edition
+Read START_HERE.txt first for V7 upgrades, batch editing and backups.
 
 ## What is included
 
-This is a complete Python FastAPI project converted from the supplied V6 ZIP.
+This is a complete Python FastAPI project upgraded from the supplied V7 ZIP.
 It has the required Vercel entrypoint `app.py`, root route `/`, dependency
 manifest, Python version and FastAPI project configuration. The original 14
 regional brand lists (143 Mindanao models and 108 Luzon models), source LP

@@ -35,6 +35,7 @@ def validate_row(row):
     require(isinstance(row.get('f'),list) and len(row['f'])==7 and all(text(f,180) for f in row['f']),'Enter seven valid formulas.')
     require(type(row.get('cash')) is bool and type(row.get('nearest')) is bool,'Invalid installment options.')
     require(row.get('highlight','auto') in ('auto','changed','new','none'),'Invalid highlight selection.')
+    require(type(row.get('inactive',False)) is bool,'Invalid model status.')
     require(type(row.get('omit',False)) is bool,'Invalid print inclusion.')
 
 def validate_group(group):
@@ -95,8 +96,8 @@ def group_update(old,new):
             row['created_in_app']=True
     return new
 
-WRITES={'save','save-settings','logos','baseline'}
-ACTIONS=WRITES|{'load','preview','plan','pdf','history','legacy','backup'}
+WRITES={'snapshot','restore','save','save-settings','logos','baseline'}
+ACTIONS=WRITES|{'review','versions','retrieve','edition','load','preview','plan','pdf','history','legacy','backup'}
 
 def process(store,action,obj):
     if obj is None:obj={}
@@ -123,14 +124,31 @@ def process(store,action,obj):
     with store.transaction(write=action in WRITES) as c:
         state,version=store.read_state(c,write=action in WRITES)
         data=state['groups']
+        if action=='versions':return store.versions(c)
+        if action in ('retrieve','edition'):
+            saved=store.retrieve(c,obj['id'])
+            if action=='retrieve':return saved
+            return pdf(saved['groups'],include_factorial=True,region_settings=saved['settings'])
         if action=='history':return store.history(c,group_at(data,obj['index']))
         if action=='legacy':return store.archived_pdf(c,group_at(data,obj['index']),obj['id'])
         if action=='backup':return state
         if action=='load':return response(state,version)
         if obj.get('version')!=version:
             raise ConflictError('Prices changed in another session. Refresh the page before editing.')
+        if action=='snapshot':
+            label=obj.get('label','')
+            require(text(label,100) and label.strip(),'Enter a backup name.')
+            return store.snapshot(c,state,version,label.strip(),True)
+        if action=='review':
+            g=group_update(group_at(data,obj['index']),obj['group'])
+            return dict(values=validate_group(g),stats=print_stats(g))
         before=copy.deepcopy(state)
-        if action=='logos':
+        description={'logos':'Logo change','baseline':'New comparison','save-settings':'Factorial settings','restore':'Full restore'}.get(action,'List change')
+        if action=='restore':
+            state=store.retrieve(c,obj['id'])
+            data=state['groups']
+            require([(g['region'],g['brand']) for g in data]==[(g['region'],g['brand']) for g in before['groups']],'Backup lists differ.')
+        elif action=='logos':
             require(obj['region'] in REGIONS and isinstance(obj['lists'],dict),'Invalid logo request.')
             for key,logos in obj['lists'].items():
                 g=group_at(data,int(key));require(g['region']==obj['region'],'Region mismatch.')
@@ -142,16 +160,19 @@ def process(store,action,obj):
                 row['highlight']='auto'
         elif action=='save':
             i=obj['index'];old=group_at(data,i);data[i]=group_update(old,obj['group'])
+            changes=sum(a!=b for a,b in zip(old['rows'],data[i]['rows']))+len(data[i]['rows'])-len(old['rows'])
+            description=old['region']+' · '+old['brand']+' · '+(str(changes)+' model(s) updated' if changes else 'List settings')
         elif action=='save-settings':
             require(obj.get('region') in REGIONS,'Unknown region.')
             state['settings'][obj['region']]=obj['settings']
         else:raise ValueError('Unknown operation.')
         if state==before:return response(state,version)
         out=response(state,version+1)
+        store.snapshot(c,before,version,"Before "+description)
         # All history PDFs and the new version are committed atomically.
         for last,updated in zip(before['groups'],data):
             if last!=updated:
-                note={'logos':'Logo placement updated','baseline':'New comparison started'}.get(action,history.reason(last,updated))
+                note={'restore':'Full restore','save':description,'logos':'Logo placement updated','baseline':'New comparison started'}.get(action,history.reason(last,updated))
                 meta,document=history.snapshot(last,note)
                 store.archive(c,last,meta,document)
         store.save_state(c,state,version+1)

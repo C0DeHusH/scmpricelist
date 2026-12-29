@@ -127,7 +127,7 @@ def plan_pages(g,scale=1.0,combine=False):
     for row in g['rows']:
         if row.get('section') and not combine and g.get('extra'):
             finish();chunk=[];alternate=True
-        if row.get('omit'):continue
+        if row.get('omit') or row.get('inactive'):continue
         if not chunk:
             layout=begin();y=layout['start']
         model_lines=[(s,1,navy,9) for s in wrap(row['model'],COLS[0]-9,9*scale,1)]

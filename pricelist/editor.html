@@ -5,20 +5,21 @@
 select{font:inherit;border:1px solid #becddd;background:white;color:#163455;padding:9px;border-radius:6px;max-width:100%}.logoRow{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:10px;margin:6px 0}.logoRow select{width:100%}#viewer{width:min(97vw,1500px);max-width:97vw;height:94vh}#viewer iframe{display:block;width:100%;height:calc(94vh - 135px);border:0;background:#e1e8f0}#viewer a{color:#155394}#printbar{margin:14px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}#viewer .bar{padding:10px 16px}#viewer footer{padding:9px 16px}#viewer[open]{display:flex;flex-direction:column}#viewer iframe{flex:1 1 auto}#logoPages{max-height:230px;overflow:auto}
 #body tr.changed td,.changedTag{background:#ffedaa;color:#674000}#body tr.new td,.newTag{background:#d1f6e1;color:#075335}.tags{padding:4px 8px;border-radius:4px;font-weight:600;font-size:12px}.brandLogo{padding:10px 0;border-bottom:1px solid #dbe4ee}.brandLogo summary{cursor:pointer;font-weight:600}.brandLogo .logoRow{background:#f4f8fc;padding:6px}#marksBar{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
 #dateBar{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#e7eff9;border-left:4px solid #efb22c;margin-bottom:14px;border-radius:6px;flex-wrap:wrap}#dateBar label{color:#1b4578}#dateBar input{margin-left:8px;padding:7px 10px;font-weight:600}#archiveDlg{width:min(960px,95vw)}#archiveDlg td{text-align:left;white-space:normal}#archiveDlg th{text-align:left}#archiveDlg td:last-child{white-space:nowrap}#archiveDlg small{display:block;padding:14px 20px}#archiveDlg .scroll{max-height:60vh}.effectiveEdit{background:#edf4fc;padding:10px;border-radius:8px;margin:10px 0;display:flex;align-items:center;gap:12px}
+header{padding:13px 3%;gap:9px}header span{font-size:19px;font-weight:600}main{width:94%;margin:18px auto}.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tools input[type=date]{display:inline;width:auto}button{padding:9px 12px}button:disabled{cursor:default;opacity:.45}.regionbar{margin-bottom:10px;padding-bottom:10px}nav button:not(.on){background:transparent;border-color:transparent}nav button:hover{border-color:#abc}main>.bar{margin:17px 0}#actions{background:white;padding:11px 15px;border-bottom:1px solid #dde6ef}#actions small{margin-left:6px}#work{width:min(1320px,96vw)}#workContent{padding:20px}#work .scroll{max-height:51vh}#sheet input{width:170px}#sheet input[type=number]{width:104px;text-align:right}#sheet td{padding:6px}#sheet td:first-child,#sheet th:first-child{position:sticky;left:0;min-width:185px;background:#f1f6fc;z-index:1}#sheet th:first-child{z-index:3}th{z-index:2}input[type=checkbox]{width:16px;height:16px;accent-color:#1457a4;vertical-align:middle}#body td:first-child,#pricePanel th:first-child{width:38px;padding-right:0}#body td:nth-child(2),#pricePanel th:nth-child(2){text-align:left;min-width:190px;max-width:300px;white-space:normal}#body tr:has(:checked) td{background:#dcecff;color:#123865}#body td:last-child{position:sticky;right:0;background:white}#body td:nth-child(6){color:inherit;font-weight:400}#body td:nth-child(7){color:#1457a4}#pricePanel .scroll{max-height:65vh}#printbar,#dateBar,#marksBar{margin:7px 0}#dateBar{padding:6px 12px}#options{padding:10px 0}#options summary{cursor:pointer;font-weight:600;color:#235890}#actions button.on{background:#123965}#workContent p{line-height:1.55}#version{color:#ffda78}#pricePanel th{background:#e5edf6}#pricePanel td{font-size:13px}#pricePanel td:nth-child(2){font-size:14px}
 </style>
-<header><img id=mutiLogo class=logo alt="MUTI"><img id=hondaLogo class=logo alt="Hondasoc"><span>Motorcycle Pricing · Cloud</span><button class=right onclick="downloadPDF(-1,'Both')">Both regions PDF</button><button id=allPDF onclick="downloadPDF(-1)">Region PDF</button><button class=yellow id=downloadSelected onclick="downloadPDF(idx)">Download list PDF</button><button onclick="signOut()">Sign out</button></header>
+<header><img id=mutiLogo class=logo alt="MUTI"><img id=hondaLogo class=logo alt="Hondasoc"><span>MC Price Manager <small id=version></small></span><button class="right yellow" onclick="saveCopy()">Save to Archive</button><button onclick="backups()">Backups</button><button onclick="signOut()">Sign out</button></header>
 <main><div class=regionbar id=regions></div><nav id=tabs></nav><div class=bar><div><h1 id=title></h1><small id=summary></small></div><input class=right id=find type=search placeholder="Search model, code or promo" oninput="render()"><button id=settingsBtn onclick="settings()">List settings</button><button id=addBtn class=on onclick="edit(-1)">+ Add model</button></div>
-<div id=printbar><label for=scope>Print selection</label><select id=scope></select><button class=on onclick="showFile()">Preview PDF</button><button onclick="showFile(true)">Print…</button><small id=limitInfo></small></div>
+<div id=printbar><label for=scope>Print selection</label><select id=scope></select><button class=on onclick="showFile()">Preview PDF</button><button onclick="showFile(true)">Print…</button><button id=downloadSelected onclick="downloadScope()">Download PDF</button><small id=limitInfo></small></div>
 <div id=dateBar><label>Brand effective date <input type=date id=brandDate></label><button class=on onclick="saveDate()">Apply date</button><small id=dateScope></small><button class=right onclick="openHistory()">Legacy · Price history</button></div>
-<div id=marksBar><button onclick="brandLogos()">Logos by brand</button><span class="tags changedTag" id=changeCount></span><span class="tags newTag" id=newCount></span><label><input type=checkbox id=onlyMarks onchange="render()"> Show highlighted only</label><button class="right compact" onclick="resetMarks()">Start new comparison</button></div>
-<div class=card id=pricePanel><div class=scroll><table><thead><tr><th>Model / Code</th><th class=remarks>Remarks</th><th class=promo>Promo Period</th><th id=srpHead>SRP</th><th id=supportHead>Support</th><th>LP code</th><th>Debit card</th><th>Credit card</th><th>COD</th><th>LCP</th><th>DP 1</th><th>DP 2</th><th></th></tr></thead><tbody id=body></tbody></table></div><footer><span id=count></span><span id=status></span><span class=right>Landscape 13 × 8.5 in · Internal columns excluded from PDF</span></footer></div>
+<details id=options><summary>Highlights, comparisons and logos</summary><div id=marksBar><button onclick="brandLogos()">Logos by brand</button><span class="tags changedTag" id=changeCount></span><span class="tags newTag" id=newCount></span><label><input type=checkbox id=onlyMarks onchange="render()"> Show highlighted only</label><button class="right compact" onclick="resetMarks()">Start new comparison</button></div>
+</details><div class=card id=pricePanel><div class=tools id=actions><button id=active onclick="toggleView(false)"></button><button id=inactive onclick="toggleView(true)"></button><small id=selected></small><button class="right on" id=editMany onclick="startBulk()">Edit selected</button><button id=switchMany onclick="changeStatus()"></button></div><div class=scroll><table><thead><tr><th><input id=allRows type=checkbox aria-label="Select all visible models" onchange="selectAll(this.checked)"></th><th>Model / Code</th><th class=remarks>Remarks</th><th class=promo>Promo Period</th><th id=srpHead>SRP</th><th id=supportHead>Support</th><th>LP code</th><th>Debit card</th><th>Credit card</th><th>COD</th><th>LCP</th><th>DP 1</th><th>DP 2</th><th></th></tr></thead><tbody id=body></tbody></table></div><footer><span id=count></span><span id=status></span><span class=right>Landscape 13 × 8.5 in · Internal columns excluded from PDF</span></footer></div>
 <div id=factorPanel class=card hidden><div class=factor-actions><label>Decimal places <select id=factorDecimals></select></label><label><input id=includeFactorNotes type=checkbox> Include original terms and conditions</label><button onclick="saveFactor()" class=on>Save display settings</button><div id=factorLogos></div><span id=factorStatus></span></div><div class=scroll><table class=factor-table><thead><tr id=factorHead></tr></thead><tbody id=factorBody></tbody></table></div><div class=factor-note>Decimal places affect the Factorial display and PDF only. Calculations continue using full-precision factors. Original notes from columns A and E are excluded unless enabled.<ul id=factorNotes></ul></div></div>
 <div id=auditPanel class=card hidden><div class=factor-note><b>ADMIT WRONG</b> · 1=A, 2=D, 3=M, 4=I, 5=T, 6=W, 7=R, 8=O, 9=N, 0=G. The workbook inserts C before the last 3 digits for 5- and 6-digit LP values and suppresses a final GG. This audit is for internal review only.</div><div class=scroll><table><thead><tr><th>Brand</th><th>Model / Code</th><th>Source LP</th><th>Source code</th><th>Current LP</th><th>Current code</th><th>Audit</th></tr></thead><tbody id=auditBody></tbody></table></div></div>
-<p id=priceHint><small>Search filters the screen only. Exclude a model from print in Edit. Set the brand’s page limit in List settings.</small></p></main>
+<p id=priceHint><small>Select all applies to visible rows. Search does not limit PDF output. Exclude a model from print in Edit. Set the brand’s page limit in List settings.</small></p></main>
 <dialog id=box><div class=bar><h2 id=heading></h2><button class=right onclick="$('box').close()">Close</button></div><div class=inner id=fields></div><footer><span id=error class=error></span><button class=right onclick="$('box').close()">Cancel</button><button id=save class=on onclick="commit()">Save changes</button></footer></dialog>
-<dialog id=archiveDlg><div class=bar><h2 id=archiveTitle></h2><button class=right onclick="$('archiveDlg').close()">Close</button></div><small>Earlier versions are read-only. Times are Philippine time. Preview a version to print or download its PDF.</small><div style="padding:12px 16px;display:flex;gap:14px;flex-wrap:wrap;align-items:center"><b>Original previous edition</b><a href="/previous-pdf/Mindanao" target="_blank" rel="noopener">Mindanao PDF</a><a href="/previous-pdf/Luzon" target="_blank" rel="noopener">Luzon PDF</a><a href="/previous-pdf/Both" target="_blank" rel="noopener">Both regions PDF</a><button onclick="backupData()">Export current data (private JSON)</button></div><div class=scroll><table><thead><tr><th>Archived</th><th>Effective date</th><th>Models</th><th>Reason for replacement</th><th></th></tr></thead><tbody id=archiveRows></tbody></table></div><small>The original Version 5 PDFs are in the Legacy folder. Back up that folder together with prices.json.</small></dialog>
+<dialog id=archiveDlg><div class=bar><h2 id=archiveTitle></h2><button class=right onclick="$('archiveDlg').close()">Close</button></div><small>Earlier versions are read-only. Times are Philippine time. Preview a version to print or download its PDF.</small><div style="padding:12px 16px;display:flex;gap:14px;flex-wrap:wrap;align-items:center"><b>Original previous edition</b><a href="/previous-pdf/Mindanao" target="_blank" rel="noopener">Mindanao PDF</a><a href="/previous-pdf/Luzon" target="_blank" rel="noopener">Luzon PDF</a><a href="/previous-pdf/Both" target="_blank" rel="noopener">Both regions PDF</a><button onclick="backupData()">Export current data (private JSON)</button></div><div class=scroll><table><thead><tr><th>Archived</th><th>Effective date</th><th>Models</th><th>Reason for replacement</th><th></th></tr></thead><tbody id=archiveRows></tbody></table></div><small>The original Version 5 PDFs are in the Legacy folder. Use Backups for full catalog restores.</small></dialog>
 <dialog id=viewer><div class=bar><h2 id=viewTitle>Print preview</h2><button class="on right" id=sendPrint onclick="printFrame()">Print…</button><a id=openFile target=_blank rel=noopener>Open PDF</a><a id=getFile>Download</a><button onclick="$('viewer').close()">Close</button></div><iframe id=docFrame title="PDF preview"></iframe><footer id=viewMessage></footer></dialog>
-<script>
+<dialog id=work><div class=bar><h2 id=workTitle></h2><button class=right onclick="$('work').close()">Close</button></div><div id=workContent></div><footer><span class=error id=issue></span><button class=right onclick="$('work').close()">Cancel</button><button class=on id=proceed></button></footer></dialog><script>
 const $=id=>document.getElementById(id),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),num=x=>x==null?'—':Number(x).toLocaleString('en-US',{maximumFractionDigits:2,minimumFractionDigits:Number(x)%1?2:0}),terms=[6,9,12,18,24,30,36],aliases=['SRP','SUPPORT','C','D','E'];
 let state,region='Mindanao',idx=0,current,mode,seq=0;
 const group=()=>state.data[idx];
@@ -29,7 +30,7 @@ async function api(path,obj=null){
  let r=await fetch('/api/'+path,{method:'POST',headers:{'X-SCM-Request':'1','Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(obj)});
  if(r.status===401){location.reload();throw Error('Sign in again. Your session expired.')}
  if(!r.ok){let msg;try{msg=await r.json()}catch(e){msg='Request failed ('+r.status+'). Check Vercel deployment logs.'}throw Error(typeof msg==='string'?msg:msg.detail||'Request failed')}
- return ['pdf','legacy'].includes(path)?r.blob():r.json()
+ return ['pdf','legacy','edition'].includes(path)?r.blob():r.json()
 }
 async function signOut(){
  try{let r=await fetch('/logout',{method:'POST',headers:{'X-SCM-Request':'1'},credentials:'same-origin'});if(!r.ok)throw Error('Could not sign out');location.reload()}catch(e){alert(e.message)}
@@ -55,9 +56,10 @@ function logoPages(n){
  shownPages=n
 }
 function selectRegion(r){region=r;selectList(listIndexes()[0])}
-function selectList(i){$('onlyMarks').checked=false;idx=i;$('find').value='';$('status').textContent='';render();document.querySelectorAll('.scroll').forEach(e=>e.scrollTop=0)}
+function selectList(i){inactive=false;picks.clear();$('onlyMarks').checked=false;idx=i;$('find').value='';$('status').textContent='';render();document.querySelectorAll('.scroll').forEach(e=>e.scrollTop=0)}
 function render(){
  let fact=idx==='factorial',audit=idx==='audit',isList=!fact&&!audit;
+ $('version').textContent=' · v'+state.version;$('options').hidden=!isList;
  $('dateBar').hidden=!isList;$('marksBar').hidden=!isList;$('printbar').hidden=audit;
  if(!audit){
  const key=region+'-'+idx;
@@ -71,7 +73,6 @@ function render(){
  $('tabs').innerHTML=listIndexes().map(i=>'<button class="'+(i===idx?'on':'')+'" onclick="selectList('+i+')">'+esc(state.data[i].brand)+'</button>').join('')+['factorial','audit'].map(i=>'<button class="'+(i===idx?'on':'')+'" onclick="selectList(&quot;'+i+'&quot;)">'+(i==='factorial'?'Factorial':'LP code audit')+'</button>').join('');
  for(const id of ['pricePanel','priceHint','settingsBtn','addBtn'])$(id).hidden=!isList;
  $('find').hidden=fact;$('factorPanel').hidden=!fact;$('auditPanel').hidden=!audit;
- $('downloadSelected').hidden=audit;$('downloadSelected').textContent=fact?'Download Factorial PDF':'Download list PDF';$('allPDF').textContent=region+' PDF';
  let q=$('find').value.toLowerCase();
  if(fact){
   let f=state.factorial[region],s=state.settings[region];
@@ -98,20 +99,27 @@ function render(){
   $('title').textContent=region+' · LP code audit';$('summary').textContent=matched+' matched · '+review+' for review · '+updated+' updated · '+unsourced+' without source';
   $('auditBody').innerHTML=html;return;
  }
+ visible=[];
  let g=group(),shown=0,stats=state.print_stats[idx];
+ let archived=g.rows.filter(r=>r.inactive).length;
+ $('active').textContent='Active · '+(g.rows.length-archived);
+ $('inactive').textContent='Inactive · '+archived;
+ $('active').className=inactive?'':'on';$('inactive').className=inactive?'on':'';
+ $('addBtn').hidden=inactive;
  $('brandDate').value=g.date;$('dateScope').textContent=region+' · '+g.brand+' only';
- $('title').textContent=g.brand+' price list';$('summary').textContent=g.rows.filter(r=>!r.omit).length+' printable models · '+stats.pages+' pages'+(stats.small?' · Reduced text '+stats.size_percent+'%':'');
+ $('title').textContent=g.brand+' price list';$('summary').textContent=g.rows.filter(r=>!r.omit&&!r.inactive).length+' printable models · '+stats.pages+' pages'+(stats.small?' · Reduced text '+stats.size_percent+'%':'');
  $('srpHead').textContent=g.input_labels[0];$('supportHead').textContent=g.input_labels[1];
  let marks=state.marks[idx];
- $('changeCount').textContent=marks.filter(m=>m==='changed').length+' price changes';
- $('newCount').textContent=marks.filter(m=>m==='new').length+' new models';
+ $('changeCount').textContent=marks.filter((m,i)=>!!g.rows[i].inactive===inactive&&m==='changed').length+' price changes';
+ $('newCount').textContent=marks.filter((m,i)=>!!g.rows[i].inactive===inactive&&m==='new').length+' new models';
  $('body').innerHTML=g.rows.map((r,i)=>{
- let mark=marks[i];if($('onlyMarks').checked&&mark==='none')return '';
+ if(!!r.inactive!==inactive)return "";let mark=marks[i];if($('onlyMarks').checked&&mark==='none')return '';
  let tag=mark==='none'?'':'<br><b class="audit-label">'+(mark==='new'?'NEW MODEL':'PRICE CHANGE')+'</b>';
  if(![r.model,r.remarks,r.code,r.promo].join(' ').toLowerCase().includes(q))return '';
- shown++;let v=state.values[idx][i];return '<tr class="'+mark+(r.omit?' dim':'')+'"><td><b>'+esc(r.model)+'</b>'+tag+'<br><small>'+(r.omit?'Excluded · ':'')+esc(r.code)+'</small></td><td class=remarks>'+esc(r.remarks)+'</td><td class=promo>'+esc(r.promo)+'</td>'+r.inputs.slice(0,2).map(n=>'<td>'+num(n)+'</td>').join('')+'<td><b>'+esc(v[1])+'</b><br><small>'+num(v[0])+'</small></td>'+[...v.slice(2,7),v[14]].map(n=>'<td>'+num(n)+'</td>').join('')+'<td><button onclick="edit('+i+')">Edit</button></td></tr>'
- }).join('')||'<tr><td colspan=13>No matches</td></tr>';
- $('count').textContent=shown+' of '+g.rows.length+' models'
+ visible.push(i);shown++;let v=state.values[idx][i];return '<tr class="'+mark+(r.omit?' dim':'')+'"><td><input type=checkbox aria-label="Select '+esc(r.model)+'" '+(picks.has(i)?'checked':'')+' onchange="pick('+i+',this.checked)"></td><td><b>'+esc(r.model)+'</b>'+tag+'<br><small>'+(r.omit?'Excluded · ':'')+esc(r.code)+'</small></td><td class=remarks>'+esc(r.remarks)+'</td><td class=promo>'+esc(r.promo)+'</td>'+r.inputs.slice(0,2).map(n=>'<td>'+num(n)+'</td>').join('')+'<td><b>'+esc(v[1])+'</b><br><small>'+num(v[0])+'</small></td>'+[...v.slice(2,7),v[14]].map(n=>'<td>'+num(n)+'</td>').join('')+'<td><button onclick="edit('+i+')">Edit</button></td></tr>'
+ }).join('')||'<tr><td colspan=14>No matching models</td></tr>';
+ picks=new Set(visible.filter(i=>picks.has(i)));syncSelection();
+ $('count').textContent=shown+' of '+(inactive?archived:g.rows.length-archived)+' models'
 }
 const field=(id,label,x,type='text')=>'<label>'+esc(label)+'<input type="'+type+'" id="'+id+'" value="'+esc(x)+'" '+(type==='number'?'step="any"':'')+'></label>';
 const check=(id,label,x)=>'<label><input type=checkbox id="'+id+'" '+(x?'checked':'')+'> '+esc(label)+'</label>';
@@ -242,9 +250,119 @@ async function showFile(printNow=false,legacy=null){
  frame.src=viewingURL+'#zoom=page-fit';
  }catch(e){if($('viewer').open)$('viewer').close();alert(e.message)}
 }
+function downloadScope(){
+ const scope=$('scope').value;
+ downloadPDF(scope==='current'?idx:-1,scope==='both'?'Both':region)
+}
 async function downloadPDF(i,r=region){
  try{checkFactor();if(idx==='factorial'&&r===region&&(Number($('factorDecimals').value)!==state.settings[region].decimals||$('includeFactorNotes').checked!==state.settings[region].factorial_notes)){alert('Save Factorial display settings before downloading.');return}
  let a=document.createElement('a');a.href=URL.createObjectURL(await api('pdf',{index:i,region:r}));a.download=(r==='Both'?'Both_Regions':r)+(i===-1?'_MC_Price_Lists':i==='factorial'?'_Factorial':'_'+group().brand+'_MC_Price_List')+'.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}catch(e){alert(e.message)}
 }
+let inactive=false,picks=new Set(),visible=[],draft,ids,records=[],pending=false;
+const toggleView=v=>{inactive=v;picks.clear();$('find').value='';$('onlyMarks').checked=false;render()};
+function syncSelection(){
+ const all=$('allRows'),n=picks.size;
+ all.checked=n>0&&n===visible.length;all.indeterminate=n>0&&n<visible.length;
+ all.disabled=!visible.length;
+ $('editMany').disabled=!n;$('editMany').hidden=inactive;
+ $('switchMany').disabled=!n;$('switchMany').textContent=inactive?'Reactivate':'Archive selected';
+ $('selected').textContent=n?n+' selected':'Select models to update';
+}
+function pick(i,on){if(on)picks.add(i);else picks.delete(i);syncSelection()}
+function selectAll(on){picks=new Set(on?visible:[]);render()}
+function dialog(title,html,button,handler){
+ $('workTitle').textContent=title;$('workContent').innerHTML=html;
+ $('issue').textContent='';$('proceed').textContent=button;$('proceed').hidden=!button;
+ $('proceed').onclick=()=>runWork(handler);
+ if(!$('work').open)$('work').showModal();
+ $('work').scrollTop=0
+}
+async function runWork(fn){
+ if(pending)return;
+ pending=true;$('work').inert=true;
+ try{await fn()}catch(e){$('issue').textContent=e.message}
+ finally{pending=false;$('work').inert=false}
+}
+$('work').oncancel=e=>{if(pending)e.preventDefault()};
+function saveCopy(){
+ dialog('Save to Archive','<p>Keep a named copy of both regions at version '+state.version+', including inactive models, pricing formulas and settings.</p>'+field('copyName','Backup name','Price list · '+new Date().toLocaleDateString('en-GB',{timeZone:'Asia/Manila'})+' · v'+state.version),'Save to Archive',async()=>{
+ await api('snapshot',{version:state.version,label:val('copyName')});
+ $('work').close();await backups()
+ });$('copyName').maxLength=100;$('copyName').select()
+}
+async function backups(){
+ try{
+ records=await api('versions');
+ dialog('Full backups · Both regions','<div class="tools"><b>Current version '+state.version+'</b><button onclick="saveCopy()">Save to Archive</button><button onclick="backupData()">Download current data</button></div><p>Each save keeps the previous version. Times are Philippine time. JSON files contain private pricing data.</p><div class=scroll><table><thead><tr><th>Saved copy</th><th>Version</th><th>Models</th><th>Saved on</th><th>Actions</th></tr></thead><tbody>'+records.map((r,j)=>'<tr><td><b>'+esc(r.label)+'</b><br><small>'+(r.manual?'Named backup':'Automatic')+'</small></td><td>'+r.version+'</td><td>'+r.count+'</td><td>'+esc(r.stamp)+'</td><td><button onclick="downloadCopy('+j+',true)">PDF</button> <button onclick="downloadCopy('+j+',false)">JSON</button> <button onclick="restoreCopy('+j+')">Restore…</button></td></tr>').join('')+'</tbody></table>'+(records.length?'':'<p>No backups yet. Save a named copy or make your first edit.</p>')+'</div>','')
+ }catch(e){alert(e.message)}
+}
+async function downloadCopy(j,isPDF){
+ const r=records[j];
+ try{
+ const data=await api(isPDF?'edition':'retrieve',{id:r.id});
+ const a=document.createElement('a');a.href=URL.createObjectURL(isPDF?data:new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ a.download='MUTI_v'+r.version+'_'+r.id.slice(0,14)+(isPDF?'.pdf':'.json');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+ }catch(e){alert(e.message)}
+}
+function restoreCopy(j){
+ const r=records[j];
+ dialog('Restore version '+r.version+'?','<h2>'+esc(r.label)+'</h2><p>This replaces the current lists and settings for <b>Mindanao and Luzon</b> with the copy from '+esc(r.stamp)+'. The current version will be backed up automatically if it changes.</p><button onclick="backups()">Back to backups</button>','Restore both regions',async()=>{
+ state=await api('restore',{id:r.id,version:state.version});$('work').close();selectList(idx);alert('Restored version '+r.version+'. Current version is '+state.version+'.')
+ })
+}
+const columns=()=>[...group().input_labels,'Promo period','Remarks','Model','Code'];
+const cells=r=>[...r.inputs,r.promo,r.remarks,r.model,r.code];
+function startBulk(){
+ ids=[...picks].sort((a,b)=>a-b);draft=structuredClone(group());grid()
+}
+function grid(){
+ const cols=columns();
+ dialog('Edit '+ids.length+' models · '+region+' / '+draft.brand,
+ '<div class=tools><select id=column aria-label="Field" onchange="ops()">'+cols.slice(0,7).map((s,i)=>'<option value="'+i+'">'+esc(s)+'</option>').join('')+'</select><select id=operation aria-label="Operation"></select><input id=amount aria-label="Value" placeholder="Enter value"><button onclick="fillRows()">Apply to all selected</button><label class=right>Brand effective date <input type=date id=batchDate value="'+draft.date+'"></label></div><p>Adjust individual cells below. The effective date applies to the whole brand list. Scroll right for text fields.</p><div class=scroll><table id=sheet><thead><tr><th>Current model</th>'+cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+ids.map(i=>'<tr><td><b>'+esc(group().rows[i].model)+'</b><br><small>'+esc(group().rows[i].code)+'</small></td>'+cells(draft.rows[i]).map((x,k)=>'<td><input aria-label="'+esc(cols[k])+'" id="cell'+i+'_'+k+'" value="'+esc(x)+'" '+(k<5?'type=number step=any':'maxlength=1000')+'></td>').join('')+'</tr>').join('')+'</tbody></table></div>','Review changes',review);
+ ops()
+}
+function ops(){
+ $('operation').innerHTML='<option value=set>Set to</option>'+($('column').value<5?'<option value=add>Add / subtract ₱</option><option value=pct>Change by %</option>':'<option value=clear>Clear field</option>');
+ $('amount').value=''
+}
+function fillRows(){
+ try{
+ let k=+$('column').value,op=val('operation'),x=val('amount');
+ if(op!=='clear'&&!x)throw Error('Enter a value first.');
+ const values=ids.map(i=>{
+ if(k>=5)return op==='clear'?'':x;
+ let a=number('cell'+i+'_'+k),b=number('amount');
+ let v=op==='set'?b:op==='add'?a+b:a*(1+b/100);
+ if(!Number.isFinite(v)||Math.abs(v)>=1e9)throw Error('Check the amount.');
+ return Math.round(v*100)/100
+ });
+ ids.forEach((i,j)=>$('cell'+i+'_'+k).value=values[j]);$('issue').textContent=''
+ }catch(e){$('issue').textContent=e.message}
+}
+async function review(){
+ draft.date=val('batchDate');if(!draft.date)throw Error('Choose a date.');
+ let changes=[];
+ for(const i of ids){
+ let r=draft.rows[i],prev=cells(group().rows[i]),next=prev.map((x,k)=>k<5?number('cell'+i+'_'+k):$('cell'+i+'_'+k).value);
+ if(!next[7].trim()&&prev[7].trim())throw Error('Enter a model name.');
+ r.inputs=next.slice(0,5);[r.promo,r.remarks,r.model,r.code]=next.slice(5);
+ const diff=next.map((x,k)=>x===prev[k]?'':esc(columns()[k])+': '+esc(prev[k]|| (prev[k]===0?'0':'—'))+' → '+esc(x|| (x===0?'0':'—'))).filter(Boolean);
+ if(diff.length)changes.push([i,diff.join('<br>')])
+ }
+ if(!changes.length&&draft.date===group().date)throw Error('No changes to save.');
+ const result=await api('review',{index:idx,group:draft,version:state.version});
+ dialog('Review · '+changes.length+' models changed','<div class=tools><button onclick="grid()">← Back to editing</button><b>'+esc(draft.brand)+' · '+region+'</b> Effective date for entire list · '+dt(group().date)+' → '+dt(draft.date)+'</div><p>Version '+state.version+' will be backed up before saving. Prices below are in pesos.</p><div class=scroll><table><thead><tr><th>Model</th><th>Changes</th><th>LP</th><th>COD</th><th>LCP</th><th>DP 1</th><th>DP 2</th></tr></thead><tbody>'+changes.map(([i,d])=>'<tr><td>'+esc(group().rows[i].model)+'</td><td style="white-space:normal">'+d+'</td>'+[0,4,5,6,14].map(k=>{let a=state.values[idx][i][k],b=result.values[i][k];return '<td>'+(a===b?num(b):'<small>'+num(a)+' →</small><br><b>'+num(b)+'</b>')+'</td>'}).join('')+'</tr>').join('')+'</tbody></table></div>','Save changes',saveDraft)
+}
+function changeStatus(){
+ ids=[...picks];draft=structuredClone(group());
+ for(const i of ids)draft.rows[i].inactive=!inactive;
+ const action=inactive?'Reactivate':'Archive';
+ dialog(action+' '+ids.length+' models · '+region+' / '+draft.brand,'<p>'+(inactive?'Return these models to the active list with their previous PDF settings.':'Remove these models from the active list and future price PDFs. Their details and formulas will be retained.')+'</p><div class=scroll>'+ids.map(i=>'<p><b>'+esc(draft.rows[i].model)+'</b> '+esc(draft.rows[i].code)+'</p>').join('')+'</div>',action+' models',saveDraft)
+}
+async function saveDraft(){
+ state=await api('save',{index:idx,group:draft,version:state.version});
+ $('work').close();picks.clear();render();$('status').textContent='Saved · Version '+state.version
+}
+
 api('load').then(s=>{state=s;render()}).catch(e=>{document.querySelector('main').innerHTML='<div class=card style="padding:24px"><h1>Unable to load price lists</h1><p>'+esc(e.message)+'</p><button onclick="location.reload()">Retry</button></div>'})
 </script>

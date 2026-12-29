@@ -1,0 +1,48 @@
+MUTI  |  MC PRICE MANAGER V8
+Mindanao and Luzon
+
+UPGRADING V7
+Keep the existing database. Back it up before deployment. Deploy this project
+to your private Vercel project with the same PostgreSQL database and environment
+variables. The app adds the backup table at startup. Do not run import_local.py
+for this upgrade. Retire older deployments that can still write to this database.
+For a local upgrade, stop V7 first and copy its local-prices.sqlite3 into the
+new folder before opening V8. Keep the original file as a separate backup.
+
+FIRST LOCAL RUN ON WINDOWS
+Extract the ZIP. Install Python 3.12 with Python on PATH. In the extracted
+folder open a terminal and run python -m pip install -r requirements.txt
+Double-click Start_Local.bat and choose a password of 12 or more characters.
+Open http://127.0.0.1:8000 and sign in. Keep the terminal open while working.
+A fresh local installation begins with the 251 supplied entries. It does not
+sync with a separate cloud installation. See README.md for deployment steps.
+
+UPDATE A PRICE LIST
+1. Select Save to Archive. Give the current catalog a name, such as
+   December 2026 approved prices. Close Backups.
+2. Choose a region and brand. Search by model, code, remarks or promo.
+   Tick individual rows or use the header checkbox for all visible results.
+   Changing filters drops hidden selections.
+3. Choose Edit selected. Edit individual cells or apply one change to all.
+   For a 500 peso reduction select SRP, Add / subtract and enter -500.
+   For a three percent increase choose Change by % and enter 3.
+   Bulk amounts round to centavos. Use individual Edit for formula changes.
+4. Check the effective date for the entire brand. Review changes shows the
+   old and new values. Save changes commits the batch together.
+5. Choose the print selection, then Preview PDF or Download PDF.
+
+INACTIVE MODELS
+Choose Archive selected and confirm. The Inactive tab retains model details.
+Select rows there and choose Reactivate to restore their previous PDF settings.
+Exclude from PDF remains a separate option for active models.
+Existing phase-out remarks do not automatically deactivate a model.
+
+RECOVERY
+Backups lists automatic and named copies. PDF exports the printable edition.
+JSON contains private data, including formulas. Keep it in a secure location.
+Restore replaces BOTH regions and settings. It automatically saves the current
+catalog first when different. Legacy price history retains older brand PDFs.
+All signed-in users with the shared password can restore backups.
+Snapshots remain in the same database until removed by a database administrator.
+Monitor storage and keep separate database backups for disaster recovery.
+Individual JSON exports exclude history and are not directly imported by the UI.

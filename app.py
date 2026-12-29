@@ -159,7 +159,7 @@ async def api(action:str,request:Request):
     try:
         obj=await read_body(request)
         result=await run_in_threadpool(process,store,action,obj)
-        if action in ('pdf','legacy'):return Response(result,media_type='application/pdf')
+        if action in ('pdf','legacy','edition'):return Response(result,media_type='application/pdf')
         return JSONResponse(result)
     except ConflictError as e:return json_error(str(e),409)
     except OverflowError:return json_error('Request is too large.',413)

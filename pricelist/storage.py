@@ -59,6 +59,7 @@ class Store:
                     # Prevent simultaneous cold starts racing to create tables.
                     c.execute('SELECT pg_advisory_xact_lock(604772109)')
                 c.execute('CREATE TABLE IF NOT EXISTS scm_price_state (id INTEGER PRIMARY KEY, version BIGINT NOT NULL, payload TEXT NOT NULL)')
+                c.execute('CREATE TABLE IF NOT EXISTS scm_price_versions (id TEXT PRIMARY KEY, meta TEXT NOT NULL, payload TEXT NOT NULL)')
                 binary='BYTEA' if self.pg else 'BLOB'
                 c.execute(f'CREATE TABLE IF NOT EXISTS scm_price_history (id TEXT PRIMARY KEY, region TEXT NOT NULL, brand TEXT NOT NULL, meta TEXT NOT NULL, payload TEXT NOT NULL, document {binary})')
                 c.execute('CREATE INDEX IF NOT EXISTS scm_history_brand ON scm_price_history (region, brand, id)')
@@ -89,6 +90,23 @@ class Store:
         row=self.execute(c,'SELECT document FROM scm_price_history WHERE region=%s AND brand=%s AND id=%s',(g['region'],g['brand'],tag)).fetchone()
         if not row or row[0] is None:raise ValueError('This archived PDF is unavailable.')
         return bytes(row[0])
+
+    def snapshot(self,c,state,version,label,manual=False):
+        from .history import PH,datetime,uuid
+        now=datetime.now(PH)
+        tag=now.strftime('%Y%m%d%H%M%S%f')+'_'+uuid.uuid4().hex
+        meta=dict(id=tag,version=version,stamp=now.strftime('%d %b %Y · %H:%M:%S'),
+                  label=label,manual=manual,count=sum(len(g['rows']) for g in state['groups']))
+        self.execute(c,'INSERT INTO scm_price_versions (id,meta,payload) VALUES (%s,%s,%s)',(tag,dump(meta),dump(state)))
+        return meta
+
+    def versions(self,c):
+        return [json.loads(x[0]) for x in c.execute('SELECT meta FROM scm_price_versions ORDER BY id DESC').fetchall()]
+
+    def retrieve(self,c,tag):
+        row=self.execute(c,'SELECT payload FROM scm_price_versions WHERE id=%s',(tag,)).fetchone()
+        if not row:raise ValueError('Backup not found.')
+        return json.loads(row[0])
 
     def login_attempt(self,key):
         now=int(time.time())

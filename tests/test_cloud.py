@@ -14,6 +14,30 @@ SECRET='test-session-key-do-not-use-in-production-123'
 HEAD={'Origin':'http://testserver','X-SCM-Request':'1'}
 
 class WebFlow(unittest.TestCase):
+    def test_archive_and_batch(self):
+        self.login()
+        original=self.call('backup').json()
+        tag=self.call('snapshot',dict(version=0,label='Before revisions')).json()['id']
+        group=copy.deepcopy(original['groups'][0])
+        for row in group['rows'][:2]:
+            row['inputs'][0]+=500
+        data=dict(version=0,index=0,group=group)
+        preview=self.call('review',data).json()
+        self.assertEqual(original,self.call('backup').json())
+        self.assertEqual(preview['values'],self.call('save',data).json()['values'][0])
+        self.call('restore',dict(version=0,id=tag),409)
+        for row in group['rows']:
+            row['inactive']=True
+        data['version']=1
+        self.assertEqual(self.call('save',data).json()['print_stats'][0]['pages'],0)
+        self.call('pdf',dict(index=0,region='Mindanao'),400)
+        self.assertTrue(self.call('edition',dict(id=tag)).content.startswith(b'%PDF'))
+        self.call('restore',dict(version=2,id=tag))
+        self.assertEqual(original,self.call('backup').json())
+        backups=self.call('versions').json()
+        self.assertEqual(len(backups),4)
+        self.assertEqual(self.call('retrieve',dict(id=backups[0]['id'])).json()['groups'][0],group)
+
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
@@ -43,7 +67,7 @@ class WebFlow(unittest.TestCase):
         self.assertEqual(self.client.post('/login',json={'password':PW}).status_code,403)
         self.assertEqual(self.client.post('/login',json={'password':'bad'},headers=HEAD).status_code,401)
         self.login()
-        self.assertIn('Motorcycle Pricing · Cloud',self.client.get('/').text)
+        self.assertIn('MC Price Manager',self.client.get('/').text)
         self.assertEqual(self.client.get('/assets/muti.jpg').status_code,200)
         self.assertEqual(self.client.get('/assets/hondasoc.jpg').status_code,200)
         self.assertTrue(self.client.get('/previous-pdf/Both').content.startswith(b'%PDF'))

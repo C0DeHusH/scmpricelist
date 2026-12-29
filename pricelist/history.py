@@ -18,6 +18,6 @@ def reason(old,new):
 def snapshot(g,why,stamp=None):
     stamp=stamp or datetime.now(PH)
     tag=stamp.strftime('%Y%m%d_%H%M%S_%f')+'_'+uuid.uuid4().hex[:8]
-    count=sum(not r.get('omit') for r in g['rows'])
+    count=sum(not r.get('omit') and not r.get('inactive') for r in g['rows'])
     meta=dict(id=tag,reason=why,stamp=stamp.strftime('%d %b %Y · %H:%M:%S'),date=g['date'],count=count)
     return meta,pdf([g]) if count else None
