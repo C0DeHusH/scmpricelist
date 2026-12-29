@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-01",
+  "label": "NEW",
+  "rates": [
+    0.1845975,
+    0.128433857,
+    0.100462085,
+    0.072708696,
+    0.059047416,
+    0.051019259,
+    0.045803794
+  ],
+  "notes": [
+    "NOTE: 1. if downpayment is between the two suggested D/P, use the lower D/P & apply the excess to advance payment",
+    "2.G.A.C. will be based on COD price provided that payment should be made within the month and with at least 50%D/P",
+    "3. For short term accounts like 2-4 mos. Period, use the ff. formula:",
+    "a. If D/P is below 50% of COD Price:",
+    "[Balance x 5%(N) (+P2,000.00 S.F.)]divided by N",
+    "b. If D/P is 50% and above of COD Price:",
+    "[Balance x 3% (N) (+P2,000.00 S.F.)] divided by N",
+    "* Sometimes P2,000.00 S.F. can be considered, depending on competitors price.",
+    "Legend: N = No. of month ;   S.F. = Service Fee"
+  ]
+}
