@@ -1,0 +1,2915 @@
+[
+ {
+  "brand": "Honda",
+  "date": "2026-12-16",
+  "notes": "REBATE 200.00\nPRICE LIST FOR ALL  MUTI BRANCHES\nCOD/INSTALLMENT: FREE LTO REGISTRATION + TPL INSURANCE + HELMET & FUEL\nLP/COD/LCP: (+FREE MUTI T-SHIRT MUTI BATANGAS CITY, STO. THOMAS, CALAMBA)\nFOR LP(CASH) : FREE LTO REGISTRATION + TPL INSURANCE",
+  "rows": [
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "BEAT FI (STD) PLAYFUL 2025",
+    "code": "ACH110CBFT(PROMO DEC 2026)",
+    "remarks": "",
+    "inputs": [
+     72400,
+     3000,
+     2250,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D-SUPPORT",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+2600",
+     "1000",
+     "10000"
+    ],
+    "source_row": 10,
+    "source_lp": 73150,
+    "source_code": "RMCATG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "BEAT FI (ISS/CBS) PREM. 2025",
+    "code": "ACH110CBFT3 (PROMO DEC 2026)",
+    "remarks": "",
+    "inputs": [
+     74700,
+     3000,
+     2250,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D-SUPPORT",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+2600",
+     "1000",
+     "10000"
+    ],
+    "source_row": 12,
+    "source_lp": 75450,
+    "source_code": "RTCITG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "AIRBLADE 160",
+    "code": "ACA160CAFP/CAFPII",
+    "remarks": "",
+    "inputs": [
+     125900,
+     0,
+     2250,
+     1500,
+     0
+    ],
+    "f": [
+     "121000",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+2600",
+     "8000-SUPPORT",
+     "13000"
+    ],
+    "source_row": 14,
+    "source_lp": 121000,
+    "source_code": "ADACG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "WAVE RSX (DRUM)",
+    "code": "AFP110DFP/DFR",
+    "remarks": "",
+    "inputs": [
+     62900,
+     0,
+     2250,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+2600",
+     "4000-SUPPORT",
+     "10000"
+    ],
+    "source_row": 16,
+    "source_lp": 66650,
+    "source_code": "WWCWTG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "WAVE RSX (DISC)",
+    "code": "AFP110SFP/SFR",
+    "remarks": "",
+    "inputs": [
+     64900,
+     0,
+     2250,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP-SUPPORT+C+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+2600",
+     "6900-SUPPORT",
+     "11900"
+    ],
+    "source_row": 18,
+    "source_lp": 68650,
+    "source_code": "WOCWTG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "CLICK125 FI",
+    "code": "ACB125CBFT",
+    "remarks": "",
+    "inputs": [
+     83000,
+     0,
+     2250,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP-SUPPORT+C+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+2600",
+     "3000",
+     "10000"
+    ],
+    "source_row": 20,
+    "source_lp": 86750,
+    "source_code": "OWCRTG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "CLICK125 FI STREET",
+    "code": "ACB125CBTV3(CHRISTMASTREATPROM)",
+    "remarks": "NEW MODEL CODE",
+    "inputs": [
+     90000,
+     1300,
+     2250,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP-SUPPORT+C+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+2600",
+     "5000-SUPPORT",
+     "10000"
+    ],
+    "source_row": 22,
+    "source_lp": 92450,
+    "source_code": "NDCITG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "CLICK125 SMART EDITION",
+    "code": "ACB125CBTT",
+    "remarks": "",
+    "inputs": [
+     87700,
+     0,
+     2250,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP-SUPPORT+C+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+2600",
+     "3000",
+     "10000"
+    ],
+    "source_row": 24,
+    "source_lp": 91450,
+    "source_code": "NACITG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "CLICK160 Fi (NEW Model)",
+    "code": "ACB160CBTT",
+    "remarks": "Phase Out Code",
+    "inputs": [
+     116900,
+     7360,
+     0,
+     0,
+     0
+    ],
+    "f": [
+     "SRP-SUPPORT+350",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "LP+1000",
+     "COD+2600",
+     "2000",
+     "8000"
+    ],
+    "source_row": 26,
+    "source_lp": 109890,
+    "source_code": "AGNCONG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "CLICK160 Fi",
+    "code": "ACB16CBTS",
+    "remarks": "",
+    "inputs": [
+     122900,
+     7360,
+     2250,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP-SUPPORT+D+C",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "LP+1000",
+     "COD+2600",
+     "2000",
+     "8000"
+    ],
+    "source_row": 28,
+    "source_lp": 119290,
+    "source_code": "AANCDNG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "CLICK160 Fi",
+    "code": "ACB16CBTV",
+    "remarks": "2027 NEW / MODEL CODE",
+    "inputs": [
+     110000,
+     0,
+     2250,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP-SUPPORT+C+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "LP+1000+D+C",
+     "COD+2600",
+     "10000",
+     "20000"
+    ],
+    "source_row": 30,
+    "source_lp": 113750,
+    "source_code": "AAMCRTG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "GIORNO+",
+    "code": "ACF125CBT",
+    "remarks": "",
+    "inputs": [
+     106000,
+     0,
+     2250,
+     0,
+     0
+    ],
+    "f": [
+     "SRP+C",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+2600",
+     "10000",
+     "20000"
+    ],
+    "source_row": 32,
+    "source_lp": 108250,
+    "source_code": "AGOCDTG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "NAVI",
+    "code": "NVA110BTII",
+    "remarks": "",
+    "inputs": [
+     58900,
+     0,
+     2250,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP-SUPPORT+C+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "LP+1000",
+     "COD+2600",
+     "2000",
+     "8000"
+    ],
+    "source_row": 34,
+    "source_lp": 62650,
+    "source_code": "WDCWTG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "ADV160 ABS",
+    "code": "ADV160AT",
+    "remarks": "",
+    "inputs": [
+     168000,
+     0,
+     2250,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+2600",
+     "10000",
+     "30000"
+    ],
+    "source_row": 36,
+    "source_lp": 171750,
+    "source_code": "ARACRTG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "ADV160 ROADSYNC",
+    "code": "ADV160ATIII",
+    "remarks": "",
+    "inputs": [
+     176000,
+     0,
+     2250,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+2600",
+     "10000",
+     "30000"
+    ],
+    "source_row": 38,
+    "source_lp": 179750,
+    "source_code": "ARNCRTG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "ADV350",
+    "code": "ADV350ASIII",
+    "remarks": "",
+    "inputs": [
+     310000,
+     0,
+     2250,
+     0,
+     0
+    ],
+    "f": [
+     "SRP+C",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+2600",
+     "15000",
+     "50000"
+    ],
+    "source_row": 40,
+    "source_lp": 312250,
+    "source_code": "MADCDTG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "CRF150L",
+    "code": "CRF150LN/LNIII/LNIV/LT/LTIII/LTIV",
+    "remarks": "",
+    "inputs": [
+     149000,
+     0,
+     2250,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+2600",
+     "30000-15000",
+     "30000"
+    ],
+    "source_row": 42,
+    "source_lp": 152750,
+    "source_code": "ATDCRTG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "CRF 300L",
+    "code": "CRF300LP/LS",
+    "remarks": "",
+    "inputs": [
+     273000,
+     0,
+     2250,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+2600",
+     "15000",
+     "30000"
+    ],
+    "source_row": 44,
+    "source_lp": 276750,
+    "source_code": "DRWCRTG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "CRF 300RALLY",
+    "code": "CRF300LRP/LRS",
+    "remarks": "",
+    "inputs": [
+     309900,
+     0,
+     2250,
+     1500,
+     0
+    ],
+    "f": [
+     "309500",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+2600",
+     "15000",
+     "30000"
+    ],
+    "source_row": 46,
+    "source_lp": 309500,
+    "source_code": "MGNCT"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "CBR150R",
+    "code": "CBR150/RPIV/RASVII",
+    "remarks": "",
+    "inputs": [
+     185000,
+     0,
+     2250,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP-SUPPORT+C+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+2600",
+     "20000",
+     "50000"
+    ],
+    "source_row": 67,
+    "section": true,
+    "source_lp": 188750,
+    "source_code": "AOOCRTG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "WINNER X (STD)",
+    "code": "FS150FR (PROMO: OCT-DEC )",
+    "remarks": "",
+    "inputs": [
+     123900,
+     15000,
+     0,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D-SUPPORT",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+2600",
+     "16000-SUPPORT",
+     "30000"
+    ],
+    "source_row": 69,
+    "source_lp": 110400,
+    "source_code": "AAGCI"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "WINNER X (ABS PREM)",
+    "code": "FS150FAR(PROMO: OCT-DEC )",
+    "remarks": "",
+    "inputs": [
+     129900,
+     18000,
+     0,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D-SUPPORT",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+2600",
+     "19000-SUPPORT",
+     "30000"
+    ],
+    "source_row": 71,
+    "source_lp": 113400,
+    "source_code": "AAMCI"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "WINNER R",
+    "code": "FS150FATII",
+    "remarks": "NEW MODEL",
+    "inputs": [
+     138000,
+     0,
+     2250,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D-SUPPORT",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+1000+D",
+     "COD+2600",
+     "10000",
+     "20000"
+    ],
+    "source_row": 75,
+    "source_lp": 141750,
+    "source_code": "AIACRTG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "PCX160 STANDARD",
+    "code": "WW160S/WW160T(PRO: OCT-DEC)",
+    "remarks": "",
+    "inputs": [
+     134000,
+     2000,
+     2250,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP-SUPPORT",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+2600",
+     "5000-SUPPORT",
+     "12000"
+    ],
+    "source_row": 77,
+    "source_lp": 132000,
+    "source_code": "AMDCG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "PCX160 ABS ROADSYNC",
+    "code": "WW160SS( PRO: OCT-DEC)",
+    "remarks": "Phase Out Code",
+    "inputs": [
+     154900,
+     1500,
+     2250,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP-SUPPORT",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+2600",
+     "6000-SUPPORT",
+     "20000"
+    ],
+    "source_row": 79,
+    "source_lp": 153400,
+    "source_code": "ATMCI"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "PCX160 ABS ROADSYNC",
+    "code": "WW160ST(PROMO: OCT-DEC)",
+    "remarks": "",
+    "inputs": [
+     156000,
+     1500,
+     2250,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+D-SUPPORT",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+2600",
+     "10000-SUPPORT",
+     "20000"
+    ],
+    "source_row": 81,
+    "source_lp": 156000,
+    "source_code": "ATWCG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "TMX125 ALPHA",
+    "code": "CCG125MII/SII(Pro:Oct-Dec 2026)",
+    "remarks": "",
+    "inputs": [
+     57300,
+     3000,
+     2250,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D-SUPPORT",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+2600",
+     "5000-SUPPORT",
+     "10000"
+    ],
+    "source_row": 83,
+    "source_lp": 58050,
+    "source_code": "TOCGTG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "TMX SUPREMO 150",
+    "code": "S2J/GL150J",
+    "remarks": "",
+    "inputs": [
+     79500,
+     0,
+     2250,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+2600",
+     "5000-SUPPORT",
+     "10000"
+    ],
+    "source_row": 85,
+    "source_lp": 81000,
+    "source_code": "OACG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "XR150L EURO 3",
+    "code": "XR150LEKS",
+    "remarks": "",
+    "inputs": [
+     98500,
+     0,
+     2250,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+D+C",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+2600",
+     "5000",
+     "13000"
+    ],
+    "source_row": 87,
+    "source_lp": 102250,
+    "source_code": "AGDCDTG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "XRM125 DUAL SPORT FI(DS)",
+    "code": "MSM/MSP/MSS",
+    "remarks": "PHASE OUT / MODEL CODE",
+    "inputs": [
+     71900,
+     0,
+     2250,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+2600",
+     "5000",
+     "10000"
+    ],
+    "source_row": 89,
+    "source_lp": 74150,
+    "source_code": "RICATG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "XRM125 DUAL SPORT FI(DS)",
+    "code": "CFT125MSV",
+    "remarks": "NEW MODEL",
+    "inputs": [
+     72500,
+     0,
+     2250,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+2600",
+     "5000",
+     "10000"
+    ],
+    "source_row": 91,
+    "source_lp": 74750,
+    "source_code": "RICRTG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "XRM125 FI OFFROAD(DSX)",
+    "code": "MRP/MRS",
+    "remarks": "PHASE OUT / MODEL CODE",
+    "inputs": [
+     75400,
+     0,
+     2250,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D-SUPPORT",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+2600",
+     "5000",
+     "10000"
+    ],
+    "source_row": 93,
+    "source_lp": 79150,
+    "source_code": "RNCATG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "XRM125 FI OFFROAD(DSX)",
+    "code": "CFT125MRV",
+    "remarks": "NEW MODEL",
+    "inputs": [
+     76000,
+     0,
+     2250,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D-SUPPORT",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+2600",
+     "5000",
+     "10000"
+    ],
+    "source_row": 95,
+    "source_lp": 79750,
+    "source_code": "RNCRTG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "XRM125 MOTARD FI",
+    "code": "MRCP/MRCS",
+    "remarks": "PHASE OUT / MODEL CODE",
+    "inputs": [
+     76900,
+     0,
+     2250,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D-SUPPORT",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+2600",
+     "5000",
+     "10000"
+    ],
+    "source_row": 97,
+    "source_lp": 80650,
+    "source_code": "OGCWTG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "XRM125 MOTARD FI",
+    "code": "CFT125MRCV",
+    "remarks": "NEW MODEL",
+    "inputs": [
+     77500,
+     0,
+     2250,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D-SUPPORT",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+2600",
+     "5000",
+     "10000"
+    ],
+    "source_row": 99,
+    "source_lp": 81250,
+    "source_code": "OACDTG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "XRM125 RS FI",
+    "code": "ZN125MV",
+    "remarks": "NEW MODEL / CODE",
+    "inputs": [
+     77000,
+     0,
+     2250,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D-SUPPORT",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+2600",
+     "5000",
+     "10000"
+    ],
+    "source_row": 101,
+    "source_lp": 80750,
+    "source_code": "OGCRTG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "XRM125 RS FI",
+    "code": "ZN125MS",
+    "remarks": "PHASE OUT / MODEL CODE",
+    "inputs": [
+     75900,
+     0,
+     2250,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D-SUPPORT",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+2600",
+     "4900",
+     "11900"
+    ],
+    "source_row": 103,
+    "source_lp": 79650,
+    "source_code": "RNCWTG"
+   }
+  ],
+  "rates": [
+   0.1845975,
+   0.128433857,
+   0.100462085,
+   0.072708696,
+   0.059047416,
+   0.051019259,
+   0.045803794
+  ],
+  "region": "Luzon"
+ },
+ {
+  "brand": "Kawasaki",
+  "date": "2026-12-01",
+  "notes": "REBATE 200.00\nPRICE LIST FOR ALL  MUTI BRANCHES\nCOD/INSTALLMENT: FREE LTO REGISTRATION + TPL INSURANCE + HELMET & FUEL\nLP/COD/LCP: (+FREE MUTI T-SHIRT MUTI BATANGAS CITY, STO. THOMAS, CALAMBA)\nFOR LP(CASH) : FREE LTO REGISTRATION + TPL INSURANCE & FUEL",
+  "rows": [
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "BARAKO II KICK START",
+    "code": "BC175MPF/MSF(PROMO: OCT-DEC 2026)",
+    "remarks": "",
+    "inputs": [
+     95500,
+     1000,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D-SUPPORT",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SUM(E,LP,SUPPORT)+1000",
+     "COD+1100",
+     "5000-SUPPORT",
+     "12000"
+    ],
+    "source_row": 11,
+    "source_lp": 96500,
+    "source_code": "NWCT"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "BARAKO II ELECT. START(DS)",
+    "code": "BC175NPF/NSF(PROMO: OCT-DEC 2026)",
+    "remarks": "",
+    "inputs": [
+     99500,
+     1000,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D-SUPPORT",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SUM(E,LP,SUPPORT)+1000",
+     "COD+1100",
+     "5000-SUPPORT",
+     "12000"
+    ],
+    "source_row": 13,
+    "source_lp": 100500,
+    "source_code": "AGGCT"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "BARAKO III KICK START FI",
+    "code": "BC175KMFNN/KPF(PROMO: OCT-DEC 2026)",
+    "remarks": "Phase Out / Code",
+    "inputs": [
+     96500,
+     1000,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D-SUPPORT",
+     "ROUNDUP(LP*1.02,0)",
+     "LP*1.03",
+     "SUM(E,LP,SUPPORT)+1000",
+     "COD+1100",
+     "5000-SUPPORT",
+     "12000"
+    ],
+    "source_row": 15,
+    "source_lp": 97500,
+    "source_code": "NRCT"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "BARAKO III ELECT. START(DS FI)",
+    "code": "BC175LPF/LSN(PROMO: OCT-DEC 2026)",
+    "remarks": "",
+    "inputs": [
+     105500,
+     1000,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D-SUPPORT",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SUM(E,LP,SUPPORT)+1000",
+     "COD+1100",
+     "5000-SUPPORT",
+     "12000"
+    ],
+    "source_row": 17,
+    "source_lp": 106500,
+    "source_code": "AGWCT"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "BOXER",
+    "code": "CT150(PROMO: OCT-DEC 2026)",
+    "remarks": "",
+    "inputs": [
+     74000,
+     2000,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+SUM(C,D)-SUPPORT-E",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SUM(E,LP,SUPPORT)+1000",
+     "COD+1100",
+     "5000-SUPPORT",
+     "9000"
+    ],
+    "source_row": 19,
+    "source_lp": 74000,
+    "source_code": "RICG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "CT 125",
+    "code": "CT125AE(PROMO: OCT-DEC 2026)",
+    "remarks": "",
+    "inputs": [
+     62500,
+     2000,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "60500",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SUM(E,LP,SUPPORT)+1000",
+     "COD+1100",
+     "4500-SUPPORT",
+     "10000"
+    ],
+    "source_row": 21,
+    "source_lp": 60500,
+    "source_code": "WGCT"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "CT 100 (DUAL START)",
+    "code": "CA100AA (PROMO: OCT-DEC 2026)",
+    "remarks": "",
+    "inputs": [
+     62400,
+     1500,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+SUM(C,D)-SUPPORT-E",
+     "ROUNDUP(LP*1.02,0)",
+     "LP*1.03",
+     "SUM(E,LP,SUPPORT)+1000",
+     "COD+1100",
+     "5000-SUPPORT",
+     "10000"
+    ],
+    "source_row": 23,
+    "source_lp": 62900,
+    "source_code": "WDCN"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "KLX150",
+    "code": "KLX150KSBAN/TAAN(PROMO: OCT-DEC 2026)",
+    "remarks": "Phase Out / Code",
+    "inputs": [
+     136900,
+     2000,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP-SUPPORT+C",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SUM(E,LP,SUPPORT)+1000",
+     "COD+1100",
+     "5000",
+     "15000"
+    ],
+    "source_row": 29,
+    "source_lp": 135400,
+    "source_code": "AMTCI"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "KLX150 MY27",
+    "code": "KLX150KVAAN(PROMO: OCT-DEC 2026",
+    "remarks": "",
+    "inputs": [
+     137900,
+     2000,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D-SUPPORT",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SUM(E,LP,SUPPORT)+1000",
+     "COD+1100",
+     "5000",
+     "15000"
+    ],
+    "source_row": 31,
+    "source_lp": 137900,
+    "source_code": "AMRCN"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "BRUSKY125",
+    "code": "SN125ZRFNN/ZSFNN (PROMO: OCT-DEC 2026)",
+    "remarks": "",
+    "inputs": [
+     77000,
+     1500,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+SUM(C,D)-SUPPORT-E-500",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SUM(E,LP,SUPPORT)+1000",
+     "COD+1100",
+     "1500",
+     "8000"
+    ],
+    "source_row": 39,
+    "source_lp": 77000,
+    "source_code": "RRCG"
+   }
+  ],
+  "rates": [
+   0.1845975,
+   0.128433857,
+   0.100462085,
+   0.072708696,
+   0.059047416,
+   0.051019259,
+   0.045803794
+  ],
+  "region": "Luzon"
+ },
+ {
+  "brand": "Suzuki",
+  "date": "2026-12-01",
+  "notes": "REBATE 200.00\nPRICE LIST FOR ALL  MUTI BRANCHES\nCOD/INSTALLMENT: FREE LTO REGISTRATION + TPL INSURANCE + HELMET & FUEL\nLP/COD/LCP: (+FREE MUTI T-SHIRT MUTI BATANGAS CITY, STO. THOMAS, CALAMBA)\nFOR LP(CASH) : FREE LTO REGISTRATION + TPL INSURANCE & FUEL",
+  "rows": [
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "BURGMAN",
+    "code": "UB125NMX",
+    "remarks": "PUSH MODEL",
+    "inputs": [
+     84400,
+     0,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C-SUPPORT",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+1100",
+     "1000",
+     "5000"
+    ],
+    "source_row": 13,
+    "source_lp": 84900,
+    "source_code": "OICN"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "BURGMAN 125 EX",
+    "code": "UB125LNM",
+    "remarks": "PUSH MODEL",
+    "inputs": [
+     92400,
+     0,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "93600-SUPPORT",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+1100",
+     "1000",
+     "5000"
+    ],
+    "source_row": 15,
+    "source_lp": 93600,
+    "source_code": "NMCW"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "BURGMAN STREET125 RIDECONNECT",
+    "code": "UB125NMV",
+    "remarks": "NEW MODEL",
+    "inputs": [
+     86500,
+     0,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+1100",
+     "5000",
+     "10000"
+    ],
+    "source_row": 19,
+    "source_lp": 88500,
+    "source_code": "OOCT"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "BURGMAN STREET125 RIDECONNECT+",
+    "code": "UB125NMS",
+    "remarks": "NEW MODEL",
+    "inputs": [
+     96500,
+     0,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+1100",
+     "5000",
+     "10000"
+    ],
+    "source_row": 21,
+    "source_lp": 98500,
+    "source_code": "NOCT"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "BURGMAN15",
+    "code": "UFR150(PROMO: UNTIL DEC 2026)",
+    "remarks": "NEW MODEL",
+    "inputs": [
+     165000,
+     4000,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C-SUPPORT+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+1100",
+     "7500-SUPPORT",
+     "15000"
+    ],
+    "source_row": 23,
+    "source_lp": 163000,
+    "source_code": "AWMCG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "RAIDER 150FI SE",
+    "code": "FU150RFA(PROMO UNTIL: DEC 2026)",
+    "remarks": "NEW MODEL / CODE",
+    "inputs": [
+     127000,
+     8000,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C-SUPPORT+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+1100",
+     "1000",
+     "10000"
+    ],
+    "source_row": 25,
+    "source_lp": 121000,
+    "source_code": "ADACG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "RAIDER 150 FI BLADE",
+    "code": "FU150RF(PROMO UNTIL:DEC 2026)",
+    "remarks": "NEW MODEL",
+    "inputs": [
+     130000,
+     8000,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C-SUPPORT+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+1100",
+     "1000",
+     "15000"
+    ],
+    "source_row": 27,
+    "source_lp": 124000,
+    "source_code": "ADICG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "RAIDER 150 FI PRO",
+    "code": "FU150RL (PROMO UNTIL:DEC 2026)",
+    "remarks": "NEW MODEL",
+    "inputs": [
+     146400,
+     15000,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C-SUPPORT+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+1100",
+     "1000",
+     "15000"
+    ],
+    "source_row": 29,
+    "source_lp": 133400,
+    "source_code": "AMMCI"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "RAIDER 150 CARB.",
+    "code": "FU150CD3",
+    "remarks": "Phase Out Model",
+    "inputs": [
+     108900,
+     0,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C-SUPPORT+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "LP+E+SUPPORT+1000",
+     "COD+1100",
+     "5000",
+     "15000"
+    ],
+    "source_row": 31,
+    "source_lp": 110900,
+    "source_code": "AAGCN"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "SMASH REVOLUTION SPOKE",
+    "code": "FW110D(Promo:Oct-Dec 2026)",
+    "remarks": "",
+    "inputs": [
+     64400,
+     1500,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C-SUPPORT+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "LP+E+SUPPORT+1000",
+     "COD+1100",
+     "1000",
+     "5000"
+    ],
+    "source_row": 33,
+    "source_lp": 64900,
+    "source_code": "WICN"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "SMASH MAGS TYPE(DISC/DRUM)",
+    "code": "FW110SC(Pro:Oct-Dec 2026)",
+    "remarks": "",
+    "inputs": [
+     69400,
+     1500,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C-SUPPORT+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+1100",
+     "1000",
+     "5000"
+    ],
+    "source_row": 35,
+    "source_lp": 69900,
+    "source_code": "WNCN"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "SMASH FI (SPOKE)",
+    "code": "FV110LA(Pro:Oct-Dec. 2026)",
+    "remarks": "PUSH MODEL",
+    "inputs": [
+     68400,
+     1500,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D-SUPPORT",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "LP+E+SUPPORT+1000",
+     "COD+1100",
+     "1000",
+     "5000"
+    ],
+    "source_row": 37,
+    "source_lp": 68900,
+    "source_code": "WOCN"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "SMASH FI (MAGS)",
+    "code": "FV110LE(Pro:Oct-Dec. 2026)",
+    "remarks": "PUSH MODEL",
+    "inputs": [
+     72400,
+     1500,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D-SUPPORT",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "LP+E+SUPPORT+1000",
+     "COD+1100",
+     "1000",
+     "5000"
+    ],
+    "source_row": 39,
+    "source_lp": 72900,
+    "source_code": "RDCN"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "GIXXER 155 FI",
+    "code": "GSX150RF",
+    "remarks": "",
+    "inputs": [
+     106400,
+     0,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C-SUPPORT+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "LP+E+SUPPORT+1000",
+     "COD+1100",
+     "5000",
+     "10000"
+    ],
+    "source_row": 41,
+    "source_lp": 108400,
+    "source_code": "AGOCI"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "GIXXER SF 155",
+    "code": "GSX150FRF/FRFX",
+    "remarks": "",
+    "inputs": [
+     116900,
+     0,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "LP+E+SUPPORT+1000",
+     "COD+1100",
+     "5000",
+     "10000"
+    ],
+    "source_row": 43,
+    "source_lp": 118900,
+    "source_code": "AAOCN"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "GIXXER 250",
+    "code": "GSX250RL",
+    "remarks": "",
+    "inputs": [
+     182900,
+     0,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C-SUPPORT+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "LP+E+SUPPORT+1000",
+     "COD+1100",
+     "10000",
+     "20000"
+    ],
+    "source_row": 45,
+    "source_lp": 184900,
+    "source_code": "AOICN"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "GIXXER SF 250",
+    "code": "GSX250FRLX/FRLZ",
+    "remarks": "",
+    "inputs": [
+     192900,
+     0,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C-SUPPORT+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "LP+E+SUPPORT+1000",
+     "COD+1100",
+     "20000",
+     "50000"
+    ],
+    "source_row": 47,
+    "source_lp": 194900,
+    "source_code": "ANICN"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "GN160",
+    "code": "GN160RL",
+    "remarks": "NEW MODEL",
+    "inputs": [
+     125000,
+     0,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C-SUPPORT+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "LP+E+SUPPORT+1000",
+     "COD+1100",
+     "10000",
+     "20000"
+    ],
+    "source_row": 49,
+    "source_lp": 127000,
+    "source_code": "ADRCG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "ACCESS 125",
+    "code": "UZ125NEY(PROMO:UNTIL OCT-DEC)",
+    "remarks": "NEW MODEL",
+    "inputs": [
+     85900,
+     3000,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C-SUPPORT+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "LP+E+SUPPORT+1000",
+     "COD+1100",
+     "5000-SUPPORT",
+     "10000"
+    ],
+    "source_row": 51,
+    "source_lp": 84900,
+    "source_code": "OICN"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "ACCESS 125 RIDE CONNECT",
+    "code": "UZ125NES(PROMO: UNTIL OCT-DEC)",
+    "remarks": "NEW MODEL",
+    "inputs": [
+     94900,
+     3000,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C-SUPPORT+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "LP+E+SUPPORT+1000",
+     "COD+1100",
+     "5000-SUPPORT",
+     "10000"
+    ],
+    "source_row": 53,
+    "source_lp": 93900,
+    "source_code": "NMCN"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "SKYDRIVE SPORT-CROSSOVER",
+    "code": "UX110NER",
+    "remarks": "PUSH MODEL",
+    "inputs": [
+     73900,
+     0,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D-SUPPORT",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "LP+E+SUPPORT+1000",
+     "COD+1100",
+     "2500",
+     "8000"
+    ],
+    "source_row": 75,
+    "section": true,
+    "source_lp": 75900,
+    "source_code": "RTCN"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "SKYDRIVE SPORT",
+    "code": "UX110NE",
+    "remarks": "PUSH MODEL",
+    "inputs": [
+     72900,
+     0,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D-SUPPORT",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "LP+E+SUPPORT+1000",
+     "COD+1100",
+     "2500",
+     "8000"
+    ],
+    "source_row": 77,
+    "source_lp": 74900,
+    "source_code": "RICN"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "AVENIS 125",
+    "code": "UN125NE",
+    "remarks": "PUSH MODEL",
+    "inputs": [
+     81400,
+     0,
+     500,
+     1500,
+     2500
+    ],
+    "f": [
+     "SRP+C-SUPPORT-E+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+1100",
+     "6000-SUPPORT-E",
+     "8000"
+    ],
+    "source_row": 79,
+    "source_lp": 80900,
+    "source_code": "OGCN"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "V-STROM 250SX",
+    "code": "DS250RL",
+    "remarks": "PUSH MODEL",
+    "inputs": [
+     229000,
+     0,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C-SUPPORT+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "LP+E+SUPPORT+1000",
+     "COD+1100",
+     "15000",
+     "50000"
+    ],
+    "source_row": 85,
+    "source_lp": 231000,
+    "source_code": "DMACG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "V-STROM 160",
+    "code": "DS160RL",
+    "remarks": "NEW MODEL",
+    "inputs": [
+     146000,
+     0,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "LP+E+SUPPORT+1000",
+     "COD+1100",
+     "15000",
+     "50000"
+    ],
+    "source_row": 87,
+    "source_lp": 148000,
+    "source_code": "AIOCG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "DR160",
+    "code": "DR160RL",
+    "remarks": "NEW MODEL",
+    "inputs": [
+     129000,
+     0,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "LP+E+SUPPORT+1000",
+     "COD+1100",
+     "15000",
+     "50000"
+    ],
+    "source_row": 89,
+    "source_lp": 131000,
+    "source_code": "AMACG"
+   }
+  ],
+  "rates": [
+   0.1845975,
+   0.128433857,
+   0.100462085,
+   0.072708696,
+   0.059047416,
+   0.051019259,
+   0.045803794
+  ],
+  "region": "Luzon"
+ },
+ {
+  "brand": "Skygo",
+  "date": "2026-12-01",
+  "notes": "REBATE 200.00\nPRICE LIST FOR ALL  MUTI BRANCHES\nCOD/INSTALLMENT: FREE LTO REGISTRATION + TPL INSURANCE + HELMET & FUEL+\nLP/COD/LCP: (+FREE MUTI T-SHIRT MUTI BATANGAS CITY, STO. THOMAS, CALAMBA)\nFOR LP(CASH) : FREE LTO REGISTRATION + TPL INSURANCE & FUEL",
+  "rows": [
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "WIZARD 125",
+    "code": "SG125",
+    "remarks": "PROMO / UNTIL 1/31/27",
+    "inputs": [
+     46000,
+     40700,
+     500,
+     1500,
+     1100
+    ],
+    "f": [
+     "SRP-E",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "LP+1000",
+     "1600+46000",
+     "1500",
+     "4000"
+    ],
+    "source_row": 9,
+    "source_lp": 44900,
+    "source_code": "IICN"
+   },
+   {
+    "cash": false,
+    "nearest": true,
+    "model": "KING 150",
+    "code": "SG-150",
+    "remarks": "PROMO / UNTIL 1/31/27",
+    "inputs": [
+     48000,
+     48000,
+     0,
+     0,
+     1000
+    ],
+    "f": [
+     "SRP-E",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+1100",
+     "4000-E",
+     "8000"
+    ],
+    "source_row": 19,
+    "source_lp": 47000,
+    "source_code": "IRCG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "BOLT150",
+    "code": "",
+    "remarks": "PROMO / UNTIL 1/31/27",
+    "inputs": [
+     115000,
+     0,
+     0,
+     0,
+     1000
+    ],
+    "f": [
+     "SRP+C+D-E",
+     "ROUNDUP(LP*1.02,0)",
+     "LP*1.03",
+     "LP+1000",
+     "COD+1100",
+     "4000-E",
+     "8000"
+    ],
+    "source_row": 39,
+    "source_lp": 114000,
+    "source_code": "AAICG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "KING CAB SG200ZH-P1",
+    "code": "",
+    "remarks": "PROMO / UNTIL 1/31/27",
+    "inputs": [
+     188000,
+     0,
+     500,
+     1500,
+     2000
+    ],
+    "f": [
+     "SRP+C+D-E",
+     "ROUNDUP(LP*1.02,0)",
+     "LP*1.03",
+     "LP+1000",
+     "COD+1100",
+     "15000-E",
+     "50000"
+    ],
+    "source_row": 41,
+    "source_lp": 188000,
+    "source_code": "AOOCG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "PRINCE125",
+    "code": "",
+    "remarks": "PROMO / UNTIL 1/31/27",
+    "inputs": [
+     48500,
+     0,
+     500,
+     1500,
+     1000
+    ],
+    "f": [
+     "SRP+C+D-E",
+     "ROUNDUP(LP*1.02,0)",
+     "LP*1.03",
+     "LP+1000",
+     "COD+1100",
+     "4000-E",
+     "8000"
+    ],
+    "source_row": 43,
+    "source_lp": 49500,
+    "source_code": "INCT"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "LANCE150",
+    "code": "(SG150T-L)",
+    "remarks": "PROMO / UNTIL 1/31/27",
+    "inputs": [
+     97000,
+     0,
+     0,
+     0,
+     1000
+    ],
+    "f": [
+     "SRP+C+D-E",
+     "ROUNDUP(LP*1.02,0)",
+     "LP*1.03",
+     "LP+1000",
+     "COD+1100",
+     "1000",
+     "4000"
+    ],
+    "source_row": 45,
+    "source_lp": 96000,
+    "source_code": "NWCG"
+   }
+  ],
+  "rates": [
+   0.1845975,
+   0.128433857,
+   0.100462085,
+   0.072708696,
+   0.059047416,
+   0.051019259,
+   0.045803794
+  ],
+  "region": "Luzon"
+ },
+ {
+  "brand": "Yamaha",
+  "date": "2026-12-16",
+  "notes": "REBATE 200.00\nPRICE LIST FOR ALL  MUTI BRANCHES\nCOD/INSTALLMENT: FREE LTO REGISTRATION + TPL INSURANCE + HELMET & FUEL\nLP/COD/LCP: (+FREE MUTI T-SHIRT MUTI BATANGAS CITY, STO. THOMAS, CALAMBA)\nFOR LP(CASH) : FREE LTO REGISTRATION + TPL INSURANCE & FUEL",
+  "rows": [
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "MIO I 125",
+    "code": "BB39",
+    "remarks": "PUSH MODEL",
+    "inputs": [
+     77900,
+     0,
+     0,
+     0,
+     0
+    ],
+    "f": [
+     "SRP+C+D-SUPPORT",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+1100",
+     "5000-SUPPORT",
+     "10000"
+    ],
+    "source_row": 9,
+    "source_lp": 77900,
+    "source_code": "RRCN"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "MIO I 125",
+    "code": "BB3A",
+    "remarks": "",
+    "inputs": [
+     75900,
+     0,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D",
+     "ROUNDUP(LP*1.02,0)",
+     "LP*1.03",
+     "SRP+C+D+1000",
+     "COD+1100",
+     "5000",
+     "10000"
+    ],
+    "source_row": 11,
+    "source_lp": 77900,
+    "source_code": "RRCN"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "MIO I 125S",
+    "code": "B6B7",
+    "remarks": "Phase Out Model",
+    "inputs": [
+     82900,
+     0,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "LP+1000",
+     "COD+1100",
+     "5000",
+     "10000"
+    ],
+    "source_row": 13,
+    "source_lp": 84900,
+    "source_code": "OICN"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "AEROX STD",
+    "code": "D541",
+    "remarks": "Price Increase",
+    "inputs": [
+     133900,
+     0,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+1100",
+     "5000",
+     "8000"
+    ],
+    "source_row": 15,
+    "source_lp": 135900,
+    "source_code": "AMTCN"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "AEROX SP",
+    "code": "D551",
+    "remarks": "Price Increase",
+    "inputs": [
+     164400,
+     0,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+1100",
+     "5000",
+     "8000"
+    ],
+    "source_row": 17,
+    "source_lp": 166400,
+    "source_code": "AWWCI"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "AEROX LIMITED EDITION",
+    "code": "D542",
+    "remarks": "",
+    "inputs": [
+     133900,
+     0,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+1100",
+     "10000",
+     "20000"
+    ],
+    "source_row": 19,
+    "source_lp": 135900,
+    "source_code": "AMTCN"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "MIO FAZZIO",
+    "code": "BRV2/BRV5/BRV4/BRV6",
+    "remarks": "",
+    "inputs": [
+     93900,
+     0,
+     0,
+     0,
+     0
+    ],
+    "f": [
+     "SRP",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+1100",
+     "3000",
+     "10000"
+    ],
+    "source_row": 21,
+    "source_lp": 93900,
+    "source_code": "NMCN"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "MIO GEAR S",
+    "code": "BYA2",
+    "remarks": "Price Increase",
+    "inputs": [
+     81900,
+     0,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP-SUPPORT+C+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "LP+1000",
+     "COD+1100",
+     "3000",
+     "8000"
+    ],
+    "source_row": 23,
+    "source_lp": 83900,
+    "source_code": "OMCN"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "MIO GRAVIS",
+    "code": "BKV3",
+    "remarks": "",
+    "inputs": [
+     84900,
+     0,
+     0,
+     0,
+     0
+    ],
+    "f": [
+     "SRP-SUPPORT",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+1100",
+     "3000",
+     "8000"
+    ],
+    "source_row": 25,
+    "source_lp": 84900,
+    "source_code": "OICN"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "NMAX ABS 2025",
+    "code": "BUA1/BUA2",
+    "remarks": "Price Increase",
+    "inputs": [
+     158400,
+     0,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+1100",
+     "3000",
+     "8000"
+    ],
+    "source_row": 27,
+    "source_lp": 160400,
+    "source_code": "AWGCI"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "NMAX TECHMAX",
+    "code": "BTU1/BTU2",
+    "remarks": "Price Increase",
+    "inputs": [
+     178400,
+     0,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+1100",
+     "3000",
+     "8000"
+    ],
+    "source_row": 29,
+    "source_lp": 180400,
+    "source_code": "AOGCI"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "LEXI 155",
+    "code": "D7H1",
+    "remarks": "Limited to / Yamaha 3s",
+    "inputs": [
+     99900,
+     0,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+1100",
+     "5000",
+     "10000"
+    ],
+    "source_row": 31,
+    "source_lp": 101900,
+    "source_code": "AGACN"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "XMAX 300 2025",
+    "code": "BSS6",
+    "remarks": "",
+    "inputs": [
+     311000,
+     0,
+     0,
+     0,
+     0
+    ],
+    "f": [
+     "SRP-SUPPORT+C+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+1100",
+     "30000",
+     "90000"
+    ],
+    "source_row": 33,
+    "source_lp": 311000,
+    "source_code": "MAACG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "SNIPER 155 LIMITED EDITION",
+    "code": "DA14",
+    "remarks": "",
+    "inputs": [
+     133900,
+     0,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "LP+1000",
+     "COD+1100",
+     "10000",
+     "20000"
+    ],
+    "source_row": 35,
+    "source_lp": 135900,
+    "source_code": "AMTCN"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "SNIPER 155 STD",
+    "code": "BAY6",
+    "remarks": "Price Increase",
+    "inputs": [
+     125900,
+     0,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "LP+1000",
+     "COD+1100",
+     "5000",
+     "10000"
+    ],
+    "source_row": 37,
+    "source_lp": 127900,
+    "source_code": "ADRCN"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "MT-03",
+    "code": "BRGE",
+    "remarks": "",
+    "inputs": [
+     289000,
+     0,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP-SUPPORT+C+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "LP+1000",
+     "COD+1100",
+     "15000",
+     "20000"
+    ],
+    "source_row": 62,
+    "section": true,
+    "source_lp": 291000,
+    "source_code": "DNACG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "MT-15",
+    "code": "B8D8/B8DE",
+    "remarks": "",
+    "inputs": [
+     180000,
+     0,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+1100",
+     "6500",
+     "10000"
+    ],
+    "source_row": 64,
+    "source_lp": 180000,
+    "source_code": "AOGCG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "PG-1",
+    "code": "BNR1",
+    "remarks": "PUSH MODEL",
+    "inputs": [
+     96400,
+     13500,
+     0,
+     0,
+     0
+    ],
+    "f": [
+     "SRP+C+D-SUPPORT",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "LP+1000",
+     "COD+1100",
+     "2000",
+     "10000"
+    ],
+    "source_row": 68,
+    "source_lp": 82900,
+    "source_code": "ODCN"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "PG-1",
+    "code": "BNR2",
+    "remarks": "Price Increase",
+    "inputs": [
+     92900,
+     0,
+     0,
+     0,
+     0
+    ],
+    "f": [
+     "SRP+C+D-SUPPORT",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "LP+1000",
+     "COD+1100",
+     "5000",
+     "8000"
+    ],
+    "source_row": 70,
+    "source_lp": 92900,
+    "source_code": "NDCN"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "WR155R",
+    "code": "B3MB",
+    "remarks": "",
+    "inputs": [
+     180000,
+     0,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP+C+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+1100",
+     "6500",
+     "10000"
+    ],
+    "source_row": 72,
+    "source_lp": 182000,
+    "source_code": "AODCG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "XTZ125",
+    "code": "2MC7",
+    "remarks": "",
+    "inputs": [
+     90900,
+     0,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP-SUPPORT+C+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+1100",
+     "5000",
+     "10000"
+    ],
+    "source_row": 74,
+    "source_lp": 92900,
+    "source_code": "NDCN"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "XSR 155",
+    "code": "BBSB",
+    "remarks": "",
+    "inputs": [
+     182000,
+     0,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "177900",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+1100",
+     "5000",
+     "10000"
+    ],
+    "source_row": 76,
+    "source_lp": 177900,
+    "source_code": "ARRCN"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "YZF-R3",
+    "code": "D3A5",
+    "remarks": "",
+    "inputs": [
+     299000,
+     0,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP-SUPPORT+C+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "LP+1000",
+     "COD+1100",
+     "15000",
+     "50000"
+    ],
+    "source_row": 78,
+    "source_lp": 301000,
+    "source_code": "MGACG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "YZF-R15M",
+    "code": "BNE5",
+    "remarks": "",
+    "inputs": [
+     204000,
+     0,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP-SUPPORT+C+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "LP+1000",
+     "COD+1100",
+     "8000",
+     "10000"
+    ],
+    "source_row": 80,
+    "source_lp": 206000,
+    "source_code": "DGWCG"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "YTX125",
+    "code": "BR21",
+    "remarks": "",
+    "inputs": [
+     57900,
+     0,
+     500,
+     1500,
+     0
+    ],
+    "f": [
+     "SRP-SUPPORT+C+D",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "LP+SUPPORT+1000",
+     "COD+1100",
+     "8000-SUPPORT",
+     "10000"
+    ],
+    "source_row": 82,
+    "source_lp": 59900,
+    "source_code": "TNCN"
+   }
+  ],
+  "rates": [
+   0.1845975,
+   0.128433857,
+   0.100462085,
+   0.072708696,
+   0.059047416,
+   0.051019259,
+   0.045803794
+  ],
+  "region": "Luzon"
+ },
+ {
+  "brand": "Bajaj",
+  "date": "2026-12-01",
+  "notes": "REBATE 200.00\nPRICE LIST FOR ALL  MUTI BRANCHES\nFREE LTO REGISTRATION + TPL INSURANCE +  FUEL\nLP/COD/LCP: (+FREE MUTI T-SHIRT MUTI BATANGAS CITY, STO. THOMAS, CALAMBA)",
+  "rows": [
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "RE 4s Fi FL 236",
+    "code": "C1AU021S (PROMO: NOV-JAN27)",
+    "remarks": "",
+    "inputs": [
+     212888,
+     2500,
+     1200,
+     500,
+     0
+    ],
+    "f": [
+     "SRP+C+D-SUPPORT",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+D+C+1000",
+     "COD+1100",
+     "5000",
+     "10000"
+    ],
+    "source_row": 13,
+    "source_lp": 212088,
+    "source_code": "DADCGOO"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "RE SPECIAL EDITION 236",
+    "code": "C1AUO21M3/M2/M0/M1/M4 (PROMO: NOV-JAN27)",
+    "remarks": "",
+    "inputs": [
+     258888,
+     2500,
+     1200,
+     500,
+     0
+    ],
+    "f": [
+     "SRP+C+D-SUPPORT",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+C+D+1000",
+     "COD+1100",
+     "5000",
+     "10000"
+    ],
+    "source_row": 17,
+    "source_lp": 258088,
+    "source_code": "DTOCGOO"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "MAXIMA Z",
+    "code": "C1AY1SP (PROMO: NOV-JAN27)",
+    "remarks": "",
+    "inputs": [
+     259888,
+     2500,
+     1200,
+     500,
+     0
+    ],
+    "f": [
+     "SRP+C+D-SUPPORT",
+     "ROUNDUP(LP*1.02,0)",
+     "ROUNDUP(LP*1.03,0)",
+     "SRP+D+1000+C",
+     "COD+1100",
+     "5000",
+     "10000"
+    ],
+    "source_row": 21,
+    "source_lp": 259088,
+    "source_code": "DTNCGOO"
+   },
+   {
+    "cash": false,
+    "nearest": false,
+    "model": "MAXIMA CARGO",
+    "code": "C1ANSEZZ (PROMO: NOV-JAN27)",
+    "remarks": "",
+    "inputs": [
+     257888,
+     2500,
+     1200,
+     500,
+     0
+    ],
+    "f": [
+     "SRP+C+D-SUPPORT",
+     "ROUNDUP(LP*1.02,0)",
+     "LP*1.03",
+     "LP+1000",
+     "COD+1100",
+     "5000",
+     "10000"
+    ],
+    "source_row": 23,
+    "source_lp": 257088,
+    "source_code": "DTRCGOO"
+   }
+  ],
+  "rates": [
+   0.1845975,
+   0.128433857,
+   0.100462085,
+   0.072708696,
+   0.059047416,
+   0.051019259,
+   0.045803794
+  ],
+  "region": "Luzon"
+ }
+]
