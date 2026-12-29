@@ -16,7 +16,7 @@ from starlette.concurrency import run_in_threadpool
 from pricelist.storage import get_store, SetupError, cloud
 from pricelist.service import ACTIONS,process,ConflictError
 
-app = FastAPI(title='MUTI Motorcycle Price Manager',docs_url=None,redoc_url=None,openapi_url=None)
+app = FastAPI(title='MUTI Motorcycle Pricing Management System',docs_url=None,redoc_url=None,openapi_url=None)
 BASE=Path(__file__).resolve().parent/'pricelist'
 COOKIE='scm_price_session'
 LIFETIME=12*60*60

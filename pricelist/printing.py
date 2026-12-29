@@ -182,13 +182,13 @@ def price_pages(g):
             p.txt(X[j]+3,baseline,val,size,b,col,COLS[j]-6,align)
         p.rect(M,y-28,TABLE,2,gold)
         p.rect(M,y-26,TABLE,26,navy)
-        p.rect(X[8],y-26,COLS[8],26,gold)
+        p.rect(X[8],y-26,COLS[8],26,navy)
         p.rect(X[9],y-26,W-M-X[9],26,blue)
         cell(0,y-15,g['brand'].upper(),1,gold,10.6,'left')
         cell(0,y-4,'Model / Code',1,white,8,'left')
         for j,title in enumerate(['Model / Code','Remarks','Promo Period','LP','Debit Card','Credit Card','COD','LCP','DP']):
             if j==0:continue
-            cell(j,y-9,title,1,navy if j==8 else white,9,'left' if j<3 else 'center')
+            cell(j,y-9,title,1,white,9,'left' if j<3 else 'center')
         p.txt(X[9],y-16,'MONTHLY INSTALLMENTS (MONTHS)',8.6,1,white,W-M-X[9],'center')
         for j,t in enumerate(terms,9):cell(j,y-4,str(t),1,white,9.1,'center')
         for n,(lines,remarks,promos,v,h,mark) in enumerate(chunk):
@@ -196,7 +196,7 @@ def price_pages(g):
                 p.rect(M,y,TABLE,h,'.82 .96 .88' if mark=='new' else '1 .93 .66')
                 p.rect(M,y,2,h,'0 .45 .25' if mark=='new' else '.82 .45 0')
             elif n%2:p.rect(M,y,TABLE,h,stripe)
-            p.rect(X[8],y,COLS[8],h,'1 .965 .84')
+            p.rect(X[8],y,COLS[8],h,stripe if n%2 else white)
             for x in X[1:3]:p.rect(x,y,.4,h,rule)
             mid=y+h/2
             def body_cell(j,offset,val,b=0,col=navy,size=9,align='right'):
@@ -214,7 +214,7 @@ def price_pages(g):
             else:
                 p.rect(X[8],mid,W-M-X[8],.4*scale,rule)
                 for j,value in enumerate(v[6:]):
-                    body_cell(8+j%8,-3 if j<8 else 9,value,int(j%8==0),navy if j%8 else ".36 .22 .02",9.45 if j%8 else 9.8)
+                    body_cell(8+j%8,-3 if j<8 else 9,value,int(j%8==0),navy if j%8 else blue,9.45 if j%8 else 9.8)
             y+=h
             if n+1<len(chunk):p.rect(M,y-.4*scale,TABLE,.4*scale,rule)
         result.append(p)

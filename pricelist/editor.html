@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>MUTI | Motorcycle pricing</title><style>
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>MUTI | Motorcycle Pricing Management System</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f2f5fa;color:#142945;font:14px "Segoe UI",Arial,sans-serif}header,nav,.bar,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{background:#102640;color:white;padding:20px 4%;border-bottom:4px solid #fabf32}strong{font-size:22px;letter-spacing:1px;color:#ffd15b}header span{font-size:16px;border-left:1px solid #658099;padding-left:16px}main{margin:26px auto;width:92%}nav{gap:6px}button,input,textarea{font:inherit;border:1px solid #c9d5e3;border-radius:7px;padding:10px 13px;background:white;color:inherit}button{cursor:pointer;font-weight:600;color:#214063}button:hover{border-color:#0965ce;background:#edf5ff}.on,.on:hover{background:#1457a4;color:white;border-color:#1457a4}.yellow,.yellow:hover{background:#ffd159;color:#112947;border-color:#ffd159}.right{margin-left:auto}h1{font-size:27px;margin:0 0 5px}h2{margin:0;font-size:21px}h3{font-size:12px;letter-spacing:1px;color:#33567d;text-transform:uppercase;margin:19px 0 9px}small,aside{color:#5c7087;font-size:13px;line-height:1.55}.bar{margin:25px 0 18px}.card,dialog{background:white;border-radius:12px;border:1px solid #dae3ee;box-shadow:0 5px 16px #15335408;overflow:hidden}.scroll{overflow:auto;max-height:62vh}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{padding:12px 11px;border-bottom:1px solid #e3eaf2}th{position:sticky;top:0;background:#e8eef6;color:#354d6a;font-size:12px}td:first-child,th:first-child{text-align:left;padding-left:18px}td:first-child{max-width:310px;white-space:normal;overflow-wrap:anywhere}tr:hover{background:#f6faff}td button{padding:6px 12px}td:nth-child(5){color:#1259a6;font-weight:600}.dim{opacity:.56}footer{padding:13px 18px;color:#55708a;font-size:13px}dialog{padding:0;width:min(960px,96vw);color:inherit;max-height:94vh;overflow:auto}dialog::backdrop{background:#08203c99}.inner{padding:5px 24px 14px}dialog .bar{padding:16px 24px;margin:0;border-bottom:1px solid #dee7ef}dialog footer{position:sticky;bottom:0;background:white;border-top:1px solid #dae3ee}label{display:block;font-weight:600;font-size:13px;min-width:0}label input:not([type=checkbox]),textarea{display:block;width:100%;font-weight:400;margin-top:5px;padding:9px}textarea{resize:vertical}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px}.formulas{grid-template-columns:repeat(auto-fit,minmax(195px,1fr))}.formulas input{font:13px Consolas,monospace!important}.checks{display:flex;flex-wrap:wrap;gap:18px;margin:15px 0}#preview{background:#f0f6fd;overflow:auto;border-radius:8px}#preview td,#preview th{padding:8px;text-align:right}.error{color:#b52135;padding:8px;font-weight:600}#status{color:#146854}button:disabled{opacity:.5}input:focus,textarea:focus{outline:2px solid #5d9eea}#find{width:235px}.remarks{text-align:left;white-space:normal;min-width:100px;max-width:180px;color:#33567d}.factor-table td,.factor-table th{padding:14px 10px}.factor-notes{line-height:1.7;padding:16px 20px;border-top:1px solid #dae3ee}.factor-notes ul{margin-bottom:0;padding-left:20px}[hidden]{display:none!important}
 
 .regionbar{display:flex;gap:8px;border-bottom:1px solid #d0dbe8;padding-bottom:14px;margin-bottom:14px;align-items:center}.regionbar button{min-width:137px;font-size:15px}.regionbar .on{background:#102640}.logo{width:47px;height:43px;object-fit:contain;background:white;border-radius:6px;padding:3px}.notes{white-space:normal;line-height:1.5}.factor-actions{display:flex;align-items:center;gap:15px;padding:16px 18px;flex-wrap:wrap}.factor-actions select{font:inherit;border:1px solid #c9d5e3;border-radius:7px;padding:8px}.factor-actions label{white-space:nowrap}.factor-note{padding:12px 18px;color:#516678}.promo{white-space:normal;min-width:95px;max-width:145px;text-align:left;font-size:13px}.audit-pass{color:#146854;font-weight:600}.audit-warn{color:#a45708;font-weight:600}.audit-label{font-size:11px;color:#64748b}.compact{padding:8px 10px}.warning{color:#985b00}.label-editor{margin:10px 0;padding:10px;border:1px solid #dbe6f2;border-radius:8px}.label-editor summary{cursor:pointer;font-weight:600;color:#235890}.label-editor .grid{margin-top:10px}.print-plan{padding:9px 12px;border-radius:6px;background:#f0f6fd;margin-top:8px}td:nth-child(5){color:inherit;font-weight:400}#body td:nth-child(6){color:#1259a6;font-weight:600}#factorPanel th,#auditPanel th{text-align:right}#factorPanel th:first-child,#auditPanel th:first-child{text-align:left}#auditPanel td:nth-child(2){text-align:left}
@@ -100,11 +100,11 @@ header .logo{background:white;border-radius:7px;object-fit:contain;padding:2px}
 #side nav button.on small{background:white}
 #pricePanel,#factorPanel,#auditPanel{border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 14px #143c6510}
 #pricePanel th,.factor-table th,#auditPanel th{background:#193b60;color:white;font-weight:600}
-#pricePanel th:nth-child(12),#pricePanel th:nth-child(13){background:#ffce56;color:#17334f}
+#pricePanel th:nth-child(12),#pricePanel th:nth-child(13){background:#193b60;color:white}
 #pricePanel tr.none:nth-child(even) td{background:#f7faff}
 #pricePanel tr.none:hover td,#pricePanel tr.none:has(:checked) td{background:#e7f1ff}
-#pricePanel .dp{padding:6px 5px;background:#fff7dd;color:#624300;border:1px solid #f1dfad;font-weight:650;font-variant-numeric:tabular-nums}
-#pricePanel .dp:hover{background:#ffde81}
+#pricePanel .dp{padding:6px 5px;background:white;color:#125291;border:1px solid #c8d9eb;font-weight:650;font-variant-numeric:tabular-nums}
+#pricePanel .dp:hover{background:#eaf3ff}
 #pricePanel .scroll{max-height:calc(100vh - 390px)}
 #pricePanel td{font-size:13px}
 #pricePanel td small{overflow-wrap:anywhere;white-space:normal}
@@ -143,7 +143,7 @@ header{padding:8px;gap:5px}header button{padding:7px 8px;font-size:12px}header s
 #pricePanel .scroll{overscroll-behavior-x:contain}
 #workContent .grid input{width:100%}
 #workContent #schedule{min-height:105px}
-#workContent #schedule td:first-child{font-weight:700;background:#fff6d9}
+#workContent #schedule td:first-child{font-weight:700;background:#f1f6fc}
 #workContent #schedule th{background:#193b60;color:#fff}
 #workContent #schedule td,#workContent #schedule th{padding:12px 8px}
 button{font-weight:600;border-radius:8px;transition:background .15s,box-shadow .15s,transform .12s}
@@ -203,16 +203,84 @@ header span:not(#roleName){min-width:calc(100% - 135px)}
 .ilogo{--glyph:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTMgNGgxOHYxNkgzWiBNMyAxN2w2LTYgNCA0IDMtMyA1IDUgTTE2IDhoLjUiLz48L3N2Zz4=")}
 .isave{--glyph:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTQgMTJsNSA1TDIwIDYiLz48L3N2Zz4=")}
 .idownload{--glyph:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTEyIDN2MTIgTTcgMTBsNSA1IDUtNU00IDE2djVoMTZ2LTUiLz48L3N2Zz4=")}
+main{container-type:inline-size}
+.controlStrip{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:10px;overflow-x:auto;white-space:nowrap;padding:10px 12px;margin-bottom:14px;border:1px solid #d6e1ed;background:white;scrollbar-width:thin;scrollbar-color:#9cb2ce #eff4fb}
+.controlStrip:has(#options[hidden]){display:none}
+.controlStrip #dateBar,.controlStrip #options,.controlStrip #marksBar{display:flex;align-items:center;flex:none;flex-wrap:nowrap;border:0;padding:0;margin:0;gap:6px}
+.controlStrip #options,.controlStrip #marksBar{border-left:1px solid #d6e1ed;padding-left:10px}
+.controlStrip #dateBar{gap:9px}
+.controlStrip #dateBar .right{margin:0}
+.controlStrip #dateBar input{width:131px;padding:7px;margin-left:7px}
+.controlStrip #dateScope{color:#4b637e}
+.controlStrip :is(button,label,small),.controlStrip #marksBar button{font-size:12.5px}
+.controlStrip button,.controlStrip #marksBar button{padding:8px 9px}
+.controlStrip #marksBar label{display:flex;align-items:center;gap:4px}
+.controlStrip #marksBar input{margin:0}
+#filters{margin:0 0 0 auto;padding:0}
+main>.bar>.right{margin-left:0}
+#filters #find{margin:0;width:clamp(190px,22cqw,340px);padding:10px}
+#pricePanel .scroll{max-height:calc(100vh - 325px)}
+#pricePanel tr.changed td:is(:nth-child(12),:nth-child(13)){background:#f4f8fd}
+#pricePanel .dp:hover{border-color:#5d94c4}
+.viewer .controlStrip #options{padding:0;border:0}
+@container(max-width:1310px){
+.controlStrip{padding:9px 8px;gap:6px}
+.controlStrip #dateBar,.controlStrip #options,.controlStrip #marksBar{gap:5px}
+.controlStrip #options,.controlStrip #marksBar{padding-left:6px}
+.controlStrip #dateBar button:before{display:none}
+.controlStrip :is(button,label,small),.controlStrip #marksBar button{font-size:12px}
+.controlStrip button,.controlStrip #marksBar button{padding:8px 6px}
+.controlStrip #dateBar input{width:122px;margin-left:5px;font-size:12px}
+}
+@container(max-width:1120px){
+.controlStrip :is(button,label,small),.controlStrip #marksBar button{font-size:11.5px}
+.controlStrip button,.controlStrip #marksBar button{padding:8px 4px}
+.controlStrip #dateBar input{width:112px;padding:6px 3px}
+.controlStrip #dateBar,.controlStrip #options,.controlStrip #marksBar{gap:4px}
+}
+@container(max-width:930px){
+main>.bar{flex-wrap:wrap}
+#filters{order:3;width:100%;margin:0}
+#filters #find{width:100%}
+.controlStrip button,.controlStrip #marksBar button{padding:9px}
+.controlStrip :is(button,label,small),.controlStrip #marksBar button{font-size:13px}
+.controlStrip #dateBar input{width:130px}
+}
+@media(max-width:760px){
+header span:not(#roleName){font-size:14px;max-width:calc(100% - 135px);white-space:normal}
+#pricePanel .scroll{max-height:56vh}
+}
+@container(max-width:1150px) and (min-width:930px){
+.controlStrip :is(button,label,small),.controlStrip #marksBar button,.controlStrip #dateBar input{font-family:Arial,sans-serif;font-size:12px;letter-spacing:-.1px}
+.controlStrip #dateBar,.controlStrip #options,.controlStrip #marksBar{gap:4px}
+.controlStrip #dateBar input{width:112px}
+.controlStrip #dateBar button,.controlStrip #options button,.controlStrip #marksBar button{padding:8px 5px}
+}
+@media(min-width:1151px) and (max-width:1330px){
+.workspace{grid-template-columns:187px minmax(0,1fr)}
+#side{padding-left:8px;padding-right:8px}
+main{padding-left:12px;padding-right:12px}
+}
+@container(min-width:930px) and (max-width:1105px){
+.controlStrip #dateBar,.controlStrip #options{zoom:0.94}
+.controlStrip #dateBar button,.controlStrip #options button,.controlStrip #marksBar button{padding:8px 4px}
+#pricePanel td,#pricePanel th{padding-left:4px;padding-right:4px}
+#pricePanel .rowEdit:before{display:none}
+#pricePanel .rowEdit{padding:7px}
+#pricePanel .dp{padding:6px 4px}
+}
+@container(min-width:930px) and (max-width:1025px){
+.controlStrip #dateBar,.controlStrip #options{zoom:0.89}
+}
 </style>
-<header><button id=menu aria-label="Toggle navigation" aria-controls=side onclick="sideOpen(document.body.classList.contains('collapsed'))">☰</button><img id=mutiLogo class=logo alt="MUTI"><img id=hondaLogo class=logo alt="Hondasoc"><span>MC Price Manager</span><span class=right id=roleName></span><button class="ico ilog" onclick="openChanges()">Price history</button><button class="adminOnly ico iuser" onclick="accessPanel()">User access</button><button class="editOnly ico iarchive" onclick="backups()">Archive</button><button class="ico iout" onclick="signOut()">Sign out</button></header>
+<header><button id=menu aria-label="Toggle navigation" aria-controls=side onclick="sideOpen(document.body.classList.contains('collapsed'))">☰</button><img id=mutiLogo class=logo alt="MUTI"><img id=hondaLogo class=logo alt="Hondasoc"><span>Motorcycle Pricing Management System</span><span class=right id=roleName></span><button class="ico ilog" onclick="openChanges()">Price history</button><button class="adminOnly ico iuser" onclick="accessPanel()">User access</button><button class="editOnly ico iarchive" onclick="backups()">Archive</button><button class="ico iout" onclick="signOut()">Sign out</button></header>
 <div class=workspace>
 <aside id=side><h3>Region</h3><div class=regionbar id=regions></div><h3>Brand lists</h3><nav id=tabs></nav><select id=jump aria-label="Choose a brand or tool" onchange="selectList(isNaN(this.value)?this.value:Number(this.value))"></select></aside>
 <main>
 <div class=bar><div><div id=crumb></div><h1 id=title></h1><small id=summary></small></div>
-<div class="right tools"><button class="ico ilist" id=settingsBtn onclick="settings()">List settings</button><button class="ico iprint" id=printToggle onclick="panel('printbar',this)">Print &amp; PDF</button><button class="ico iadd on" id=addBtn onclick="edit(-1)">Add model</button></div></div>
+<div class=tools id=filters><input class=right id=find type=search aria-label="Search models" placeholder="Search model, LP code or promo" oninput="render()"></div><div class="right tools"><button class="ico ilist" id=settingsBtn onclick="settings()">List settings</button><button class="ico iprint" id=printToggle onclick="panel('printbar',this)">Print &amp; PDF</button><button class="ico iadd on" id=addBtn onclick="edit(-1)">Add model</button></div></div>
 <div id=printbar hidden><label for=scope>Print selection</label><select id=scope></select><button class=on onclick="showFile()">Preview PDF</button><button onclick="showFile(true)">Print…</button><button class="ico idownload" id=downloadSelected onclick="downloadScope()">Download PDF</button><small id=limitInfo></small></div>
-<div class=card id=dateBar><label>Effective date <input type=date id=brandDate></label><button class="ico isave" onclick="saveDate()">Apply date</button><small id=dateScope></small><button class="right ico ilogo" onclick="brandLogos()">Logo settings</button><button onclick="resetMarks()">Start new comparison</button></div>
-<div class=tools id=filters><input class=right id=find type=search aria-label="Search models" placeholder="Search model, LP code or promo" oninput="render()">
+<div class="card controlStrip"><div id=dateBar><label>Effective date <input type=date id=brandDate></label><button class="ico isave" onclick="saveDate()">Apply date</button><small id=dateScope></small><button class="right ico ilogo" onclick="brandLogos()">Logo settings</button><button onclick="resetMarks()">Start new comparison</button></div>
 <div class=tools id=options><button id=active onclick="toggleView(false)"></button><button id=inactive onclick="toggleView(true)"></button>
 <div id=marksBar><button class=changedTag id=changeCount onclick="filterMark('changed')"></button><button class=newTag id=newCount onclick="filterMark('new')"></button><label><input type=checkbox id=onlyMarks onchange="markFilter='';render()"> Highlighted only</label></div></div></div>
 <div class=card id=pricePanel><div class=tools id=actions><button id=marked onclick="selectMarked()">Select highlighted</button><small id=selected></small><button id=clearPicks onclick="selectAll(false)">Clear selection</button><button class=right id=switchMany onclick="changeStatus()"></button><button class="ico iedit" id=editMany onclick="startBulk()">Edit selected</button></div>

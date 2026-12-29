@@ -1,4 +1,4 @@
-# MUTI MC Price Manager | January 2027
+# MUTI Motorcycle Pricing Management System | January 2027
 
 ## Cloud setup
 
@@ -20,9 +20,20 @@ Use separate preview and production databases and secrets. Keep the repository
 private because the bundled catalogs contain internal prices and formulas.
 Do not publish the folder as a static site.
 
-Sign in as admin. To replace an existing catalog follow START_HERE.txt.
-To keep the installed catalog, skip the January replacement. A fresh installation
-loads January automatically. Local SQLite files are independent of PostgreSQL.
+## Automatic January replacement
+
+On first database initialization this release replaces both regional catalogs
+with the January workbooks. An existing, different catalog is saved in Archive
+before replacement. The import also records price changes in Price history.
+All 247 models start with January comparison values. Accounts, existing
+archives, logo placement and Factorial display preferences are retained.
+Page limits return to automatic. The import marker is kept in the database
+separately from price snapshots. Restarts and redeployments preserve edits.
+
+Sign in and check Honda in Luzon for 35 active models and Mindanao for 47.
+The first BEAT FI (STD) PLAYFUL has LP 76,150 in both regions. Its first
+downpayment is 1,000 in Luzon and 5,000 in Mindanao.
+Local SQLite and cloud PostgreSQL databases are separate.
 
 ## Permissions
 

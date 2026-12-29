@@ -67,10 +67,39 @@ class Store:
                     PRIMARY KEY(version,seq))''')
                 c.execute('CREATE TABLE IF NOT EXISTS scm_staff (name TEXT PRIMARY KEY,role TEXT NOT NULL,token TEXT NOT NULL,salt TEXT NOT NULL,digest TEXT NOT NULL)')
                 c.execute('CREATE TABLE IF NOT EXISTS scm_login_attempts (client TEXT PRIMARY KEY, attempts INTEGER NOT NULL, expires BIGINT NOT NULL)')
-                if not c.execute('SELECT id FROM scm_price_state WHERE id=1').fetchone():
-                    seed=upgrade(read_json('original.json'))
-                    self.execute(c,'INSERT INTO scm_price_state (id,version,payload) VALUES (1,0,%s) ON CONFLICT (id) DO NOTHING',(dump(seed),))
+                c.execute('CREATE TABLE IF NOT EXISTS scm_catalog_imports (edition TEXT PRIMARY KEY)')
+                self.install_january(c)
             self.ready=True
+
+    def install_january(self,c):
+        """Replace both lists once, including databases initialized by earlier releases."""
+        edition='2027-01-mindanao-luzon-refresh'
+        if self.execute(c,'SELECT edition FROM scm_catalog_imports WHERE edition=%s',(edition,)).fetchone():
+            return
+        from .service import validate
+        from .changes import record
+        catalog=upgrade(read_json('original.json'))
+        counts=[sum(len(g['rows']) for g in catalog['groups'] if g['region']==r)
+                for r in ('Mindanao','Luzon')]
+        if counts != [141,106]:
+            raise SetupError('Incomplete January workbook data.')
+        validate(catalog)
+        if c.execute('SELECT id FROM scm_price_state WHERE id=1').fetchone():
+            prior,version=self.read_state(c,write=True)
+            # Keep the user's display choices, never old prices or payment factors.
+            catalog['settings']=prior['settings']
+            by_brand={(g['region'],g['brand']):g for g in prior['groups']}
+            for group in catalog['groups']:
+                old=by_brand.get((group['region'],group['brand']),{})
+                if 'logos' in old:group['logos']=old['logos']
+            if prior != catalog:
+                self.snapshot(c,prior,version,'Before January workbook refresh')
+                record(self,c,prior,catalog,version+1,'System','january')
+                self.save_state(c,catalog,version+1)
+        else:
+            self.execute(c,'INSERT INTO scm_price_state (id,version,payload) VALUES (1,0,%s)',(dump(catalog),))
+        # The import, snapshot and marker commit or roll back together.
+        self.execute(c,'INSERT INTO scm_catalog_imports (edition) VALUES (%s)',(edition,))
 
     def read_state(self,c,write=False):
         sql='SELECT version,payload FROM scm_price_state WHERE id=1'

@@ -1,23 +1,23 @@
-MUTI MC PRICE MANAGER  |  JANUARY 2027
+MUTI MOTORCYCLE PRICING MANAGEMENT SYSTEM  |  JANUARY 2027
 
 New installation
 The app starts with 141 Mindanao models and 106 Luzon models.
 The archive starts empty. Sign in as admin using the configured password.
 
 Existing installation
-Deploy the full folder as a FastAPI app. Retain your private database and
-environment variables. Your current lists stay in place until you choose
-Archive > Load January lists and enter JANUARY. This replaces both regions
-and print settings. The previous data is automatically archived.
+Deploy this full release to the same FastAPI project and retain the
+database connection and environment variables. On first database access,
+both lists are replaced automatically. A recovery copy of a different
+current catalog is saved in Archive. The change runs once per database.
+Later restarts keep your edits. There is no manual import step.
 
-Review both PDFs before clearing saved copies. Archive > Clear archive
-requires CLEAR and permanently removes saved versions for both regions,
-including any previous price history. Current prices, inactive rows and
-staff accounts are retained. Future edits create fresh automatic copies.
+Check Luzon > Honda for 35 active models and Mindanao > Honda for 47.
+The first BEAT FI (STD) PLAYFUL has LP 76,150 in both lists.
+The December dates on some January sheets match the workbook headers.
 
 Daily work
 Use the menu button to show or hide navigation. Pick a region and brand.
-Click either gold DP amount to change the downpayment and preview payments.
+Click either blue DP amount to change the downpayment and preview payments.
 On phones, use the DP shortcut under the model. Use Edit to set formulas.
 Use Logo settings for brand pages. Factorial has separate logo controls.
 Choose Print & PDF, select the scope and preview before printing.

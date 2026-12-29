@@ -39,6 +39,31 @@ class WebFlow(unittest.TestCase):
         self.call('clear-archive',dict(confirm='CLEAR',version=3,ids=ids))
         self.assertEqual(len(self.call('changes').json()['items']),2)
 
+    def test_january_import_once(self):
+        import sqlite3,json
+        from pricelist.catalog import upgrade,read_json
+        previous=upgrade(read_json('original.json'))
+        honda=previous['groups'][8]['rows']
+        honda[0]['inputs'][1]=3000
+        honda.extend(copy.deepcopy(honda[:2]))
+        path=os.environ['SCM_LOCAL_DB']
+        with sqlite3.connect(path) as c:
+            c.execute('CREATE TABLE scm_price_state (id INTEGER PRIMARY KEY,version BIGINT NOT NULL,payload TEXT NOT NULL)')
+            c.execute('INSERT INTO scm_price_state VALUES (1,11,?)',(json.dumps(previous),))
+        self.login()
+        result=self.call('load').json()
+        self.assertEqual(result['version'],12)
+        self.assertEqual(len(result['data'][8]['rows']),35)
+        self.assertEqual(result['values'][8][0][0],76150)
+        self.assertEqual(result['data'],upgrade(read_json('original.json'))['groups'])
+        backup,=self.call('versions').json()
+        self.assertEqual(self.call('retrieve',{'id':backup['id']}).json(),previous)
+        group=result['data'][8]
+        group['rows'][0]['f'][5]='1800'
+        self.call('save',dict(index=8,version=12,group=group))
+        get_store_for.cache_clear()
+        self.assertEqual(self.call('load').json()['values'][8][0][6],1800)
+
     def test_permissions(self):
         self.login()
         u=dict(name='test_staff',password=PW,role='viewer',create=True)
@@ -139,7 +164,7 @@ class WebFlow(unittest.TestCase):
         self.assertEqual(self.client.post('/login',json={'password':PW}).status_code,403)
         self.assertEqual(self.client.post('/login',json={'password':'bad'},headers=HEAD).status_code,401)
         self.login()
-        self.assertIn('MC Price Manager',self.client.get('/').text)
+        self.assertIn('Motorcycle Pricing Management System',self.client.get('/').text)
         self.assertEqual(self.client.get('/assets/muti.jpg').status_code,200)
         self.assertEqual(self.client.get('/assets/hondasoc.jpg').status_code,200)
         s=self.call('load').json()
