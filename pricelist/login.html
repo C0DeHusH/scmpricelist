@@ -26,8 +26,8 @@ input,button{font:inherit;padding:15px;border:none;background:white}input{width:
 <path d="M181 83L251 84 221 126H189Z" fill="#345881"/><path d="M196 91H232M201 100H225M206 109H218" stroke="#aecae6" stroke-width="3"/>
 <path d="M277 35L303 43 305 59 285 57Z" fill="#ffcf53"/><path d="M128 125L71 104 68 113 132 137H170" stroke="#a4c0df" stroke-width="7"/>
 </svg></header>
-<form id=login><div class=label>STAFF ACCESS</div><h2>Sign in</h2><p>Enter your system password to manage motorcycle prices and view price history.</p>
-<label for=password>System password</label><div class=entry><input id=password type=password autocomplete=current-password required autofocus maxlength=1024 placeholder="Enter password"><button type=button id=toggle aria-controls=password aria-label="Show password" aria-pressed=false>Show</button></div>
+<form id=login><div class=label>STAFF ACCESS</div><h2>Sign in</h2><p>Use your assigned account to open the regional price lists.</p>
+<label for=username>Username</label><div class=entry style="margin-bottom:16px"><input id=username autocomplete=username required maxlength=40 value="admin"></div><label for=password>Password</label><div class=entry><input id=password type=password autocomplete=current-password required autofocus maxlength=1024 placeholder="Enter password"><button type=button id=toggle aria-controls=password aria-label="Show password" aria-pressed=false>Show</button></div>
 <button type=submit id=submit>Sign in &nbsp; →</button><p id=status role=alert></p><small>Authorized MUTI personnel only</small></form></main>
 <script>
 const pass=document.getElementById('password'),toggle=document.getElementById('toggle');
@@ -40,5 +40,5 @@ function reveal(show){
 toggle.onclick=()=>{reveal(pass.type==='password');pass.focus()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)reveal(false)});
 document.getElementById('login').addEventListener('submit',()=>reveal(false));
-document.getElementById('login').onsubmit=async e=>{e.preventDefault();let button=document.getElementById('submit'),status=document.getElementById('status');button.disabled=true;status.textContent='Signing in…';try{const r=await fetch('/login',{method:'POST',headers:{'Content-Type':'application/json','X-SCM-Request':'1'},credentials:'same-origin',body:JSON.stringify({password:document.getElementById('password').value})});let v=await r.json();if(!r.ok)throw Error(typeof v==='string'?v:'Sign in failed');location.replace('/')}catch(err){status.textContent=err.message;button.disabled=false}};
+document.getElementById('login').onsubmit=async e=>{e.preventDefault();let button=document.getElementById('submit'),status=document.getElementById('status');button.disabled=true;status.textContent='Signing in…';try{const r=await fetch('/login',{method:'POST',headers:{'Content-Type':'application/json','X-SCM-Request':'1'},credentials:'same-origin',body:JSON.stringify({name:document.getElementById('username').value,password:document.getElementById('password').value})});let v=await r.json();if(!r.ok)throw Error(typeof v==='string'?v:'Sign in failed');location.replace('/')}catch(err){status.textContent=err.message;button.disabled=false}};
 </script></body></html>

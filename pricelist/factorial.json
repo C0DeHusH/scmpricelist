@@ -20,5 +20,9 @@
     "[Balance x 3% (N) (+P2,000.00 S.F.)] divided by N",
     "* Sometimes P2,000.00 S.F. can be considered, depending on competitors price.",
     "Legend: N = No. of month ;   S.F. = Service Fee"
-  ]
+  ],
+  "dates": {
+    "Mindanao": "2027-01-02",
+    "Luzon": "2026-12-01"
+  }
 }

@@ -14,44 +14,53 @@ SECRET='test-session-key-do-not-use-in-production-123'
 HEAD={'Origin':'http://testserver','X-SCM-Request':'1'}
 
 class WebFlow(unittest.TestCase):
-    def test_live_and_legacy_reset(self):
+    def test_permissions(self):
         self.login()
-        s=self.call('load').json()
-        g=s['data'][0]
-        g['rows'][0]['inputs'][0]+=1000
-        g['rows'][1]['inactive']=True
-        live=self.call('live',dict(rows=g['rows'][:2],rates=g['rates'])).json()
-        self.assertEqual(self.call('versions').json(),[])
-        edited=self.call('save',dict(index=0,version=0,group=g)).json()
-        self.assertEqual(live[0]['values'],edited['values'][0][0])
-        self.assertTrue(edited['data'][0]['rows'][1]['inactive'])
-        self.assertEqual(self.call('history',dict(index=0)).json()[0]['count'],49)
-        reset=dict(index=0,scope='all',version=1,undo=False)
-        self.call('reset-legacy',reset,400)
-        reset['confirm']='CLEAR'
-        self.assertEqual(self.call('reset-legacy',reset).json()['count'],1)
-        self.assertFalse(self.call('history',dict(index=0)).json())
-        self.assertEqual(self.call('backup').json()['groups'][0],g)
-        self.assertEqual(len(self.call('versions').json()),1)
-        g['rows'][0]['inputs'][0]+=500
-        self.call('save',dict(index=0,version=1,group=g))
-        info=self.call('legacy-info',dict(index=0)).json()
-        self.assertEqual(info['items'][0]['count'],48)
-        self.assertEqual(info['cleared'],1)
-        reset.update(version=2,scope='brand',undo=True)
-        self.call('reset-legacy',reset)
-        self.assertEqual(len(self.call('history',dict(index=0)).json()),2)
+        u=dict(name='test_staff',password=PW,role='viewer',create=True)
+        self.call('staff',u)
+        admin=self.client
+        with TestClient(app) as client:
+            def signin():
+                self.assertEqual(client.post('/login',json=u,headers=HEAD).status_code,200)
+            signin()
+            self.client=client
+            self.assertEqual(self.call('load').json()['role'],'viewer')
+            self.call('pdf',{'region':'Mindanao'})
+            for action in ('clear-archive','save','staff','versions','backup','restore','january'):
+                self.call(action,{},403)
+            self.client=admin
+            self.call('staff',dict(name=u['name'],role='editor'))
+            self.client=client
+            self.call('load',expected=401)
+            signin()
+            self.call('snapshot',dict(version=0,label='Staff'))
+            self.call('staff',{},403)
+            self.call('clear-archive',{},403)
+            self.client=admin
+            self.call('staff',dict(name=u['name'],role='disabled'))
+            self.assertEqual(client.post('/api/load',headers=HEAD).status_code,401)
+            self.assertEqual(client.post('/login',headers=HEAD,json=u).status_code,401)
 
-    def test_save_fails_if_legacy_fails(self):
-        from unittest.mock import patch
+    def test_downpayments_and_clear(self):
         self.login()
-        before=self.call('backup').json()
-        group=copy.deepcopy(before['groups'][0])
-        group['rows'][0]['inputs'][0]+=1000
-        with patch('pricelist.storage.Store.archive',side_effect=RuntimeError('test failure')):
-            self.call('save',dict(index=0,version=0,group=group),503)
-        self.assertEqual(self.call('backup').json(),before)
+        state=self.call('load').json()
+        group=state['data'][0]
+        row=group['rows'][0]
+        row['f'][5:]=['999999','20000']
+        self.call('save',dict(version=0,index=0,group=group),400)
+        row['f'][5]='3500'
+        saved=self.call('save',dict(version=0,index=0,group=group)).json()
+        self.assertEqual(saved['values'][0][0][6],3500)
+        self.assertEqual(saved['values'][0][0][14],20000)
+        for k in (7,15):self.assertNotEqual(saved['values'][0][0][k],state['values'][0][0][k])
+        reset=self.call('january',dict(version=1,confirm='JANUARY')).json()
+        self.assertEqual(reset['values'],state['values'])
+        clear=dict(version=2,confirm='CLEAR',ids=[])
+        self.call('clear-archive',clear,400)
+        clear['ids']=[x['id'] for x in self.call('versions').json()]
+        self.call('clear-archive',clear)
         self.assertEqual(self.call('versions').json(),[])
+        self.assertEqual(self.call('load').json()['values'],state['values'])
 
     def test_archive_and_batch(self):
         self.login()
@@ -101,7 +110,6 @@ class WebFlow(unittest.TestCase):
         self.assertIn('Sign in',self.client.get('/').text)
         self.call('load',expected=401)
         self.assertEqual(self.client.get('/assets/muti.jpg').status_code,401)
-        self.assertEqual(self.client.get('/previous-pdf/Both').status_code,401)
         self.assertEqual(self.client.get('/pricelist/original.json').status_code,404)
         self.assertEqual(self.client.post('/login',json={'password':PW}).status_code,403)
         self.assertEqual(self.client.post('/login',json={'password':'bad'},headers=HEAD).status_code,401)
@@ -109,12 +117,11 @@ class WebFlow(unittest.TestCase):
         self.assertIn('MC Price Manager',self.client.get('/').text)
         self.assertEqual(self.client.get('/assets/muti.jpg').status_code,200)
         self.assertEqual(self.client.get('/assets/hondasoc.jpg').status_code,200)
-        self.assertTrue(self.client.get('/previous-pdf/Both').content.startswith(b'%PDF'))
         s=self.call('load').json()
         self.assertEqual(len(s['data']),14)
-        self.assertEqual(sum(len(g['rows']) for g in s['data']),251)
+        self.assertEqual(sum(len(g['rows']) for g in s['data']),247)
         self.assertTrue(all(a['source_match'] for arr in s['audit'] for a in arr))
-        self.assertEqual(sum(len(g['rows']) for g in s['data'] if g['region']=='Luzon'),108)
+        self.assertEqual(sum(len(g['rows']) for g in s['data'] if g['region']=='Luzon'),106)
         for region in ('Mindanao','Luzon','Both'):
             content=self.call('pdf',{'region':region}).content
             self.assertTrue(content.startswith(b'%PDF'))
@@ -137,10 +144,6 @@ class WebFlow(unittest.TestCase):
         self.assertLessEqual(newer['print_stats'][0]['pages'],2)
         self.assertEqual(newer['data'][8]['date'],s['data'][8]['date'])
         self.call('save',{'index':0,'group':old,'version':0},409)
-        hist=self.call('history',{'index':0}).json()
-        self.assertEqual(len(hist),1);self.assertEqual(hist[0]['date'],old['date'])
-        self.assertTrue(self.call('legacy',{'index':0,'id':hist[0]['id']}).content.startswith(b'%PDF'))
-        self.call('legacy',{'index':1,'id':hist[0]['id']},400)
         s2=self.call('save-settings',{'region':'Mindanao','settings':{'decimals':3,'factorial_notes':False,'logos':{'muti':'top-left','hondasoc':'hidden'}},'version':newer['version']}).json()
         self.assertEqual(s2['settings']['Mindanao']['decimals'],3)
         self.assertEqual(s2['settings']['Luzon']['decimals'],9)
@@ -154,7 +157,6 @@ class WebFlow(unittest.TestCase):
         saved=self.call('load').json()
         self.assertEqual(saved['version'],4)
         self.assertEqual(saved['data'][0]['date'],'2027-02-01')
-        self.assertEqual(len(self.call('history',{'index':0}).json()),3)
         self.assertEqual(self.client.post('/logout',headers=HEAD).status_code,200)
         self.call('load',expected=401)
 

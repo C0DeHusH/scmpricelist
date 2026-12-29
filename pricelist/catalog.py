@@ -81,7 +81,7 @@ def upgrade(raw):
     from .engine import price
     sources={(region,g['brand'],row['source_row']):[row['inputs'][0],*price(row,g['rates'])]
              for region,name in zip(REGIONS,['original.json','luzon.json'])
-             for g in read_json(name) for row in g['rows']}
+             for g in read_json(name) for row in g['rows']} if any('baseline' not in row for g in groups for row in g['rows']) else {}
     for g in groups:
         g.setdefault('logos',{'default':{'muti':'top-right','hondasoc':'top-right' if g['region']=='Mindanao' and g['brand']=='Honda' else 'hidden'}})
         for row in g['rows']:

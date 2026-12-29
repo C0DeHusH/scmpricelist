@@ -1,162 +1,83 @@
-# MUTI SCM Motorcycle Price Manager — V10 Cloud / Vercel Edition
-Read START_HERE.txt first for V7–V9 upgrades, batch editing and backups.
+# MUTI MC Price Manager | January 2027
 
-## What is included
+## Cloud setup
 
-This is a complete Python FastAPI project upgraded from the supplied V7 ZIP.
-It has the required Vercel entrypoint `app.py`, root route `/`, dependency
-manifest, Python version and FastAPI project configuration. The original 14
-regional brand lists (143 Mindanao models and 108 Luzon models), source LP
-codes, editable inputs/formulas, logos, highlights, per-brand effective dates,
-remarks/promo columns, page limits, Factorial sheet and landscape 13 × 8.5 in
-PDF preview/download/printing are preserved.
+Use the extracted directory containing app.py as the project root in the
+private Vercel FastAPI project. Replace the application tree to remove
+obsolete modules and reference PDFs. Keep private environment settings
+and the existing database outside the source tree. Deploy the Python app
+with the included vercel.json and requirements.txt. Leave static output
+and custom build overrides unset.
 
-**Important:** Do not upload this as a static Vercel Drop site. It needs a
-Python backend and a real PostgreSQL database. Keep the repository PRIVATE:
-it contains internal price calculations and source pricing. The original
-V6 ZIP is unchanged.
+| Variable | Value |
+| --- | --- |
+| DATABASE_URL | Private PostgreSQL connection string with SSL and table creation and read/write privileges. POSTGRES_URL is also accepted. |
+| SCM_ADMIN_PASSWORD | Administrator password of 12 to 1,024 characters |
+| SCM_SESSION_SECRET | Random secret of at least 32 characters |
 
-## Deploy to the existing Vercel project
+Generate a secret with `python -c "import secrets; print(secrets.token_urlsafe(48))"`.
+Use separate preview and production databases and secrets. Keep the repository
+private because the bundled catalogs contain internal prices and formulas.
+Do not publish the folder as a static site.
 
-1. Extract the ZIP. The folder that contains `app.py`, `vercel.json`,
-   `requirements.txt`, `.python-version` and `pricelist/` is the project root.
-   Include the complete folder, including hidden configuration files.
-2. Open your Vercel dashboard and select the existing **scmpricelist** project.
-   Connect a **private** GitHub repository containing the extracted files.
-   In **Settings → Build and Deployment**, select FastAPI (the supplied
-   config also sets it), correct the Root Directory, and turn off any old
-   Build Command, Install Command or Output Directory overrides left over
-   from the previous 404 deployment. Do not set an output directory like dist.
-3. In Vercel's Marketplace/Storage, connect a private PostgreSQL database
-   such as Neon to this project. Choose a plan suitable for company use.
-   Copy the pooled, SSL-required PostgreSQL connection string into
-   `DATABASE_URL` (some integrations provide `POSTGRES_URL`, also supported).
-   The database user must be allowed to create tables and read/write them.
-   Use separate databases and secrets for Production and Preview.
-4. In **Settings → Environment Variables**, add these for Production.
-   If deploying a Preview, configure separate preview values first.
+Sign in as admin. To replace an existing catalog follow START_HERE.txt.
+To keep the installed catalog, skip the January replacement. A fresh installation
+loads January automatically. Local SQLite files are independent of PostgreSQL.
 
-   | Variable | Value |
-   | --- | --- |
-   | DATABASE_URL | Private PostgreSQL connection URL from the provider; retain SSL options |
-   | SCM_ADMIN_PASSWORD | Your own strong administrator password, at least 12 characters |
-   | SCM_SESSION_SECRET | A random secret, at least 32 characters |
+## Permissions
 
-   Generate a secure random secret locally with:
-   ```powershell
-   python -c "import secrets; print(secrets.token_urlsafe(48))"
-   ```
-   Enter the generated value as SCM_SESSION_SECRET in Vercel. Do not commit
-   any actual password, database URL or session secret to Git or include them
-   in the ZIP. Treat all three as sensitive. No default cloud password exists.
-5. Commit/push the complete project to the linked private repository and
-   redeploy the latest commit to Production. Open
-   https://scmpricelist.vercel.app/ after the deployment reports Ready.
-   If your existing project has a different alias, use its assigned URL.
-6. The first screen should be Sign in. If a setup-required page appears
-   instead of 404, verify the three environment values and redeploy.
-   Enter your configured admin password. On first successful database
-   access, application tables and the 251 starting models are created.
-   Changes are saved in the shared database. Redeploying does not reset it.
+Viewers can see all internal fields and print price lists. Editors can also
+edit both regions, manage settings, download private data and use saved copies.
+Only admin can manage staff, replace lists, restore a snapshot or clear the
+archive. The admin password is managed through SCM_ADMIN_PASSWORD.
+A staff access change invalidates that account's sessions. Passwords for
+named staff are stored as salted hashes separately from price snapshots.
+Concurrent catalog updates use a version check. Refresh after a conflict.
 
-### Alternative: deploy with Vercel CLI
+## Workbook reconciliation
 
-On your computer, install Node.js and the Vercel CLI. From the directory
-containing app.py:
-```powershell
-npm install -g vercel
-vercel login
-vercel link
-```
-Select your existing scmpricelist project during linking. Configure the
-database and environment secrets in its dashboard as above. Then:
-```powershell
-vercel --prod
-```
-Confirm the intended project and deployment URL. Avoid committing the
-generated .vercel directory or environment files.
+The January workbook without a regional suffix supplies Mindanao. The Luzon
+workbook supplies Luzon. Visible models on the active price sheets were used.
+Hidden rows, old branch worksheets and superseded revisions are excluded.
 
-## Use the system
+| List | Mindanao | Luzon |
+| --- | ---: | ---: |
+| Honda | 47 | 35 |
+| Kawasaki | 16 | 10 |
+| Suzuki | 24 | 26 |
+| Skygo | 6 | 6 |
+| Yamaha | 29 | 25 |
+| Yamaha Push Model | 4 | — |
+| Suzuki Push Model | 9 | — |
+| Bajaj | 6 | 4 |
+| Total | 141 | 106 |
 
-- Sign in with the administrator password. All prices, internal inputs,
-  source audits, PDF files and model data routes are behind sign-in.
-- Select Mindanao or Luzon and a brand; edit a model or add a new one.
-  List settings controls date, factor rates, print size/page count, input
-  display labels and logo positions. Factorial has its own display decimals.
-- Click Preview PDF, Print, or Download. Select paper 13 × 8.5 in,
-  landscape, actual size / 100% in your printer driver. Browser PDF printing
-  may require choosing Open PDF and then the browser's print command.
-- Legacy · Price history lists the versions archived from earlier saves.
-  Click Preview PDF to view an immutable prior brand PDF. The original
-  three previous-edition PDFs included in V6 are also available there.
-  Export current data downloads the current catalog as a private JSON.
-- Concurrent edits are checked using a shared revision number. If a save
-  fails due to another session, refresh and reapply the intended edit.
-  Revisions, old brand PDFs and new prices commit together.
-- There is one administrator password shared by authorized users, not
-  separate user accounts. Sessions expire after 12 hours.
-  Sign out when finished. Rotate the password/secret if compromised.
-  This version does not track individual employees' identities or changes.
+Mindanao Honda retains 16 December 2026 and Suzuki retains 1 December 2026.
+The other Mindanao lists and Factorial show 2 January 2027. Luzon Honda
+and Yamaha retain 16 December 2026. Its other lists and Factorial retain
+1 December 2026. Review dates before issuing a new edition.
 
-### Local Windows test (optional)
+The initial LP amounts and codes, card prices, COD, LCP, both downpayments
+and seven installment terms were checked against the saved workbook results.
+Three cash-only rows have no downpayment. Luzon Honda CBR150R uses a numeric
+185,000 from text in A66. Luzon Kawasaki KLX150 MY27 uses the 1,500 LTO
+charge referenced in D30 by F32 as its own editable input. Changes to the
+other motorcycle will therefore leave this charge unchanged.
 
-Install Python 3.12, then from the extracted root run:
-```powershell
-python -m pip install -r requirements.txt
-```
-Double-click Start_Local.bat or run `python local_start.py`. Enter a strong
-password for the local session and open http://127.0.0.1:8000/. With no
-DATABASE_URL, this writes an independent local file local-prices.sqlite3.
-This fallback is intentionally disabled on Vercel. A local test does not
-change the cloud database unless you deliberately set DATABASE_URL.
+Selecting a new DP amount replaces only that option's formula with the new
+whole-peso amount. The price engine applies the row's rounding rule and
+the brand's full-precision monthly factors. For formula-driven pricing open
+Edit. Existing fixed charges remain fixed. Check the live preview after
+changing input amounts.
 
-### Import data already saved in V6 (optional)
+PDFs use 13 by 8.5 inch landscape pages. Print at actual size. Model
+exclusions and inactive status affect the PDF. Search filters the screen.
+Use Archive to save or restore both regions together. A JSON download contains
+private pricing information. Clearing the archive cannot be undone.
 
-The supplied ZIP contains the 251 starting models and original prior PDFs,
-but no user-edited prices.json or per-brand snapshot ZIPs. If you already
-have such files on your PC, back them up first. With your intended
-PostgreSQL DATABASE_URL set in your local process environment and the
-dependencies installed, run this optional one-time import from the new
-project root:
+## Tests
 
-```powershell
-python import_local.py "C:\path\to\old\price-manager" --confirm
-```
-
-The old directory must contain prices.json, with optional Legacy folders.
-This imports snapshots inside Legacy/region/brand/*.zip, including their
-saved PDFs, and refuses a target database with existing saved changes or
-history. It does not reconstruct edits that were never backed up. If the old
-installation only has previous.json, preserve it separately. Always back up
-the cloud database using your provider's backup/export facility; a JSON
-catalog export alone does not include historical PDFs.
-
-## Deployment troubleshooting
-
-| Symptom | Check |
-|---|---|
-| 404 NOT_FOUND | Confirm Root Directory contains app.py and requirements.txt; remove old frontend build/output overrides; view deployment's build logs and resources. |
-| Setup required (503) | Set genuine DATABASE_URL, SCM_ADMIN_PASSWORD and SCM_SESSION_SECRET in the correct Vercel environment and redeploy. |
-| Sign in fails with database error | Check PostgreSQL connection, credentials, SSL, allowed network access and creation privileges. |
-| Prices changed in another session | Refresh and reapply the intended change; do not overwrite another user's edits. |
-| Preview/print blocked | Download PDF or open PDF in the browser's built-in PDF viewer, then print. |
-
-The original V6_Reference.txt is retained for detailed calculation and print
-behavior references. Its local V6 startup and local storage instructions
-do not apply to the cloud edition.
-
-## Validation and limits
-
-The included API tests exercise sign-in and access control, all 251 imported
-LP audit records, PDF formats, model addition and editing, regional dates,
-Factorial, logo changes, snapshot archive retrieval, version conflicts,
-persistence after reopening the storage connection, and logout.
-The tests use SQLite with the same service and transaction interface.
-The PostgreSQL production connection and actual Vercel deployment require
-your own project and credentials, and were not live-tested here.
-
-A brand can contain up to 500 models. Requests are capped at 3 MB for
-resource control. Very large lists or unusually high PDF page counts can
-hit Vercel function response/time limits; export by brand or region.
-Use encrypted HTTPS and a private repository/database. The old source
-data and previous-edition PDFs are included; do not publish them publicly.
+Install the runtime dependencies and httpx, then run
+`python -m unittest discover -s tests`. Tests use temporary SQLite databases.
+They cover login, permissions, session invalidation, catalog counts, LP codes,
+PDFs, price editing, archive clearing, restore, concurrent saves and persistence.

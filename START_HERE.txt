@@ -1,85 +1,33 @@
-MUTI  |  MC PRICE MANAGER V10
-Mindanao and Luzon
+MUTI MC PRICE MANAGER  |  JANUARY 2027
 
-V10 QUICK GUIDE
-Choose your region and brand in the sidebar. On phones, use the list next
-to the region buttons. Brand counts refer to active models.
-- Search by LP code, model, model code, promo or remarks. Multiple models
-  can share an LP code. Confirm model and variant before saving.
-- Select highlighted replaces the selection with visible price changes
-  (yellow) and new models (green). Use the colored filters for one type,
-  then click the same filter again to clear it. Filtering drops hidden rows.
-- Choose Edit selected. Prices & LP code shows the current calculation.
-  A revised LP code appears beneath the old code when it changes.
-  Use Other inputs for support and fees, or Model & promo for text fields.
-- Choose Highlight in the top dropdown and apply to all selected rows,
-  or change each row separately. Automatic follows the existing comparison
-  baseline. Price change, New model and No highlight override it.
-- Review changes before saving. Print & PDF opens the print controls.
-- Rev in the header counts saved catalog changes, not software releases.
+New installation
+The app starts with 141 Mindanao models and 106 Luzon models.
+The archive starts empty. Sign in as admin using the configured password.
 
-UPGRADING V7, V8 OR V9
-Keep the existing database. Back it up before deployment. Deploy this project
-to your private Vercel project with the same PostgreSQL database and environment
-variables. The app adds the required archive tables at startup. Do not run import_local.py
-for this upgrade. Retire older deployments that can still write to this database.
-For a local upgrade, stop the previous version first and copy its local-prices.sqlite3 into the
-new folder before opening V10. Keep the original file as a separate backup.
+Existing installation
+Deploy the full folder as a FastAPI app. Retain your private database and
+environment variables. Your current lists stay in place until you choose
+Archive > Load January lists and enter JANUARY. This replaces both regions
+and print settings. The previous data is automatically archived.
 
-FIRST LOCAL RUN ON WINDOWS
-Extract the ZIP. Install Python 3.12 with Python on PATH. In the extracted
-folder open a terminal and run python -m pip install -r requirements.txt
-Double-click Start_Local.bat and choose a password of 12 or more characters.
-Open http://127.0.0.1:8000 and sign in. Keep the terminal open while working.
-A fresh local installation begins with the 251 supplied entries. It does not
-sync with a separate cloud installation. See README.md for deployment steps.
+Review both PDFs before clearing saved copies. Archive > Clear archive
+requires CLEAR and permanently removes saved versions for both regions,
+including any previous price history. Current prices, inactive rows and
+staff accounts are retained. Future edits create fresh automatic copies.
 
-UPDATE A PRICE LIST
-1. Select Save to Archive. Give the current catalog a name, such as
-   December 2026 approved prices. Close Backups.
-2. Choose a region and brand. Search by model, code, remarks or promo.
-   Tick individual rows or use the header checkbox for all visible results.
-   Changing filters drops hidden selections.
-3. Choose Edit selected. Edit individual cells or apply one change to all.
-   For a 500 peso reduction select SRP, Add / subtract and enter -500.
-   For a three percent increase choose Change by % and enter 3.
-   Bulk amounts round to centavos. Use individual Edit for formula changes.
-4. Check the effective date for the entire brand. Review changes shows the
-   old and new values. Save changes commits the batch together.
-5. Choose the print selection, then Preview PDF or Download PDF.
+Daily work
+Use the menu button to show or hide navigation. Pick a region and brand.
+Click either gold DP amount to change the downpayment and preview payments.
+On phones, use the DP shortcut under the model. Use Edit to set formulas.
+Use Logo settings for brand pages. Factorial has separate logo controls.
+Choose Print & PDF, select the scope and preview before printing.
 
-INACTIVE MODELS
-Choose Archive selected and confirm. The Inactive tab retains model details.
-Select rows there and choose Reactivate to restore their previous PDF settings.
-Exclude from PDF remains a separate option for active models.
-Existing phase-out remarks do not automatically deactivate a model.
+Use User access to add an editor or viewer, reset a password or disable
+an account. All users can see internal prices. Only admin manages access.
 
-RECOVERY
-Backups lists automatic and named copies. PDF exports the printable edition.
-JSON contains private data, including formulas. Keep it in a secure location.
-Restore replaces BOTH regions and settings. It automatically saves the current
-catalog first when different. Legacy price history retains older brand PDFs.
-All signed-in users with the shared password can restore backups.
-Snapshots remain in the same database until removed by a database administrator.
-Monitor storage and keep separate database backups for disaster recovery.
-Individual JSON exports exclude history and are not directly imported by the UI.
-
-V9 LIVE PRICE REVIEW
-Choose Active or Inactive, select rows and open Edit selected. Enter an SRP
-or change the other pricing inputs. LP, COD, Debit card, Credit card and LCP
-use each model's formulas. Changed values show the old amount crossed out
-above the revised amount. An unchanged value appears once. Cash-only models
-have no LCP. Correct any calculation errors before saving.
-Choose status in each row or choose Model status in the bulk field selector.
-Review changes checks all rows before committing. A saved brand change
-archives the previous brand list in Legacy and the entire previous catalog
-in Backups first. If archiving fails, the price change is rolled back.
-Saving without any changes does not create duplicate copies.
-
-FRESH LEGACY HISTORY
-Open Legacy · Price history, choose the current list or all brands in both
-regions, click Clear Legacy and type CLEAR. This resets the visible history
-for all users. Existing entries are retained for recovery in the database.
-Recover cleared history makes them visible again for the chosen scope.
-The next saved edit starts a new visible history. Clearing does not affect
-current prices, full Backups or the three original reference PDFs.
+Local testing
+Install Python 3.12 and run python -m pip install -r requirements.txt
+from the extracted folder. On Windows, open Start_Local.bat. Otherwise run
+python local_start.py. Choose the local admin password when prompted and
+open http://127.0.0.1:8000 on that computer. Keep the terminal open.
+See README.md for cloud setup and workbook details.

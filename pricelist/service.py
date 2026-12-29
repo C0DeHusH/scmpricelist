@@ -5,7 +5,7 @@ from datetime import date
 from .catalog import REGIONS
 from .engine import price,lp_code
 from .printing import pdf,highlight,print_stats,factorial_info,POSITIONS
-from . import history
+from .catalog import upgrade,read_json
 
 class ConflictError(Exception): pass
 
@@ -96,8 +96,8 @@ def group_update(old,new):
             row['created_in_app']=True
     return new
 
-WRITES={'reset-legacy','snapshot','restore','save','save-settings','logos','baseline'}
-ACTIONS=WRITES|{'live','legacy-info','review','versions','retrieve','edition','load','preview','plan','pdf','history','legacy','backup'}
+WRITES={'clear-archive','january','snapshot','restore','save','save-settings','logos','baseline'}
+ACTIONS=WRITES|{'live','review','versions','retrieve','edition','load','preview','plan','pdf','backup'}
 
 def process(store,action,obj):
     if obj is None:obj={}
@@ -142,20 +142,15 @@ def process(store,action,obj):
             saved=store.retrieve(c,obj['id'])
             if action=='retrieve':return saved
             return pdf(saved['groups'],include_factorial=True,region_settings=saved['settings'])
-        if action=='legacy-info':
-            g=group_at(data,obj['index'])
-            return dict(items=store.history(c,g),cleared=store.legacy_count(c,g),totalCleared=store.legacy_count(c,None))
-        if action=='history':return store.history(c,group_at(data,obj['index']))
-        if action=='legacy':return store.archived_pdf(c,group_at(data,obj['index']),obj['id'])
         if action=='backup':return state
         if action=='load':return response(state,version)
         if obj.get('version')!=version:
             raise ConflictError('Prices changed in another session. Refresh the page before editing.')
-        if action=='reset-legacy':
-            require(obj.get('scope') in ('brand','all') and type(obj.get('undo')) is bool,'Choose the history scope.')
-            require(obj.get('confirm')=='CLEAR' or obj['undo'],'Confirm clearing Legacy.')
-            g=group_at(data,obj['index']) if obj['scope']=='brand' else None
-            return dict(count=store.reset_legacy(c,g,obj['undo']))
+        if action=='clear-archive':
+            require(obj.get('confirm')=='CLEAR','Type CLEAR to remove all archived copies.')
+            require(obj.get('ids')==[x['id'] for x in store.versions(c)],'The archive changed. Reopen it and try again.')
+            store.clear_archive(c)
+            return {'ok':True}
         if action=='snapshot':
             label=obj.get('label','')
             require(text(label,100) and label.strip(),'Enter a backup name.')
@@ -166,7 +161,12 @@ def process(store,action,obj):
             return dict(values=values,stats=print_stats(g),marks=[highlight(r,v) for r,v in zip(g['rows'],values)])
         before=copy.deepcopy(state)
         description={'logos':'Logo change','baseline':'New comparison','save-settings':'Factorial settings','restore':'Full restore'}.get(action,'List change')
-        if action=='restore':
+        if action=='january':
+            require(obj.get('confirm')=='JANUARY','Confirm January replacement.')
+            state=upgrade(read_json('original.json'))
+            data=state['groups']
+            description='January workbook replacement'
+        elif action=='restore':
             state=store.retrieve(c,obj['id'])
             data=state['groups']
             require([(g['region'],g['brand']) for g in data]==[(g['region'],g['brand']) for g in before['groups']],'Backup lists differ.')
@@ -191,11 +191,5 @@ def process(store,action,obj):
         if state==before:return response(state,version)
         out=response(state,version+1)
         store.snapshot(c,before,version,"Before "+description)
-        # All history PDFs and the new version are committed atomically.
-        for last,updated in zip(before['groups'],data):
-            if last!=updated:
-                note={'restore':'Full restore','save':description,'logos':'Logo placement updated','baseline':'New comparison started'}.get(action,history.reason(last,updated))
-                meta,document=history.snapshot(last,note)
-                store.archive(c,last,meta,document)
         store.save_state(c,state,version+1)
         return out

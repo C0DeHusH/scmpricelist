@@ -51,7 +51,7 @@ def factorial_info(groups,decimals=9):
     for g in groups:
         if [Decimal(str(x)) for x in g['rates']]!=[Decimal(str(x)) for x in FACTORIAL['rates']]:
             rows.append({'label':g['brand']+' (custom)','rates':[factor_text(x,decimals) for x in g['rates']]})
-    return dict(date=FACTORIAL['date'],rows=rows,notes=FACTORIAL['notes'])
+    return dict(date=FACTORIAL['dates'][groups[0].get('region','Mindanao')] if groups else FACTORIAL['date'],rows=rows,notes=FACTORIAL['notes'])
 
 class Page:
     def __init__(self):self.ops=[]
@@ -91,16 +91,16 @@ def layout_for(g,num,notes):
     images=[]
     for pos,names in slots.items():
         if pos=='hidden':continue
-        x=M if pos.endswith('left') else W-M-51*len(names)
-        y=18 if pos.startswith('top') else 546
+        x=M if pos.endswith('left') else W-M-51*len(names)+3
+        y=M if pos.startswith('top') else H-M-39
         images.extend((name,x+51*i,y) for i,name in enumerate(names))
     left=51*len(slots['top-left'])
     right=51*len(slots['top-right'])
     bottom=bool(slots['bottom-left'] or slots['bottom-right'])
     lines=wrap(notes,TABLE-left-right-190,8.2)
     if len(lines)>12:raise ValueError('Shorten the print notes to 12 lines')
-    return dict(date_x=W-M-right-172,images=images,lines=lines,x=M+left+3,bottom=bottom,
-                start=49+max(40,len(lines)*9.8),
+    return dict(date_x=W-M-right-166,images=images,lines=lines,x=M+left,bottom=bottom,
+                start=49+max(48,len(lines)*9.8),
                 end=535 if bottom else 573)
 
 def highlight(row,values):
@@ -112,10 +112,10 @@ def highlight(row,values):
 
 def date_block(page,layout,iso,region):
     x=layout['date_x']
-    page.rect(x,18,166,39,'.925 .952 .985')
-    page.rect(x,18,3,39,gold)
-    page.txt(x+10,31,region.upper()+'   /   EFFECTIVE DATE',8,1,blue,149)
-    page.txt(x+10,49,date.fromisoformat(iso).strftime('%d %B %Y'),13,1,navy,149)
+    page.rect(x,M,166,39,'.925 .952 .985')
+    page.rect(x,M,3,39,gold)
+    page.txt(x+10,37,region.upper()+'   /   EFFECTIVE DATE',8,1,blue,149)
+    page.txt(x+10,55,date.fromisoformat(iso).strftime('%d %B %Y'),13,1,navy,149)
 
 def plan_pages(g,scale=1.0,combine=False):
     pages=[];chunk=[];alternate=False
@@ -178,6 +178,7 @@ def price_pages(g):
         y=layout['start']
         def cell(j,baseline,val,b=0,col=navy,size=9,align='right'):
             p.txt(X[j]+3,baseline,val,size,b,col,COLS[j]-6,align)
+        p.rect(M,y-28,TABLE,2,gold)
         p.rect(M,y-26,TABLE,26,navy)
         p.rect(X[8],y-26,COLS[8],26,gold)
         p.rect(X[9],y-26,W-M-X[9],26,blue)
@@ -228,7 +229,8 @@ def factorial_page(groups,include_notes=False,decimals=9,region='Mindanao',logos
     p.txt(layout['x'],55,'FACTORS BY TERM (MONTHS)',9,1,blue)
     columns=[174]+[102]*7
     x=[M+sum(columns[:i]) for i in range(8)]
-    y=68
+    y=76
+    p.rect(M,y-3,TABLE,3,gold)
     p.rect(M,y,TABLE,28,navy)
     for j,title in enumerate(['Brand']+list(map(str,terms))):
         p.txt(x[j]+7,y+18,title,10,1,white,columns[j]-14,'left' if j==0 else 'center')

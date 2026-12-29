@@ -60,10 +60,7 @@ class Store:
                     c.execute('SELECT pg_advisory_xact_lock(604772109)')
                 c.execute('CREATE TABLE IF NOT EXISTS scm_price_state (id INTEGER PRIMARY KEY, version BIGINT NOT NULL, payload TEXT NOT NULL)')
                 c.execute('CREATE TABLE IF NOT EXISTS scm_price_versions (id TEXT PRIMARY KEY, meta TEXT NOT NULL, payload TEXT NOT NULL)')
-                c.execute('CREATE TABLE IF NOT EXISTS scm_legacy_cleared (id TEXT PRIMARY KEY)')
-                binary='BYTEA' if self.pg else 'BLOB'
-                c.execute(f'CREATE TABLE IF NOT EXISTS scm_price_history (id TEXT PRIMARY KEY, region TEXT NOT NULL, brand TEXT NOT NULL, meta TEXT NOT NULL, payload TEXT NOT NULL, document {binary})')
-                c.execute('CREATE INDEX IF NOT EXISTS scm_history_brand ON scm_price_history (region, brand, id)')
+                c.execute('CREATE TABLE IF NOT EXISTS scm_staff (name TEXT PRIMARY KEY,role TEXT NOT NULL,token TEXT NOT NULL,salt TEXT NOT NULL,digest TEXT NOT NULL)')
                 c.execute('CREATE TABLE IF NOT EXISTS scm_login_attempts (client TEXT PRIMARY KEY, attempts INTEGER NOT NULL, expires BIGINT NOT NULL)')
                 if not c.execute('SELECT id FROM scm_price_state WHERE id=1').fetchone():
                     seed=upgrade(read_json('original.json'))
@@ -79,38 +76,18 @@ class Store:
     def save_state(self,c,state,version):
         self.execute(c,'UPDATE scm_price_state SET payload=%s,version=%s WHERE id=1',(dump(state),version))
 
-    def archive(self,c,g,meta,document):
-        self.execute(c,'INSERT INTO scm_price_history (id,region,brand,meta,payload,document) VALUES (%s,%s,%s,%s,%s,%s)',
-                     (meta['id'],g['region'],g['brand'],dump(meta),dump(g),document))
-
-    def history(self,c,g):
-        cur=self.execute(c,'SELECT meta FROM scm_price_history WHERE region=%s AND brand=%s AND id NOT IN (SELECT id FROM scm_legacy_cleared) ORDER BY id DESC',(g['region'],g['brand']))
-        return [json.loads(row[0]) for row in cur.fetchall()]
-
-    def legacy_scope(self,c,g):
-        where=' WHERE region=%s AND brand=%s' if g else ''
-        args=(g['region'],g['brand']) if g else ()
-        return 'SELECT id FROM scm_price_history'+where,args
-
-    def legacy_count(self,c,g):
-        query,args=self.legacy_scope(c,g)
-        return self.execute(c,'SELECT COUNT(*) FROM scm_legacy_cleared WHERE id IN ('+query+')',args).fetchone()[0]
-
-    def reset_legacy(self,c,g,undo):
-        query,args=self.legacy_scope(c,g)
-        if undo:
-            sql='DELETE FROM scm_legacy_cleared WHERE id IN ('+query+')'
-        else:
-            sql='INSERT INTO scm_legacy_cleared (id) SELECT id FROM ('+query+') AS h WHERE id NOT IN (SELECT id FROM scm_legacy_cleared)'
-        return self.execute(c,sql,args).rowcount
-
-    def archived_pdf(self,c,g,tag):
-        row=self.execute(c,'SELECT document FROM scm_price_history WHERE region=%s AND brand=%s AND id=%s',(g['region'],g['brand'],tag)).fetchone()
-        if not row or row[0] is None:raise ValueError('This archived PDF is unavailable.')
-        return bytes(row[0])
+    def clear_archive(self,c):
+        c.execute('DELETE FROM scm_price_versions')
+        # Include retired tables when upgrading an older installation.
+        for table in ('scm_price_history','scm_legacy_cleared'):
+            sql="SELECT to_regclass(%s)" if self.pg else "SELECT name FROM sqlite_master WHERE type='table' AND name=%s"
+            found=self.execute(c,sql,(table,)).fetchone()
+            if found and found[0]:c.execute('DELETE FROM '+table)
 
     def snapshot(self,c,state,version,label,manual=False):
-        from .history import PH,datetime,uuid
+        from datetime import datetime,timezone,timedelta
+        import uuid
+        PH=timezone(timedelta(hours=8))
         now=datetime.now(PH)
         tag=now.strftime('%Y%m%d%H%M%S%f')+'_'+uuid.uuid4().hex
         meta=dict(id=tag,version=version,stamp=now.strftime('%d %b %Y · %H:%M:%S'),

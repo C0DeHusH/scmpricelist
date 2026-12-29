@@ -1,4 +1,5 @@
 """Vercel FastAPI entrypoint. Private price editor and authenticated PDF APIs."""
+from pricelist.access import role_for,verify,staff
 import hashlib
 import hmac
 import json
@@ -36,15 +37,17 @@ def configured():
 def sign(key,value):
     return hmac.new(key,value.encode(),hashlib.sha256).hexdigest()
 
-def session(key):
-    value=f'{int(time.time())}.{secrets.token_hex(24)}'
+def session(key,name,token):
+    value=f'{int(time.time())}.{secrets.token_hex(24)}.{name}.{token}'
     return value+'.'+sign(key,value)
 
 def authenticated(request,key):
     try:
-        stamp,nonce,signature=request.cookies.get(COOKIE,'').split('.')
+        stamp,nonce,name,token,signature=request.cookies.get(COOKIE,'').split('.')
         age=time.time()-int(stamp)
-        return -30<=age<LIFETIME and len(nonce)==48 and hmac.compare_digest(sign(key,stamp+'.'+nonce),signature)
+        value='.'.join((stamp,nonce,name,token))
+        if -30<=age<LIFETIME and len(nonce)==48 and hmac.compare_digest(sign(key,value),signature):
+            return role_for(get_store(),name,token)
     except (ValueError,TypeError):return False
 
 def secure(request):
@@ -108,15 +111,6 @@ def asset(name:str,request:Request):
     if name not in ('muti.jpg','hondasoc.jpg'):return json_error('Not found.',404)
     return Response((BASE/name).read_bytes(),media_type='image/jpeg')
 
-@app.get('/previous-pdf/{region}')
-def previous_pdf(region:str,request:Request):
-    try:_,key,_=configured()
-    except SetupError:return json_error('Installation setup is incomplete.',503)
-    if not authenticated(request,key):return json_error('Sign in required.',401)
-    names={'Both':'MC_Price_List.pdf','Mindanao':'MC_Price_List_Mindanao.pdf','Luzon':'MC_Price_List_Luzon.pdf'}
-    if region not in names:return json_error('Unknown region.',404)
-    return Response((BASE/'Legacy'/names[region]).read_bytes(),media_type='application/pdf',headers={'Content-Disposition':f'inline; filename="{names[region]}"'})
-
 @app.post('/login')
 async def login(request:Request):
     if not permitted(request):return json_error('Request origin rejected.',403)
@@ -124,6 +118,7 @@ async def login(request:Request):
     except SetupError:return json_error('Installation setup is incomplete.',503)
     try:
         obj=await read_body(request)
+        name=obj.get('name','admin').strip().lower()
         guess=obj.get('password','')
         if not isinstance(guess,str) or len(guess)>1024:return json_error('Invalid password.',401)
     except (ValueError,TypeError,AttributeError,OverflowError):return json_error('Invalid request.',400)
@@ -134,12 +129,15 @@ async def login(request:Request):
     try:
         if not await run_in_threadpool(store.login_attempt,identity):
             return json_error('Too many attempts. Wait 10 minutes before trying again.',429)
-        if not hmac.compare_digest(guess.encode(),password.encode()):
-            return json_error('Incorrect password.',401)
+        if name=='admin':
+            token='owner' if hmac.compare_digest(guess.encode(),password.encode()) else None
+        else:
+            token=await run_in_threadpool(verify,store,name,guess)
+        if not token:return json_error('Incorrect username or password.',401)
         await run_in_threadpool(store.clear_attempts,identity)
     except Exception as e:return db_error(e)
     result=JSONResponse({'ok':True})
-    result.set_cookie(COOKIE,session(key),max_age=LIFETIME,httponly=True,secure=secure(request),samesite='lax',path='/')
+    result.set_cookie(COOKIE,session(key,name,token),max_age=LIFETIME,httponly=True,secure=secure(request),samesite='lax',path='/')
     return result
 
 @app.post('/logout')
@@ -154,12 +152,19 @@ async def api(action:str,request:Request):
     if not permitted(request):return json_error('Request origin rejected.',403)
     try:_,key,store=configured()
     except SetupError:return json_error('Installation setup is incomplete.',503)
-    if not authenticated(request,key):return json_error('Sign in required or session expired.',401)
-    if action not in ACTIONS:return json_error('Not found.',404)
     try:
+        role=await run_in_threadpool(authenticated,request,key)
+        if not role:return json_error('Sign in required or session expired.',401)
+        if action not in ACTIONS|{'staff'}:return json_error('Not found.',404)
+        if role!='admin' and action in ('staff','january','clear-archive','restore'):
+            return json_error('Administrator access required.',403)
+        if role=='viewer' and action not in ('load','pdf'):
+            return json_error('Read-only access.',403)
         obj=await read_body(request)
+        if action=='staff':return JSONResponse(await run_in_threadpool(staff,store,obj))
         result=await run_in_threadpool(process,store,action,obj)
-        if action in ('pdf','legacy','edition'):return Response(result,media_type='application/pdf')
+        if action=='load':result['role']=role
+        if action in ('pdf','edition'):return Response(result,media_type='application/pdf')
         return JSONResponse(result)
     except ConflictError as e:return json_error(str(e),409)
     except OverflowError:return json_error('Request is too large.',413)
