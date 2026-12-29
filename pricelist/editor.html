@@ -6,6 +6,7 @@ select{font:inherit;border:1px solid #becddd;background:white;color:#163455;padd
 #body tr.changed td,.changedTag{background:#ffedaa;color:#674000}#body tr.new td,.newTag{background:#d1f6e1;color:#075335}.tags{padding:4px 8px;border-radius:4px;font-weight:600;font-size:12px}.brandLogo{padding:10px 0;border-bottom:1px solid #dbe4ee}.brandLogo summary{cursor:pointer;font-weight:600}.brandLogo .logoRow{background:#f4f8fc;padding:6px}#marksBar{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
 #dateBar{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#e7eff9;border-left:4px solid #efb22c;margin-bottom:14px;border-radius:6px;flex-wrap:wrap}#dateBar label{color:#1b4578}#dateBar input{margin-left:8px;padding:7px 10px;font-weight:600}#archiveDlg{width:min(960px,95vw)}#archiveDlg td{text-align:left;white-space:normal}#archiveDlg th{text-align:left}#archiveDlg td:last-child{white-space:nowrap}#archiveDlg small{display:block;padding:14px 20px}#archiveDlg .scroll{max-height:60vh}.effectiveEdit{background:#edf4fc;padding:10px;border-radius:8px;margin:10px 0;display:flex;align-items:center;gap:12px}
 header{padding:13px 3%;gap:9px}header span{font-size:19px;font-weight:600}main{width:94%;margin:18px auto}.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tools input[type=date]{display:inline;width:auto}button{padding:9px 12px}button:disabled{cursor:default;opacity:.45}.regionbar{margin-bottom:10px;padding-bottom:10px}nav button:not(.on){background:transparent;border-color:transparent}nav button:hover{border-color:#abc}main>.bar{margin:17px 0}#actions{background:white;padding:11px 15px;border-bottom:1px solid #dde6ef}#actions small{margin-left:6px}#work{width:min(1320px,96vw)}#workContent{padding:20px}#work .scroll{max-height:51vh}#sheet input{width:170px}#sheet input[type=number]{width:104px;text-align:right}#sheet td{padding:6px}#sheet td:first-child,#sheet th:first-child{position:sticky;left:0;min-width:185px;background:#f1f6fc;z-index:1}#sheet th:first-child{z-index:3}th{z-index:2}input[type=checkbox]{width:16px;height:16px;accent-color:#1457a4;vertical-align:middle}#body td:first-child,#pricePanel th:first-child{width:38px;padding-right:0}#body td:nth-child(2),#pricePanel th:nth-child(2){text-align:left;min-width:190px;max-width:300px;white-space:normal}#body tr:has(:checked) td{background:#dcecff;color:#123865}#body td:last-child{position:sticky;right:0;background:white}#body td:nth-child(6){color:inherit;font-weight:400}#body td:nth-child(7){color:#1457a4}#pricePanel .scroll{max-height:65vh}#printbar,#dateBar,#marksBar{margin:7px 0}#dateBar{padding:6px 12px}#options{padding:10px 0}#options summary{cursor:pointer;font-weight:600;color:#235890}#actions button.on{background:#123965}#workContent p{line-height:1.55}#version{color:#ffda78}#pricePanel th{background:#e5edf6}#pricePanel td{font-size:13px}#pricePanel td:nth-child(2){font-size:14px}
+.was{color:#66788e;text-decoration:line-through}.now,#liveMsg{color:#03675e}.problem{white-space:normal;color:#b32134;font-size:12px}#sheet .calc{background:#f1f8f8;min-width:91px}#sheet th.calc{background:#d5ebe9;color:#135555}#sheet .calc b{display:block}#sheet th{padding:11px 7px}#sheet th:first-child,#sheet td:first-child{width:220px;min-width:185px;white-space:normal}#sheet select{padding:8px}#sheet td input[type=number]{width:96px}#sheet td:nth-child(3) input{border-color:#6f99c7;font-weight:600}#sheet td:nth-child(5){color:inherit;font-weight:400}#sheet select:has(option[value=inactive]:checked),#clearLegacy{color:#a62f31;border-color:#e6bdbc}#workContent .scroll{margin-bottom:12px}#archiveDlg{width:min(1080px,95vw)}@media(max-width:600px){#sheet td:first-child,#sheet th:first-child{position:static;min-width:150px}#workContent{padding:10px}}
 </style>
 <header><img id=mutiLogo class=logo alt="MUTI"><img id=hondaLogo class=logo alt="Hondasoc"><span>MC Price Manager <small id=version></small></span><button class="right yellow" onclick="saveCopy()">Save to Archive</button><button onclick="backups()">Backups</button><button onclick="signOut()">Sign out</button></header>
 <main><div class=regionbar id=regions></div><nav id=tabs></nav><div class=bar><div><h1 id=title></h1><small id=summary></small></div><input class=right id=find type=search placeholder="Search model, code or promo" oninput="render()"><button id=settingsBtn onclick="settings()">List settings</button><button id=addBtn class=on onclick="edit(-1)">+ Add model</button></div>
@@ -17,7 +18,7 @@ header{padding:13px 3%;gap:9px}header span{font-size:19px;font-weight:600}main{w
 <div id=auditPanel class=card hidden><div class=factor-note><b>ADMIT WRONG</b> · 1=A, 2=D, 3=M, 4=I, 5=T, 6=W, 7=R, 8=O, 9=N, 0=G. The workbook inserts C before the last 3 digits for 5- and 6-digit LP values and suppresses a final GG. This audit is for internal review only.</div><div class=scroll><table><thead><tr><th>Brand</th><th>Model / Code</th><th>Source LP</th><th>Source code</th><th>Current LP</th><th>Current code</th><th>Audit</th></tr></thead><tbody id=auditBody></tbody></table></div></div>
 <p id=priceHint><small>Select all applies to visible rows. Search does not limit PDF output. Exclude a model from print in Edit. Set the brand’s page limit in List settings.</small></p></main>
 <dialog id=box><div class=bar><h2 id=heading></h2><button class=right onclick="$('box').close()">Close</button></div><div class=inner id=fields></div><footer><span id=error class=error></span><button class=right onclick="$('box').close()">Cancel</button><button id=save class=on onclick="commit()">Save changes</button></footer></dialog>
-<dialog id=archiveDlg><div class=bar><h2 id=archiveTitle></h2><button class=right onclick="$('archiveDlg').close()">Close</button></div><small>Earlier versions are read-only. Times are Philippine time. Preview a version to print or download its PDF.</small><div style="padding:12px 16px;display:flex;gap:14px;flex-wrap:wrap;align-items:center"><b>Original previous edition</b><a href="/previous-pdf/Mindanao" target="_blank" rel="noopener">Mindanao PDF</a><a href="/previous-pdf/Luzon" target="_blank" rel="noopener">Luzon PDF</a><a href="/previous-pdf/Both" target="_blank" rel="noopener">Both regions PDF</a><button onclick="backupData()">Export current data (private JSON)</button></div><div class=scroll><table><thead><tr><th>Archived</th><th>Effective date</th><th>Models</th><th>Reason for replacement</th><th></th></tr></thead><tbody id=archiveRows></tbody></table></div><small>The original Version 5 PDFs are in the Legacy folder. Use Backups for full catalog restores.</small></dialog>
+<dialog id=archiveDlg><div class=bar><h2 id=archiveTitle></h2><button class=right onclick="$('archiveDlg').close()">Close</button></div><div class=tools style="padding:16px 20px 0"><select aria-label="Legacy scope" id=legacyScope><option value=brand>This list</option><option value=all>All brands · Both regions</option></select><button id=clearLegacy onclick="legacyAction(false)">Clear Legacy</button><button id=undoLegacy onclick="legacyAction(true)">Recover cleared history</button><span id=clearNote></span></div><small>Earlier versions are read-only. Times are Philippine time. Preview a version to print or download its PDF.</small><div style="padding:12px 16px;display:flex;gap:14px;flex-wrap:wrap;align-items:center"><b>Original reference PDFs</b><a href="/previous-pdf/Mindanao" target="_blank" rel="noopener">Mindanao PDF</a><a href="/previous-pdf/Luzon" target="_blank" rel="noopener">Luzon PDF</a><a href="/previous-pdf/Both" target="_blank" rel="noopener">Both regions PDF</a><button onclick="backupData()">Export current data (private JSON)</button></div><div class=scroll><table><thead><tr><th>Archived</th><th>Effective date</th><th>Models</th><th>Reason for replacement</th><th></th></tr></thead><tbody id=archiveRows></tbody></table></div><small>Clear Legacy resets saved brand history only. Full backups and original reference PDFs remain available.</small></dialog>
 <dialog id=viewer><div class=bar><h2 id=viewTitle>Print preview</h2><button class="on right" id=sendPrint onclick="printFrame()">Print…</button><a id=openFile target=_blank rel=noopener>Open PDF</a><a id=getFile>Download</a><button onclick="$('viewer').close()">Close</button></div><iframe id=docFrame title="PDF preview"></iframe><footer id=viewMessage></footer></dialog>
 <dialog id=work><div class=bar><h2 id=workTitle></h2><button class=right onclick="$('work').close()">Close</button></div><div id=workContent></div><footer><span class=error id=issue></span><button class=right onclick="$('work').close()">Cancel</button><button class=on id=proceed></button></footer></dialog><script>
 const $=id=>document.getElementById(id),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),num=x=>x==null?'—':Number(x).toLocaleString('en-US',{maximumFractionDigits:2,minimumFractionDigits:Number(x)%1?2:0}),terms=[6,9,12,18,24,30,36],aliases=['SRP','SUPPORT','C','D','E'];
@@ -160,10 +161,25 @@ let versions=[];
 async function openHistory(){
  const i=idx;
  try{
- versions=await api('history',{index:i});if(i!==idx)return;
+ const info=await api('legacy-info',{index:i});if(i!==idx)return;
+ versions=info.items;
+ $('undoLegacy').hidden=!info.totalCleared;
+ $('clearNote').textContent=info.cleared?info.cleared+' cleared for this list':'';
+ $('legacyScope').options[0].textContent=region+' · '+group().brand;
  $('archiveTitle').textContent=region+' · '+group().brand+' price history';
  $('archiveRows').innerHTML=versions.map((v,j)=>'<tr><td>'+esc(v.stamp)+'</td><td><b>'+esc(dt(v.date))+'</b></td><td>'+v.count+'</td><td>'+esc(v.reason)+'</td><td>'+(v.count?'<button onclick="showFile(false,versions['+j+'])">Preview PDF</button>':'No printable rows')+'</td></tr>').join('')||'<tr><td colspan=5>No changes saved yet. Your current list will be archived automatically before the next change.</td></tr>';
- $('archiveDlg').showModal()
+ if(!$('archiveDlg').open)$('archiveDlg').showModal()
+ }catch(e){alert(e.message)}
+}
+async function legacyAction(undo){
+ const scope=val('legacyScope'),name=scope==='all'?'ALL brands in BOTH regions':region+' · '+group().brand;
+ if(undo){
+  if(!confirm('Restore all cleared Legacy entries for '+name+'?'))return
+ }else if(prompt('Clear Legacy history for '+name+'? This resets the shared history view for all users. Current prices, full backups and original reference PDFs stay intact. You can recover these entries later. Type CLEAR to confirm.')!=='CLEAR')return;
+ try{
+  const result=await api('reset-legacy',{index:idx,scope,undo,confirm:undo?'':'CLEAR',version:state.version});
+  await openHistory();$('legacyScope').value='brand';
+  $('clearNote').textContent=result.count+' entries '+(undo?'recovered':'cleared')+' · '+name
  }catch(e){alert(e.message)}
 }
 function edit(i,copy=false){
@@ -264,7 +280,7 @@ function syncSelection(){
  const all=$('allRows'),n=picks.size;
  all.checked=n>0&&n===visible.length;all.indeterminate=n>0&&n<visible.length;
  all.disabled=!visible.length;
- $('editMany').disabled=!n;$('editMany').hidden=inactive;
+ $('editMany').disabled=!n;$('editMany').hidden=false;
  $('switchMany').disabled=!n;$('switchMany').textContent=inactive?'Reactivate':'Archive selected';
  $('selected').textContent=n?n+' selected':'Select models to update';
 }
@@ -315,19 +331,56 @@ const cells=r=>[...r.inputs,r.promo,r.remarks,r.model,r.code];
 function startBulk(){
  ids=[...picks].sort((a,b)=>a-b);draft=structuredClone(group());grid()
 }
+const priceKeys=[0,4,2,3,5],priceNames=['LP','COD','Debit card','Credit card','LCP'];
+let tick=0,delay;
+function stopLive(){clearTimeout(delay);tick++}
+$('work').addEventListener('close',stopLive)
+function displayPrice(i,k,v){
+ const old=state.values[idx][i][k];
+ return old===v?'<span>'+num(v)+'</span>':'<small class=was>'+num(old)+'</small><b class=now>'+num(v)+'</b>'
+}
+function scheduleLive(){
+ stopLive();
+ const t=tick;
+ for(const node of document.querySelectorAll('#sheet td.calc'))node.textContent='…';
+ $('liveMsg').textContent='Recalculating…';
+ delay=setTimeout(async()=>{
+  try{
+   const rows=ids.map(i=>({...draft.rows[i],inputs:aliases.map((_,k)=>{const x=val('cell'+i+'_'+k);return x?Number(x):null})}));
+   const result=await api('live',{rows,rates:draft.rates});
+   if(t!==tick||!$('sheet'))return;
+   let errors=0,changed=0;
+   result.forEach(({values,error},j)=>{
+    const i=ids[j],note=$('note'+i);
+    note.textContent=error||'';
+    if(error)errors++;
+    else if(priceKeys.some(k=>values[k]!==state.values[idx][i][k]))changed++;
+    priceKeys.forEach(k=>$('out'+i+'_'+k).innerHTML=error?'—':displayPrice(i,k,values[k]))
+   });
+   $('liveMsg').textContent=errors?errors+' rows need correction':changed+' of '+ids.length+' models have calculated price changes'
+  }catch(e){if(t===tick&&$('liveMsg'))$('liveMsg').textContent=e.message}
+ },220)
+}
 function grid(){
+ stopLive();
  const cols=columns();
+ const editor=(i,k)=>'<td><input aria-label="'+esc(cols[k])+'" id="cell'+i+'_'+k+'" value="'+esc(cells(draft.rows[i])[k])+'" '+(k<5?'type=number step=any oninput="scheduleLive()"':'maxlength=1000')+'></td>';
+ const status=i=>'<select aria-label="Model status" id="availability'+i+'"><option value="active">Active</option><option value="inactive" '+(draft.rows[i].inactive?'selected':'')+'>Inactive</option></select>';
+ const row=i=>'<tr><td><b>'+esc(group().rows[i].model)+'</b><br><small>'+esc(group().rows[i].code)+'</small><div class=problem id="note'+i+'"></div></td><td>'+status(i)+'</td>'+editor(i,0)+priceKeys.map(k=>'<td class=calc id="out'+i+'_'+k+'">'+displayPrice(i,k,state.values[idx][i][k])+'</td>').join('')+cols.slice(1).map((_,j)=>editor(i,j+1)).join('')+'</tr>';
  dialog('Edit '+ids.length+' models · '+region+' / '+draft.brand,
- '<div class=tools><select id=column aria-label="Field" onchange="ops()">'+cols.slice(0,7).map((s,i)=>'<option value="'+i+'">'+esc(s)+'</option>').join('')+'</select><select id=operation aria-label="Operation"></select><input id=amount aria-label="Value" placeholder="Enter value"><button onclick="fillRows()">Apply to all selected</button><label class=right>Brand effective date <input type=date id=batchDate value="'+draft.date+'"></label></div><p>Adjust individual cells below. The effective date applies to the whole brand list. Scroll right for text fields.</p><div class=scroll><table id=sheet><thead><tr><th>Current model</th>'+cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+ids.map(i=>'<tr><td><b>'+esc(group().rows[i].model)+'</b><br><small>'+esc(group().rows[i].code)+'</small></td>'+cells(draft.rows[i]).map((x,k)=>'<td><input aria-label="'+esc(cols[k])+'" id="cell'+i+'_'+k+'" value="'+esc(x)+'" '+(k<5?'type=number step=any':'maxlength=1000')+'></td>').join('')+'</tr>').join('')+'</tbody></table></div>','Review changes',review);
- ops()
+ '<div class=tools><select id=column aria-label="Field" onchange="ops()">'+cols.slice(0,7).map((s,i)=>'<option value="'+i+'">'+esc(s)+'</option>').join('')+'<option value="9">Model status</option></select><select id=operation aria-label="Operation"></select><input id=amount aria-label="Value" placeholder="Enter value"><button onclick="fillRows()">Apply to all selected</button><label class=right>Brand effective date <input type=date id=batchDate value="'+draft.date+'"></label></div><p><b id=liveMsg aria-live=polite>Live prices · PHP</b> &nbsp; <span class=was>Previous</span> → <b class=now>Revised</b> &nbsp; Only changed prices show both values. Scroll right for other inputs.</p><div class=scroll><table id=sheet><thead><tr><th>Model / Code</th><th>Status</th><th>'+esc(cols[0])+'</th>'+priceNames.map(n=>'<th class=calc>'+n+'</th>').join('')+cols.slice(1).map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+ids.map(row).join('')+'</tbody></table></div><small>Inactive models are excluded from price PDFs. The date applies to the entire brand list.</small>','Review changes',review);
+ ops();scheduleLive()
 }
 function ops(){
+ $('amount').hidden=val('column')==='9';
+ if($('amount').hidden){$('operation').innerHTML='<option value=active>Active</option><option value=inactive>Inactive</option>';return}
  $('operation').innerHTML='<option value=set>Set to</option>'+($('column').value<5?'<option value=add>Add / subtract ₱</option><option value=pct>Change by %</option>':'<option value=clear>Clear field</option>');
  $('amount').value=''
 }
 function fillRows(){
  try{
  let k=+$('column').value,op=val('operation'),x=val('amount');
+ if(k===9){ids.forEach(i=>$('availability'+i).value=op);$('issue').textContent='';return}
  if(op!=='clear'&&!x)throw Error('Enter a value first.');
  const values=ids.map(i=>{
  if(k>=5)return op==='clear'?'':x;
@@ -336,7 +389,7 @@ function fillRows(){
  if(!Number.isFinite(v)||Math.abs(v)>=1e9)throw Error('Check the amount.');
  return Math.round(v*100)/100
  });
- ids.forEach((i,j)=>$('cell'+i+'_'+k).value=values[j]);$('issue').textContent=''
+ ids.forEach((i,j)=>$('cell'+i+'_'+k).value=values[j]);$('issue').textContent='';if(k<5)scheduleLive()
  }catch(e){$('issue').textContent=e.message}
 }
 async function review(){
@@ -347,11 +400,17 @@ async function review(){
  if(!next[7].trim()&&prev[7].trim())throw Error('Enter a model name.');
  r.inputs=next.slice(0,5);[r.promo,r.remarks,r.model,r.code]=next.slice(5);
  const diff=next.map((x,k)=>x===prev[k]?'':esc(columns()[k])+': '+esc(prev[k]|| (prev[k]===0?'0':'—'))+' → '+esc(x|| (x===0?'0':'—'))).filter(Boolean);
+ const off=$('availability'+i).value==='inactive';
+ if(off!==!!group().rows[i].inactive){
+  diff.push(off?'Status: Active → Inactive':'Status: Inactive → Active');
+  r.inactive=off
+ }else if(!Object.hasOwn(group().rows[i],'inactive'))delete r.inactive;
+ else r.inactive=off;
  if(diff.length)changes.push([i,diff.join('<br>')])
  }
  if(!changes.length&&draft.date===group().date)throw Error('No changes to save.');
  const result=await api('review',{index:idx,group:draft,version:state.version});
- dialog('Review · '+changes.length+' models changed','<div class=tools><button onclick="grid()">← Back to editing</button><b>'+esc(draft.brand)+' · '+region+'</b> Effective date for entire list · '+dt(group().date)+' → '+dt(draft.date)+'</div><p>Version '+state.version+' will be backed up before saving. Prices below are in pesos.</p><div class=scroll><table><thead><tr><th>Model</th><th>Changes</th><th>LP</th><th>COD</th><th>LCP</th><th>DP 1</th><th>DP 2</th></tr></thead><tbody>'+changes.map(([i,d])=>'<tr><td>'+esc(group().rows[i].model)+'</td><td style="white-space:normal">'+d+'</td>'+[0,4,5,6,14].map(k=>{let a=state.values[idx][i][k],b=result.values[i][k];return '<td>'+(a===b?num(b):'<small>'+num(a)+' →</small><br><b>'+num(b)+'</b>')+'</td>'}).join('')+'</tr>').join('')+'</tbody></table></div>','Save changes',saveDraft)
+ dialog('Review · '+changes.length+' models changed','<div class=tools><button onclick="grid()">← Back to editing</button><b>'+esc(draft.brand)+' · '+region+'</b> Effective date for entire list · '+dt(group().date)+' → '+dt(draft.date)+'</div><p>Version '+state.version+' will be saved to Backups and the previous brand list to Legacy before changes take effect. Prices below are in pesos.</p><div class=scroll><table><thead><tr><th>Model</th><th>Changes</th><th>LP</th><th>COD</th><th>Debit card</th><th>Credit card</th><th>LCP</th><th>DP 1</th><th>DP 2</th></tr></thead><tbody>'+changes.map(([i,d])=>'<tr><td>'+esc(group().rows[i].model)+'</td><td style="white-space:normal">'+d+'</td>'+[...priceKeys,6,14].map(k=>{let a=state.values[idx][i][k],b=result.values[i][k];return '<td>'+(a===b?num(b):'<small>'+num(a)+' →</small><br><b>'+num(b)+'</b>')+'</td>'}).join('')+'</tr>').join('')+'</tbody></table></div>','Save changes',saveDraft)
 }
 function changeStatus(){
  ids=[...picks];draft=structuredClone(group());

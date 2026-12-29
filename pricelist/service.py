@@ -96,12 +96,24 @@ def group_update(old,new):
             row['created_in_app']=True
     return new
 
-WRITES={'snapshot','restore','save','save-settings','logos','baseline'}
-ACTIONS=WRITES|{'review','versions','retrieve','edition','load','preview','plan','pdf','history','legacy','backup'}
+WRITES={'reset-legacy','snapshot','restore','save','save-settings','logos','baseline'}
+ACTIONS=WRITES|{'live','legacy-info','review','versions','retrieve','edition','load','preview','plan','pdf','history','legacy','backup'}
 
 def process(store,action,obj):
     if obj is None:obj={}
     require(isinstance(obj,dict),'Expected an object.')
+    if action=='live':
+        rates_ok(obj['rates'])
+        rows=obj['rows']
+        require(isinstance(rows,list) and 1<=len(rows)<=500,'Select up to 500 models.')
+        results=[]
+        for row in rows:
+            try:
+                validate_row(row)
+                results.append(dict(values=price(row,obj['rates'])))
+            except (ValueError,ArithmeticError,SyntaxError) as e:
+                results.append(dict(error=str(e)))
+        return results
     if action=='preview':
         validate_row(obj['row']);rates_ok(obj['rates'])
         return price(obj['row'],obj['rates'])
@@ -129,12 +141,20 @@ def process(store,action,obj):
             saved=store.retrieve(c,obj['id'])
             if action=='retrieve':return saved
             return pdf(saved['groups'],include_factorial=True,region_settings=saved['settings'])
+        if action=='legacy-info':
+            g=group_at(data,obj['index'])
+            return dict(items=store.history(c,g),cleared=store.legacy_count(c,g),totalCleared=store.legacy_count(c,None))
         if action=='history':return store.history(c,group_at(data,obj['index']))
         if action=='legacy':return store.archived_pdf(c,group_at(data,obj['index']),obj['id'])
         if action=='backup':return state
         if action=='load':return response(state,version)
         if obj.get('version')!=version:
             raise ConflictError('Prices changed in another session. Refresh the page before editing.')
+        if action=='reset-legacy':
+            require(obj.get('scope') in ('brand','all') and type(obj.get('undo')) is bool,'Choose the history scope.')
+            require(obj.get('confirm')=='CLEAR' or obj['undo'],'Confirm clearing Legacy.')
+            g=group_at(data,obj['index']) if obj['scope']=='brand' else None
+            return dict(count=store.reset_legacy(c,g,obj['undo']))
         if action=='snapshot':
             label=obj.get('label','')
             require(text(label,100) and label.strip(),'Enter a backup name.')

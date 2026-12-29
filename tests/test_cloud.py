@@ -14,6 +14,45 @@ SECRET='test-session-key-do-not-use-in-production-123'
 HEAD={'Origin':'http://testserver','X-SCM-Request':'1'}
 
 class WebFlow(unittest.TestCase):
+    def test_live_and_legacy_reset(self):
+        self.login()
+        s=self.call('load').json()
+        g=s['data'][0]
+        g['rows'][0]['inputs'][0]+=1000
+        g['rows'][1]['inactive']=True
+        live=self.call('live',dict(rows=g['rows'][:2],rates=g['rates'])).json()
+        self.assertEqual(self.call('versions').json(),[])
+        edited=self.call('save',dict(index=0,version=0,group=g)).json()
+        self.assertEqual(live[0]['values'],edited['values'][0][0])
+        self.assertTrue(edited['data'][0]['rows'][1]['inactive'])
+        self.assertEqual(self.call('history',dict(index=0)).json()[0]['count'],49)
+        reset=dict(index=0,scope='all',version=1,undo=False)
+        self.call('reset-legacy',reset,400)
+        reset['confirm']='CLEAR'
+        self.assertEqual(self.call('reset-legacy',reset).json()['count'],1)
+        self.assertFalse(self.call('history',dict(index=0)).json())
+        self.assertEqual(self.call('backup').json()['groups'][0],g)
+        self.assertEqual(len(self.call('versions').json()),1)
+        g['rows'][0]['inputs'][0]+=500
+        self.call('save',dict(index=0,version=1,group=g))
+        info=self.call('legacy-info',dict(index=0)).json()
+        self.assertEqual(info['items'][0]['count'],48)
+        self.assertEqual(info['cleared'],1)
+        reset.update(version=2,scope='brand',undo=True)
+        self.call('reset-legacy',reset)
+        self.assertEqual(len(self.call('history',dict(index=0)).json()),2)
+
+    def test_save_fails_if_legacy_fails(self):
+        from unittest.mock import patch
+        self.login()
+        before=self.call('backup').json()
+        group=copy.deepcopy(before['groups'][0])
+        group['rows'][0]['inputs'][0]+=1000
+        with patch('pricelist.storage.Store.archive',side_effect=RuntimeError('test failure')):
+            self.call('save',dict(index=0,version=0,group=group),503)
+        self.assertEqual(self.call('backup').json(),before)
+        self.assertEqual(self.call('versions').json(),[])
+
     def test_archive_and_batch(self):
         self.login()
         original=self.call('backup').json()

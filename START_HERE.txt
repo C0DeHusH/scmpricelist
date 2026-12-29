@@ -1,13 +1,13 @@
-MUTI  |  MC PRICE MANAGER V8
+MUTI  |  MC PRICE MANAGER V9
 Mindanao and Luzon
 
-UPGRADING V7
+UPGRADING V7 OR V8
 Keep the existing database. Back it up before deployment. Deploy this project
 to your private Vercel project with the same PostgreSQL database and environment
-variables. The app adds the backup table at startup. Do not run import_local.py
+variables. The app adds the required archive tables at startup. Do not run import_local.py
 for this upgrade. Retire older deployments that can still write to this database.
-For a local upgrade, stop V7 first and copy its local-prices.sqlite3 into the
-new folder before opening V8. Keep the original file as a separate backup.
+For a local upgrade, stop the previous version first and copy its local-prices.sqlite3 into the
+new folder before opening V9. Keep the original file as a separate backup.
 
 FIRST LOCAL RUN ON WINDOWS
 Extract the ZIP. Install Python 3.12 with Python on PATH. In the extracted
@@ -46,3 +46,23 @@ All signed-in users with the shared password can restore backups.
 Snapshots remain in the same database until removed by a database administrator.
 Monitor storage and keep separate database backups for disaster recovery.
 Individual JSON exports exclude history and are not directly imported by the UI.
+
+V9 LIVE PRICE REVIEW
+Choose Active or Inactive, select rows and open Edit selected. Enter an SRP
+or change the other pricing inputs. LP, COD, Debit card, Credit card and LCP
+use each model's formulas. Changed values show the old amount crossed out
+above the revised amount. An unchanged value appears once. Cash-only models
+have no LCP. Correct any calculation errors before saving.
+Choose status in each row or choose Model status in the bulk field selector.
+Review changes checks all rows before committing. A saved brand change
+archives the previous brand list in Legacy and the entire previous catalog
+in Backups first. If archiving fails, the price change is rolled back.
+Saving without any changes does not create duplicate copies.
+
+FRESH LEGACY HISTORY
+Open Legacy · Price history, choose the current list or all brands in both
+regions, click Clear Legacy and type CLEAR. This resets the visible history
+for all users. Existing entries are retained for recovery in the database.
+Recover cleared history makes them visible again for the chosen scope.
+The next saved edit starts a new visible history. Clearing does not affect
+current prices, full Backups or the three original reference PDFs.
