@@ -81,3 +81,18 @@ Install the runtime dependencies and httpx, then run
 `python -m unittest discover -s tests`. Tests use temporary SQLite databases.
 They cover login, permissions, session invalidation, catalog counts, LP codes,
 PDFs, price editing, archive clearing, restore, concurrent saves and persistence.
+
+## Price history
+
+Open Price history from the top bar. Search by model, code or user and filter
+by region, brand, price, downpayment or monthly installments. Expand the
+installment rows to see both plans by term. Increases and decreases show
+signed amounts. The time shown is Philippine time.
+
+All signed-in staff can read the log. The database records monetary changes
+from this release onward, including bulk saves and restores. The initial
+workbooks are the starting values. Existing archive snapshots are not
+backfilled. Replacement lists match by model and code, with unmatched rows
+shown as additions or removals. Clearing the Archive leaves this log intact.
+Use individual staff logins for attribution. Changes under a shared admin
+login appear as admin.

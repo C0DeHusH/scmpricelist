@@ -158,11 +158,11 @@ async def api(action:str,request:Request):
         if action not in ACTIONS|{'staff'}:return json_error('Not found.',404)
         if role!='admin' and action in ('staff','january','clear-archive','restore'):
             return json_error('Administrator access required.',403)
-        if role=='viewer' and action not in ('load','pdf'):
+        if role=='viewer' and action not in ('load','pdf','changes'):
             return json_error('Read-only access.',403)
         obj=await read_body(request)
         if action=='staff':return JSONResponse(await run_in_threadpool(staff,store,obj))
-        result=await run_in_threadpool(process,store,action,obj)
+        result=await run_in_threadpool(process,store,action,obj,request.cookies[COOKIE].split('.')[2])
         if action=='load':result['role']=role
         if action in ('pdf','edition'):return Response(result,media_type='application/pdf')
         return JSONResponse(result)

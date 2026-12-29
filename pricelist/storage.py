@@ -60,6 +60,11 @@ class Store:
                     c.execute('SELECT pg_advisory_xact_lock(604772109)')
                 c.execute('CREATE TABLE IF NOT EXISTS scm_price_state (id INTEGER PRIMARY KEY, version BIGINT NOT NULL, payload TEXT NOT NULL)')
                 c.execute('CREATE TABLE IF NOT EXISTS scm_price_versions (id TEXT PRIMARY KEY, meta TEXT NOT NULL, payload TEXT NOT NULL)')
+                c.execute('''CREATE TABLE IF NOT EXISTS scm_price_changes (
+                    version BIGINT NOT NULL, seq INTEGER NOT NULL, region TEXT NOT NULL,
+                    brand TEXT NOT NULL, lookup TEXT NOT NULL, has_price INTEGER NOT NULL,
+                    has_dp INTEGER NOT NULL, has_monthly INTEGER NOT NULL, payload TEXT NOT NULL,
+                    PRIMARY KEY(version,seq))''')
                 c.execute('CREATE TABLE IF NOT EXISTS scm_staff (name TEXT PRIMARY KEY,role TEXT NOT NULL,token TEXT NOT NULL,salt TEXT NOT NULL,digest TEXT NOT NULL)')
                 c.execute('CREATE TABLE IF NOT EXISTS scm_login_attempts (client TEXT PRIMARY KEY, attempts INTEGER NOT NULL, expires BIGINT NOT NULL)')
                 if not c.execute('SELECT id FROM scm_price_state WHERE id=1').fetchone():

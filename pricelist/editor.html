@@ -146,24 +146,81 @@ header{padding:8px;gap:5px}header button{padding:7px 8px;font-size:12px}header s
 #workContent #schedule td:first-child{font-weight:700;background:#fff6d9}
 #workContent #schedule th{background:#193b60;color:#fff}
 #workContent #schedule td,#workContent #schedule th{padding:12px 8px}
+button{font-weight:600;border-radius:8px;transition:background .15s,box-shadow .15s,transform .12s}
+button:not(:disabled):active{transform:translateY(1px)}
+button:focus-visible{outline:3px solid #5fa6df;outline-offset:2px}
+button.ico:before{content:"";display:inline-block;width:16px;height:16px;vertical-align:-3px;margin-right:7px;background:currentColor;mask:var(--glyph) center/contain no-repeat}
+header button.ico{padding:9px 11px}
+#addBtn,#save,#proceed,#editMany,#printbar .on,.factor-actions .on{background:#12549b;color:white;border-color:#12549b;box-shadow:0 2px 4px #0d38641c}
+#addBtn:hover,#save:hover,#proceed:hover,#editMany:hover,#printbar .on:hover,.factor-actions .on:hover{background:#0d3b73}
+#printToggle{background:#ffcc48;border-color:#e9b737;color:#132f50}
+#printToggle:hover,#printToggle.on{background:#f5b92e}
+#pricePanel .rowEdit{background:#edf5ff;border:1px solid #c5daf1;color:#114e90;padding:7px 10px}
+#pricePanel .rowEdit:hover{background:#d5e9ff}
+#switchMany,#workContent .danger{background:#fff5f4;border-color:#edc2bd;color:#9c2831}
+#pricePanel td:nth-child(10),#pricePanel td:nth-child(11){font-size:13.5px;font-weight:650;letter-spacing:-.15px}
+#pricePanel .dp{font-size:13.5px;letter-spacing:-.1px;padding:7px 6px}
+#pricePanel td,#pricePanel .dp,.diff{font-variant-numeric:tabular-nums lining-nums}
+#work:has(#logBody){width:min(1200px,96vw)}
+.logFilters input{width:min(100%,300px)}
+.logFilters select{width:auto}
+.logEntry{display:grid;grid-template-columns:1fr 1fr 2.4fr;gap:18px;padding:14px 16px;align-items:start;border-bottom:1px solid #dce7f0;font-size:13px}
+.logEntry small{display:block;margin-top:5px;overflow-wrap:anywhere;font-size:12px}
+.logEntry>div{overflow-wrap:anywhere}
+.logEntry:nth-child(odd){background:#f6f9fd}
+.logEntry.logHead{background:#193b60;color:white;font-weight:600;position:sticky;top:0}
+.diff{display:grid;grid-template-columns:1.3fr 1fr 1fr .95fr;text-align:right;gap:6px;line-height:1.8}
+.diff strong{font-size:inherit;letter-spacing:0}.diff strong:not(.up,.down){color:#506781}.diff span:first-child{text-align:left}
+.logEntry summary{cursor:pointer;color:#185fa4;padding:5px 0}
+.up{color:#98411b}.down{color:#00705b}
+.logNav{margin-top:15px;justify-content:space-between}
+.emptyLog{text-align:center;padding:36px}
+#work:has(#logBody) footer{display:none}
+@media(max-width:960px){
+.logEntry{grid-template-columns:1fr 1fr;gap:10px;padding:10px}
+.logEntry>div:last-child,.logHead .diff{grid-column:1/-1}
+.logHead>span{display:none}
+.logEntry.logHead{display:block}
+.logEntry .diff{font-size:12px}
+}
+@media(max-width:760px){
+header button.ico{font-size:12px;padding:7px}
+header button.ico:before,#dateBar .ico:before,main>.bar .ico:before{display:none}
+header{justify-content:space-between}header #roleName{display:none}
+header span:not(#roleName){min-width:calc(100% - 135px)}
+#workContent:has(#logBody){padding:10px}
+.logEntry .diff{font-size:11px;gap:3px}
+.logFilters select{flex:auto}
+}
+.iprint{--glyph:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTYgOVYzaDEydjYgTTYgMThIM1Y5aDE4djloLTMgTTYgMTRoMTJ2N0g2WiBNMTcgMTEuNWgxIi8+PC9zdmc+")}
+.iadd{--glyph:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTEyIDR2MTZNNCAxMmgxNiIvPjwvc3ZnPg==")}
+.iedit{--glyph:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTQgMTZMMTYgNGw0IDRMOCAyMEg0WiBNMTMgN2w0IDQiLz48L3N2Zz4=")}
+.iarchive{--glyph:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTMgNGgxOHY1SDNaIE01IDl2MTFoMTRWOSBNMTAgMTNoNCIvPjwvc3ZnPg==")}
+.ilog{--glyph:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTMgMTBhOSA5IDAgMSAxIDIgOE0zIDR2Nmg2IE0xMiA3djZsNCAyIi8+PC9zdmc+")}
+.iuser{--glyph:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTE2IDhhNCA0IDAgMSAxLTggMCA0IDQgMCAxIDEgOCAwTTQgMjBhOCA2IDAgMCAxIDE2IDAiLz48L3N2Zz4=")}
+.iout{--glyph:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTEwIDRINHYxNmg2IE05IDEyaDEybS01LTUgNSA1LTUgNSIvPjwvc3ZnPg==")}
+.ilist{--glyph:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTMgNmg2bTQgMGg4TTMgMTJoMTFtNCAwaDNNMyAxOGgzbTQgMGgxMU05IDRoNHY0SDlaTTE0IDEwaDR2NGgtNFpNNiAxNmg0djRINloiLz48L3N2Zz4=")}
+.ilogo{--glyph:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTMgNGgxOHYxNkgzWiBNMyAxN2w2LTYgNCA0IDMtMyA1IDUgTTE2IDhoLjUiLz48L3N2Zz4=")}
+.isave{--glyph:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTQgMTJsNSA1TDIwIDYiLz48L3N2Zz4=")}
+.idownload{--glyph:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTEyIDN2MTIgTTcgMTBsNSA1IDUtNU00IDE2djVoMTZ2LTUiLz48L3N2Zz4=")}
 </style>
-<header><button id=menu aria-label="Toggle navigation" aria-controls=side onclick="sideOpen(document.body.classList.contains('collapsed'))">☰</button><img id=mutiLogo class=logo alt="MUTI"><img id=hondaLogo class=logo alt="Hondasoc"><span>MC Price Manager</span><span class=right id=roleName></span><button class="adminOnly" onclick="accessPanel()">User access</button><button class="editOnly" onclick="backups()">Archive</button><button onclick="signOut()">Sign out</button></header>
+<header><button id=menu aria-label="Toggle navigation" aria-controls=side onclick="sideOpen(document.body.classList.contains('collapsed'))">☰</button><img id=mutiLogo class=logo alt="MUTI"><img id=hondaLogo class=logo alt="Hondasoc"><span>MC Price Manager</span><span class=right id=roleName></span><button class="ico ilog" onclick="openChanges()">Price history</button><button class="adminOnly ico iuser" onclick="accessPanel()">User access</button><button class="editOnly ico iarchive" onclick="backups()">Archive</button><button class="ico iout" onclick="signOut()">Sign out</button></header>
 <div class=workspace>
 <aside id=side><h3>Region</h3><div class=regionbar id=regions></div><h3>Brand lists</h3><nav id=tabs></nav><select id=jump aria-label="Choose a brand or tool" onchange="selectList(isNaN(this.value)?this.value:Number(this.value))"></select></aside>
 <main>
 <div class=bar><div><div id=crumb></div><h1 id=title></h1><small id=summary></small></div>
-<div class="right tools"><button id=settingsBtn onclick="settings()">List settings</button><button id=printToggle onclick="panel('printbar',this)">Print &amp; PDF</button><button id=addBtn class=on onclick="edit(-1)">+ Add model</button></div></div>
-<div id=printbar hidden><label for=scope>Print selection</label><select id=scope></select><button class=on onclick="showFile()">Preview PDF</button><button onclick="showFile(true)">Print…</button><button id=downloadSelected onclick="downloadScope()">Download PDF</button><small id=limitInfo></small></div>
-<div class=card id=dateBar><label>Effective date <input type=date id=brandDate></label><button onclick="saveDate()">Apply date</button><small id=dateScope></small><button class=right onclick="brandLogos()">Logo settings</button><button onclick="resetMarks()">Start new comparison</button></div>
+<div class="right tools"><button class="ico ilist" id=settingsBtn onclick="settings()">List settings</button><button class="ico iprint" id=printToggle onclick="panel('printbar',this)">Print &amp; PDF</button><button class="ico iadd on" id=addBtn onclick="edit(-1)">Add model</button></div></div>
+<div id=printbar hidden><label for=scope>Print selection</label><select id=scope></select><button class=on onclick="showFile()">Preview PDF</button><button onclick="showFile(true)">Print…</button><button class="ico idownload" id=downloadSelected onclick="downloadScope()">Download PDF</button><small id=limitInfo></small></div>
+<div class=card id=dateBar><label>Effective date <input type=date id=brandDate></label><button class="ico isave" onclick="saveDate()">Apply date</button><small id=dateScope></small><button class="right ico ilogo" onclick="brandLogos()">Logo settings</button><button onclick="resetMarks()">Start new comparison</button></div>
 <div class=tools id=filters><input class=right id=find type=search aria-label="Search models" placeholder="Search model, LP code or promo" oninput="render()">
 <div class=tools id=options><button id=active onclick="toggleView(false)"></button><button id=inactive onclick="toggleView(true)"></button>
 <div id=marksBar><button class=changedTag id=changeCount onclick="filterMark('changed')"></button><button class=newTag id=newCount onclick="filterMark('new')"></button><label><input type=checkbox id=onlyMarks onchange="markFilter='';render()"> Highlighted only</label></div></div></div>
-<div class=card id=pricePanel><div class=tools id=actions><button id=marked onclick="selectMarked()">Select highlighted</button><small id=selected></small><button id=clearPicks onclick="selectAll(false)">Clear selection</button><button class=right id=switchMany onclick="changeStatus()"></button><button class=on id=editMany onclick="startBulk()">Edit selected</button></div>
-<div class=scroll><table><thead><tr><th><input id=allRows type=checkbox aria-label="Select all visible models" onchange="selectAll(this.checked)"></th><th>Model / Code</th><th class=remarks>Remarks</th><th class=promo>Promo Period</th><th id=srpHead>SRP</th><th id=supportHead>Support</th><th>LP code</th><th>Debit card</th><th>Credit card</th><th>COD</th><th>LCP</th><th title="Click an amount to edit">DP 1</th><th title="Click an amount to edit">DP 2</th><th></th></tr></thead><tbody id=body></tbody></table></div><footer><span id=count></span><span id=status></span></footer></div>
+<div class=card id=pricePanel><div class=tools id=actions><button id=marked onclick="selectMarked()">Select highlighted</button><small id=selected></small><button id=clearPicks onclick="selectAll(false)">Clear selection</button><button class=right id=switchMany onclick="changeStatus()"></button><button class="ico iedit" id=editMany onclick="startBulk()">Edit selected</button></div>
+<div class=scroll><table><thead><tr><th><input id=allRows type=checkbox aria-label="Select all visible models" onchange="selectAll(this.checked)"></th><th>Model / Code</th><th class=remarks>Remarks</th><th class=promo>Promo Period</th><th id=srpHead>SRP</th><th id=supportHead>Support</th><th>LP code</th><th>Debit card</th><th>Credit card</th><th>COD</th><th>LCP</th><th title="Click an amount to edit">DP 1</th><th title="Click an amount to edit">DP 2</th><th>Action</th></tr></thead><tbody id=body></tbody></table></div><footer><span id=count></span><span id=status></span></footer></div>
 <div id=factorPanel class=card hidden><div class=factor-actions><label>Decimal places <select id=factorDecimals></select></label><label><input id=includeFactorNotes type=checkbox> Include original terms and conditions</label><button onclick="saveFactor()" class=on>Save settings</button><div id=factorLogos></div><span id=factorStatus></span></div><div class=scroll><table class=factor-table><thead><tr id=factorHead></tr></thead><tbody id=factorBody></tbody></table></div><div class=factor-note>Decimal places affect the Factorial display and PDF only. Calculations continue using full-precision factors. <ul id=factorNotes></ul></div></div>
 <div id=auditPanel class=card hidden><div class=factor-note><b>ADMIT WRONG</b> · 1=A, 2=D, 3=M, 4=I, 5=T, 6=W, 7=R, 8=O, 9=N, 0=G. The workbook inserts C before the last 3 digits for 5- and 6-digit LP values and suppresses a final GG. This audit is for internal review only.</div><div class=scroll><table><thead><tr><th>Brand</th><th>Model / Code</th><th>Source LP</th><th>Source code</th><th>Current LP</th><th>Current code</th><th>Audit</th></tr></thead><tbody id=auditBody></tbody></table></div></div>
 </main></div>
-<dialog id=box><div class=bar><h2 id=heading></h2><button class=right onclick="$('box').close()">Close</button></div><div class=inner id=fields></div><footer><span id=error class=error></span><button class=right onclick="$('box').close()">Cancel</button><button id=save class=on onclick="commit()">Save changes</button></footer></dialog>
+<dialog id=box><div class=bar><h2 id=heading></h2><button class=right onclick="$('box').close()">Close</button></div><div class=inner id=fields></div><footer><span id=error class=error></span><button class=right onclick="$('box').close()">Cancel</button><button class="ico isave" id=save onclick="commit()">Save changes</button></footer></dialog>
 <dialog id=viewer><div class=bar><h2 id=viewTitle>Print preview</h2><button class="on right" id=sendPrint onclick="printFrame()">Print…</button><a id=openFile target=_blank rel=noopener>Open PDF</a><a id=getFile>Download</a><button onclick="$('viewer').close()">Close</button></div><iframe id=docFrame title="PDF preview"></iframe><footer id=viewMessage></footer></dialog>
 <dialog id=work><div class=bar><h2 id=workTitle></h2><button class=right onclick="$('work').close()">Close</button></div><div id=workContent></div><footer><span class=error id=issue></span><button class=right onclick="$('work').close()">Cancel</button><button class=on id=proceed></button></footer></dialog><script>
 const $=id=>document.getElementById(id),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),num=x=>x==null?'—':Number(x).toLocaleString('en-US',{maximumFractionDigits:2,minimumFractionDigits:Number(x)%1?2:0}),terms=[6,9,12,18,24,30,36],aliases=['SRP','SUPPORT','C','D','E'];
@@ -278,7 +335,7 @@ $('options').hidden=!isList;
  if(!!r.inactive!==inactive)return "";let mark=marks[i];if(markFilter&&mark!==markFilter)return '';if($('onlyMarks').checked&&mark==='none')return '';
  let tag=mark==='none'?'':'<br><b class="audit-label">'+(mark==='new'?'NEW MODEL':'PRICE CHANGE')+'</b>';
  if(![r.model,r.remarks,r.code,r.promo,state.values[idx][i][1]].join(' ').toLowerCase().includes(q))return '';
- visible.push(i);shown++;let v=state.values[idx][i];return '<tr class="'+mark+(r.omit?' dim':'')+'"><td><input type=checkbox aria-label="Select '+esc(r.model)+'" '+(picks.has(i)?'checked':'')+' onchange="pick('+i+',this.checked)"></td><td><b>'+esc(r.model)+'</b>'+tag+'<br><small>'+(r.omit?'Excluded · ':'')+esc(r.code)+'</small>'+(v[6]!=null?'<div class="mobilePay editOnly"><button class=dp onclick="payment('+i+',0)">DP '+num(v[6])+' / '+num(v[14])+'</button></div>':'')+'</td><td class=remarks>'+esc(r.remarks)+'</td><td class=promo>'+esc(r.promo)+'</td>'+r.inputs.slice(0,2).map(n=>'<td>'+num(n)+'</td>').join('')+'<td><b>'+esc(v[1])+'</b><br><small>'+num(v[0])+'</small></td>'+[...v.slice(2,7),v[14]].map((n,k)=>'<td>'+(k>3&&n!=null&&!document.body.classList.contains('viewer')?'<button class=dp title="Edit downpayments" onclick="payment('+i+','+(k-4)+')">'+num(n)+'</button>':num(n))+'</td>').join('')+'<td><button onclick="edit('+i+')">Edit</button></td></tr>'
+ visible.push(i);shown++;let v=state.values[idx][i];return '<tr class="'+mark+(r.omit?' dim':'')+'"><td><input type=checkbox aria-label="Select '+esc(r.model)+'" '+(picks.has(i)?'checked':'')+' onchange="pick('+i+',this.checked)"></td><td><b>'+esc(r.model)+'</b>'+tag+'<br><small>'+(r.omit?'Excluded · ':'')+esc(r.code)+'</small>'+(v[6]!=null?'<div class="mobilePay editOnly"><button class=dp onclick="payment('+i+',0)">DP '+num(v[6])+' / '+num(v[14])+'</button></div>':'')+'</td><td class=remarks>'+esc(r.remarks)+'</td><td class=promo>'+esc(r.promo)+'</td>'+r.inputs.slice(0,2).map(n=>'<td>'+num(n)+'</td>').join('')+'<td><b>'+esc(v[1])+'</b><br><small>'+num(v[0])+'</small></td>'+[...v.slice(2,7),v[14]].map((n,k)=>'<td>'+(k>3&&n!=null&&!document.body.classList.contains('viewer')?'<button class=dp title="Edit downpayments" onclick="payment('+i+','+(k-4)+')">'+num(n)+'</button>':num(n))+'</td>').join('')+'<td><button class="ico iedit rowEdit" onclick="edit('+i+')">Edit</button></td></tr>'
  }).join('')||'<tr><td colspan=14>No matching models</td></tr>';
  picks=new Set(visible.filter(i=>picks.has(i)));syncSelection();
  $('count').textContent=shown+' of '+(inactive?archived:g.rows.length-archived)+' models'
@@ -590,6 +647,44 @@ async function saveDraft(){
  $('selected').textContent='Saved · Version '+state.version
 }
 
+let logOffset=0,logRequest=0,logTimer
+function openChanges(){
+ const options=values=>values.map(v=>'<option>'+esc(v)+'</option>').join('')
+ dialog('Price & downpayment history',
+ '<div class="tools logFilters"><input type=search id=logQuery placeholder="Model, code or user" aria-label="Search history"><select id=logRegion aria-label="Region"><option value="">Both regions</option>'+options(['Mindanao','Luzon'])+'</select><select id=logBrand aria-label="Brand"><option value="">All brands</option>'+options([...new Set(state.data.map(g=>g.brand))])+'</select><select id=logKind aria-label="Amount type"><option value="">All amounts</option><option value=price>Prices</option><option value=dp>Downpayments</option><option value=monthly>Installments</option></select></div>'+
+ '<p>Saved changes in Philippine time · Amounts in pesos</p><div class="scroll" id=logBody></div><div class="tools logNav"><button id=logPrev onclick="readChanges(logOffset-40)">← Newer</button><small id=logInfo aria-live=polite></small><button id=logNext onclick="readChanges(logOffset+40)">Older →</button></div>','')
+ for(const id of ['logRegion','logBrand','logKind'])$(id).onchange=()=>readChanges(0)
+ $('logQuery').oninput=()=>{clearTimeout(logTimer);logTimer=setTimeout(()=>readChanges(0),200)}
+ readChanges(0)
+}
+async function readChanges(offset){
+ const body=$('logBody')
+ if(!body)return
+ const serial=++logRequest,kind=val('logKind')
+ $('logNext').disabled=$('logPrev').disabled=true
+ $('logInfo').textContent='Loading…'
+ try{
+  const result=await api('changes',{offset,region:val('logRegion'),brand:val('logBrand'),q:val('logQuery'),kind})
+  if(serial!==logRequest||body!==$('logBody'))return
+  logOffset=offset
+  const amount=x=>x==null?'—':num(x)
+  const rows=result.items.map(e=>{
+   let changes=e.diffs.filter(d=>!kind||d[1]===kind)
+   let line=([field,type,x,y])=>{
+    let delta=x==null||y==null?null:Math.round((y-x)*100)/100
+    return '<div class=diff><span>'+esc(field)+'</span><span>'+amount(x)+'</span><b>'+amount(y)+'</b><strong class="'+(delta==null?'':delta>0?'up':'down')+'">'+(delta>0?'+':'')+amount(delta)+'</strong></div>'
+   }
+   const main=changes.filter(d=>d[1]!=='monthly'),months=changes.filter(d=>d[1]==='monthly')
+   return '<article class=logEntry><div><b>'+esc(e.model)+'</b><small>'+esc(e.code)+'</small><small>'+esc(e.region+' · '+e.brand)+'</small></div><div><b>'+esc(e.stamp)+'</b><small>'+esc(e.actor+' · '+e.event)+'</small><small>Effective '+esc(dt(e.effective))+'</small></div><div>'+main.map(line).join('')+(months.length?'<details '+(!main.length?'open':'')+'><summary>Installments ('+months.length+')</summary>'+months.map(line).join('')+'</details>':'')+'</div></article>'
+  })
+  body.innerHTML=rows.length?'<div class="logEntry logHead"><span>Model / Code</span><span>Date / Saved by</span><div class=diff><span>Field</span><span>Before</span><span>After</span><span>Change</span></div></div>'+rows.join(''):'<p class=emptyLog>No changes found. Saved price and downpayment edits will appear here.</p>'
+  body.scrollTop=0
+  $('logInfo').textContent=rows.length?'Model updates '+(offset+1)+'–'+(offset+rows.length):'0 updates'
+  $('logPrev').disabled=offset===0
+  $('logNext').disabled=!result.more
+ }catch(e){if(body===$('logBody'))$('logInfo').textContent=e.message}
+}
+
 function sideOpen(open){
  document.body.classList.toggle('collapsed',!open)
  $('menu').setAttribute('aria-expanded',open)
@@ -614,7 +709,7 @@ function accountForm(i){
 }
 function resetData(clear){
  const word=clear?'CLEAR':'JANUARY'
- dialog(clear?'Clear archive?':'Load January price lists?', '<p>'+(clear?'Permanently remove all saved copies and old price history for both regions. Current lists and staff access stay unchanged.':'Replace both regional lists and print settings with the 247 workbook entries. The current lists will be archived first. Staff access stays unchanged.')+'</p>'+field('verify','Type '+word+' to confirm',''),clear?'Clear archive':'Load January lists',async()=>{
+ dialog(clear?'Clear archive?':'Load January price lists?', '<p>'+(clear?'Permanently remove all saved copies and retired backups for both regions. The price change log, current lists and staff access stay unchanged.':'Replace both regional lists and print settings with the 247 workbook entries. The current lists will be archived first. Staff access stays unchanged.')+'</p>'+field('verify','Type '+word+' to confirm',''),clear?'Clear archive':'Load January lists',async()=>{
  if(val('verify')!==word)throw Error('Enter '+word+' to continue.')
  const next=await api(clear?'clear-archive':'january',{confirm:word,version:state.version,ids:records.map(r=>r.id)})
  if(clear)await backups()

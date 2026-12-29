@@ -14,6 +14,31 @@ SECRET='test-session-key-do-not-use-in-production-123'
 HEAD={'Origin':'http://testserver','X-SCM-Request':'1'}
 
 class WebFlow(unittest.TestCase):
+    def test_price_history(self):
+        self.login()
+        self.assertEqual(self.call('changes').json()['items'],[])
+        group=self.call('load').json()['data'][0]
+        row=group['rows'][0]
+        row['inputs'][0]+=100
+        row['f'][5]='4200'
+        body=dict(index=0,group=group,version=0,actor='untrusted')
+        self.call('save',body)
+        self.call('save',body,409)
+        record,=self.call('changes',dict(q='beat',kind='dp',region='Mindanao')).json()['items']
+        self.assertEqual(record['actor'],'admin')
+        self.assertIn(['DP 1','dp',5000,4200],record['diffs'])
+        self.assertIn(['SRP','price',72400,72500],record['diffs'])
+        self.assertEqual(len([d for d in record['diffs'] if d[1]=='monthly']),14)
+        self.assertEqual(self.call('changes',dict(region='Luzon')).json()['items'],[])
+        self.call('baseline',dict(index=0,version=1))
+        self.assertEqual(len(self.call('changes').json()['items']),1)
+        first=self.call('versions').json()[-1]['id']
+        self.call('restore',dict(version=2,id=first))
+        self.assertIn(['DP 1','dp',4200,5000],self.call('changes').json()['items'][0]['diffs'])
+        ids=[x['id'] for x in self.call('versions').json()]
+        self.call('clear-archive',dict(confirm='CLEAR',version=3,ids=ids))
+        self.assertEqual(len(self.call('changes').json()['items']),2)
+
     def test_permissions(self):
         self.login()
         u=dict(name='test_staff',password=PW,role='viewer',create=True)

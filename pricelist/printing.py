@@ -15,7 +15,7 @@ TABLE=W-2*M
 BOTTOM=568
 navy='0.045 0.13 0.24'
 blue='0.02 0.32 0.55'
-gray='0.23 0.31 0.40'
+gray='0.16 0.25 0.36'
 gold='1 .78 .22'
 white='1 1 1'
 stripe='.94 .96 .985'
@@ -130,8 +130,10 @@ def plan_pages(g,scale=1.0,combine=False):
         if row.get('omit') or row.get('inactive'):continue
         if not chunk:
             layout=begin();y=layout['start']
-        model_lines=[(s,1,navy,9) for s in wrap(row['model'],COLS[0]-9,9*scale,1)]
-        model_lines.extend((s,0,gray,8) for s in wrap(row['code'],COLS[0]-9,8*scale))
+        model_size=9 if width(row['model'],9.6*scale,1)>COLS[0]-9 else 9.6
+        model_lines=[(s,1,navy,model_size) for s in wrap(row['model'],COLS[0]-9,model_size*scale,1)]
+        code_size=8 if len(row['code'])>44 else 8.5
+        model_lines.extend((s,0,gray,code_size) for s in wrap(row['code'],COLS[0]-9,code_size*scale))
         values=price(row,g['rates'])
         mark=highlight(row,values)
         remarks=wrap(row['remarks'],COLS[1]-9,8.5*scale)
@@ -182,13 +184,13 @@ def price_pages(g):
         p.rect(M,y-26,TABLE,26,navy)
         p.rect(X[8],y-26,COLS[8],26,gold)
         p.rect(X[9],y-26,W-M-X[9],26,blue)
-        cell(0,y-15,g['brand'].upper(),1,gold,10,'left')
+        cell(0,y-15,g['brand'].upper(),1,gold,10.6,'left')
         cell(0,y-4,'Model / Code',1,white,8,'left')
         for j,title in enumerate(['Model / Code','Remarks','Promo Period','LP','Debit Card','Credit Card','COD','LCP','DP']):
             if j==0:continue
             cell(j,y-9,title,1,navy if j==8 else white,9,'left' if j<3 else 'center')
-        p.txt(X[9],y-16,'MONTHLY INSTALLMENTS (MONTHS)',8,1,white,W-M-X[9],'center')
-        for j,t in enumerate(terms,9):cell(j,y-4,str(t),1,white,8.5,'center')
+        p.txt(X[9],y-16,'MONTHLY INSTALLMENTS (MONTHS)',8.6,1,white,W-M-X[9],'center')
+        for j,t in enumerate(terms,9):cell(j,y-4,str(t),1,white,9.1,'center')
         for n,(lines,remarks,promos,v,h,mark) in enumerate(chunk):
             if mark!='none':
                 p.rect(M,y,TABLE,h,'.82 .96 .88' if mark=='new' else '1 .93 .66')
@@ -206,13 +208,13 @@ def price_pages(g):
                     special=col==1 and j==0 and mark!='none'
                     ink=('0 .32 .18' if mark=='new' else '.48 .23 0') if special else blue if col==1 else gray
                     body_cell(col,3+(j-(len(arr)-1)/2)*10,line,int(special),ink,8 if special else 8.5,'left')
-            for j,value in enumerate(v[1:6],3):body_cell(j,3,value,int(j in (3,6)),blue if j==3 else navy)
+            for j,value in enumerate(v[1:6],3):body_cell(j,3,value,int(j in (3,6,7)),blue if j==3 else navy,9.6 if j in (6,7) else 9.2)
             if v[5] is None:
                 p.txt(X[8],mid+3*scale,'No installment offer',9*scale,1,gray,W-M-X[8],'center')
             else:
                 p.rect(X[8],mid,W-M-X[8],.4*scale,rule)
                 for j,value in enumerate(v[6:]):
-                    body_cell(8+j%8,-3 if j<8 else 9,value,int(j%8==0))
+                    body_cell(8+j%8,-3 if j<8 else 9,value,int(j%8==0),navy if j%8 else ".36 .22 .02",9.45 if j%8 else 9.8)
             y+=h
             if n+1<len(chunk):p.rect(M,y-.4*scale,TABLE,.4*scale,rule)
         result.append(p)

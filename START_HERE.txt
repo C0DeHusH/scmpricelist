@@ -31,3 +31,7 @@ from the extracted folder. On Windows, open Start_Local.bat. Otherwise run
 python local_start.py. Choose the local admin password when prompted and
 open http://127.0.0.1:8000 on that computer. Keep the terminal open.
 See README.md for cloud setup and workbook details.
+
+Select Price history to compare earlier and updated amounts by model.
+Expand Installments to check the effect of either downpayment change.
+Tracking starts with this release. Clearing the archive keeps the change log.

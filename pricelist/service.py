@@ -1,5 +1,6 @@
 """Application operations shared by the HTTP endpoints."""
 import copy
+from . import changes as audit_log
 import math
 from datetime import date
 from .catalog import REGIONS
@@ -97,11 +98,12 @@ def group_update(old,new):
     return new
 
 WRITES={'clear-archive','january','snapshot','restore','save','save-settings','logos','baseline'}
-ACTIONS=WRITES|{'live','review','versions','retrieve','edition','load','preview','plan','pdf','backup'}
+ACTIONS=WRITES|{'changes','live','review','versions','retrieve','edition','load','preview','plan','pdf','backup'}
 
-def process(store,action,obj):
+def process(store,action,obj,actor='system'):
     if obj is None:obj={}
     require(isinstance(obj,dict),'Expected an object.')
+    if action=='changes':return audit_log.search(store,obj)
     if action=='live':
         rates_ok(obj['rates'])
         rows=obj['rows']
@@ -191,5 +193,6 @@ def process(store,action,obj):
         if state==before:return response(state,version)
         out=response(state,version+1)
         store.snapshot(c,before,version,"Before "+description)
+        audit_log.record(store,c,before,state,version+1,actor,action)
         store.save_state(c,state,version+1)
         return out
