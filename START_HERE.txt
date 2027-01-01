@@ -1,5 +1,19 @@
 MUTI MOTORCYCLE PRICING MANAGEMENT SYSTEM  |  JANUARY 2027
 
+Regional comparison and Factorial dates
+Open Compare prices to compare saved active models from both regions.
+Prices refresh whenever the catalog loads or you save. Reload to see edits
+from other sessions. Search by model or code and filter by brand or status.
+Download CSV exports the filtered view. Amounts are in Philippine pesos.
+Positive differences mean Luzon costs more. Blank or unavailable amounts
+are never treated as zero. Phase-out models are included, inactive ones
+are excluded. Review rows have ambiguous codes or variants. Check them
+before treating them as equivalent. Only matched prices have differences.
+
+Choose the region, open Factorial, select Effective date and Save settings.
+The date applies to this region's Factorial screen and PDFs only.
+The model tag badges support multiple tags in the editor and in print.
+
 Printing and model tags
 Open Print & PDF > Arrange pages. All brands start on Auto.
 Choose a start page, Last or Auto for each brand list and save the order.

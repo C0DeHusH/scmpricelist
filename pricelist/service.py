@@ -5,6 +5,7 @@ import math
 from datetime import date
 from .catalog import REGIONS
 from .engine import price,lp_code
+from .comparison import compare
 from .printing import pdf,highlight,print_stats,factorial_info,POSITIONS,arrange
 from .catalog import upgrade,read_json
 
@@ -66,6 +67,9 @@ def validate_group(group):
 def validate(state):
     for r in REGIONS:
         s=state['settings'][r];v=s['decimals']
+        if 'factor_date' in s:
+            d=s['factor_date']
+            require(isinstance(d,str) and len(d)==10 and date.fromisoformat(d).isoformat()==d,'Choose a valid Factorial date.')
         require(type(v) is int and 0<=v<=9,'Select 0–9 Factorial decimal places.')
         require(type(s.get('factorial_notes',False)) is bool,'Invalid Factorial note setting.')
         logos_ok(s.get('logos'),False)
@@ -74,8 +78,8 @@ def validate(state):
 def response(state,version):
     values=validate(state)
     data=state['groups']
-    return dict(data=data,values=values,version=version,settings=state['settings'],
-        factorial={r:factorial_info([g for g in data if g['region']==r],state['settings'][r]['decimals']) for r in REGIONS},
+    return dict(data=data,values=values,comparison=compare(data,values),version=version,settings=state['settings'],
+        factorial={r:factorial_info([g for g in data if g['region']==r],state['settings'][r]['decimals'],state['settings'][r].get('factor_date')) for r in REGIONS},
         marks=[[highlight(r,v) for r,v in zip(g["rows"],vs)] for g,vs in zip(data,values)],
         print_stats=[print_stats(g) for g in data],
         audit=[[

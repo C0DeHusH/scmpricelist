@@ -49,17 +49,25 @@ def wrap(s,w,size,b=0):
 def factor_text(x,decimals=9):
     return format(Decimal(str(x)).quantize(Decimal(1).scaleb(-decimals),rounding=ROUND_HALF_UP),'f')
 
-def factorial_info(groups,decimals=9):
+def factorial_info(groups,decimals=9,effective=None):
     rows=[{'label':FACTORIAL['label'],'rates':[factor_text(x,decimals) for x in FACTORIAL['rates']]}]
     for g in groups:
         if [Decimal(str(x)) for x in g['rates']]!=[Decimal(str(x)) for x in FACTORIAL['rates']]:
             rows.append({'label':g['brand']+' (custom)','rates':[factor_text(x,decimals) for x in g['rates']]})
-    return dict(date=FACTORIAL['dates'][groups[0].get('region','Mindanao')] if groups else FACTORIAL['date'],rows=rows,notes=FACTORIAL['notes'])
+    return dict(date=effective or (FACTORIAL['dates'][groups[0].get('region','Mindanao')] if groups else FACTORIAL['date']),rows=rows,notes=FACTORIAL['notes'])
 
 class Page:
     def __init__(self):self.ops=[]
     def rect(self,x,y,w,h,color):
         self.ops.append(f'{color} rg {x} {H-y-h} {w} {h} re f')
+    def chip(self,x,y,w,h,color):
+        # Rounded badge drawn with cubic curves in PDF coordinates.
+        y=H-y-h
+        r=h/2
+        a=x+r
+        b=x+w-r
+        k=1.33333*r
+        self.ops.append(f'{color} rg {a} {y} m {b} {y} l {b+k} {y} {b+k} {y+h} {b} {y+h} c {a} {y+h} l {a-k} {y+h} {a-k} {y} {a} {y} c f')
     def txt(self,x,y,s,size=9,b=0,color=navy,w=TABLE,align='left'):
         if s is None:return
         s=f'{s:,}' if isinstance(s,int) else f'{s:,.2f}' if isinstance(s,float) else str(s)
@@ -244,7 +252,7 @@ def price_pages(g):
         for n,(lines,remarks,promos,v,h,mark) in enumerate(chunk):
             tags=mark.split('+') if mark!='none' else []
             if tags:
-                p.rect(M,y,TABLE,h,TAGS[tags[0]][1])
+                p.rect(M,y,TABLE,h,stripe if n%2 else white)
                 for k,tag in enumerate(tags):
                     p.rect(M,y+k*h/len(tags),2,h/len(tags),TAGS[tag][2])
             elif n%2:p.rect(M,y,TABLE,h,stripe)
@@ -260,8 +268,8 @@ def price_pages(g):
                     offset=3+(j-(len(arr)-1)/2)*10
                     if col==1 and j<len(tags):
                         _,tint,ink=TAGS[tags[j]]
-                        p.rect(X[1]+1,mid+(offset-8)*scale,COLS[1]-2,10*scale,tint)
-                        body_cell(col,offset,line,1,ink,8,'left')
+                        p.chip(X[1]+2,mid+(offset-7.7)*scale,COLS[1]-4,9.4*scale,ink)
+                        p.txt(X[1]+5,mid+(offset-.4)*scale,line,7*scale,1,white,COLS[1]-10,'center')
                     else:
                         body_cell(col,offset,line,0,blue if col==1 else gray,8.5,'left')
             # Align all four price columns on one baseline. Keep the internal LP code separate.
@@ -284,8 +292,8 @@ def price_pages(g):
         result.append(p)
     return result
 
-def factorial_page(groups,include_notes=False,decimals=9,region='Mindanao',logos=None):
-    info=factorial_info(groups,decimals)
+def factorial_page(groups,include_notes=False,decimals=9,region='Mindanao',logos=None,effective=None):
+    info=factorial_info(groups,decimals,effective)
     p=Page()
     layout=layout_for({'logos':{'default':logos or {}}},1,'')
     p.logos(layout)
@@ -363,7 +371,7 @@ def pdf(groups,include_factorial=False,factorial_only=False,factorial_notes=Fals
         for reg in regions:
             opt=(region_settings or {}).get(reg,{})
             local=[g for g in groups if g.get('region','Mindanao')==reg]
-            factor=factorial_page(local,opt.get('factorial_notes',factorial_notes),opt.get('decimals',decimals),reg,opt.get('logos'))
+            factor=factorial_page(local,opt.get('factorial_notes',factorial_notes),opt.get('decimals',decimals),reg,opt.get('logos'),opt.get('factor_date'))
             blocks=[] if factorial_only else [(g['brand'],price_pages(g),g.get('print_start',0)) for g in local]
             pages.extend(arrange(blocks+[('Factorial',[factor],0)]))
     else:

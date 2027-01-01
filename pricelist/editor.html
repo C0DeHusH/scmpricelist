@@ -286,8 +286,37 @@ main{padding-left:12px;padding-right:12px}
 .tagChecks input[type=checkbox],#sheet input[type=checkbox]{width:15px;height:15px;min-width:15px;margin:0;accent-color:#15579d}
 #sheet .tagChecks{display:grid;gap:5px;text-align:left}
 #sheet .tagChecks label{font-size:12px}
+#body .multiTag,.multiTag,#marksBar button{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--rim);color:var(--ink);background:var(--tint);border-radius:20px;font-size:11.5px;line-height:16px;font-weight:650;padding:3px 9px;vertical-align:middle}
+.changedTag{--rim:#ebc566;--ink:#784803;--tint:#fff3cd}
+.newTag{--rim:#85cfb3;--ink:#075a44;--tint:#dbf8eb}
+.pushTag{--rim:#9dc4f7;--ink:#134a99;--tint:#e5f0ff}
+.phaseTag{--rim:#f1ad94;--ink:#942f18;--tint:#ffeee8}
+#marksBar button{padding:6px 10px}
+#marksBar button[aria-pressed=true]{color:white;background:var(--ink);box-shadow:none}
+#body .tagged td:nth-child(2){box-shadow:inset 3px 0 #49739c}
+#compareBtn{background:#ffd269;color:#142e4d;border:0;font-weight:700}
+#factorDate{border:1px solid #b8cadf;padding:8px;border-radius:6px;font:inherit;color:#133556}
+#work:has(#compareRows){width:min(1320px,97vw)}
+#work:has(#compareRows) footer{display:none}
+#workContent #compareRows{max-height:57vh;border:1px solid #d6e2ee;border-radius:9px}
+#compareRows table{width:100%;min-width:895px;table-layout:fixed;border-spacing:0;font-size:13px;font-variant-numeric:tabular-nums}
+#compareRows td,#compareRows th{padding:8px 12px;text-align:right;white-space:normal;overflow-wrap:anywhere;position:static;border:0;line-height:1.5}
+#compareRows th{background:#153459;color:white;position:sticky;top:0;z-index:3}
+#compareRows th:nth-child(-n+2),#compareRows tbody tr:first-child td:nth-child(-n+2),#compareRows tbody tr:not(:first-child) td:first-child{text-align:left}
+#compareRows th:first-child{width:28%}
+#compareRows th:nth-child(2){width:16%}
+#compareRows td{background:white;color:#203650;vertical-align:middle}
+#compareRows tr:last-child td{background:#f0f5fa;font-weight:650}
+#compareRows tbody+tbody tr:first-child td{border-top:2px solid #cbdae9}
+#compareRows td.higher{color:#934303;background:#fff0d8}
+#compareRows td.lower{color:#005c50;background:#dff7ee}
+#compareRows small{display:block;font-size:11px;color:#506780}
+#compareRows strong{font-size:11px;letter-spacing:1px;color:#225990;text-transform:uppercase}
+#workContent .compareNote{font-size:13px;margin:10px 0}
+#compareTotal{color:#144575;font-weight:700}
+#compareRows .multiTag{margin-top:6px}
 </style>
-<header><button id=menu aria-label="Toggle navigation" aria-controls=side onclick="sideOpen(document.body.classList.contains('collapsed'))">☰</button><img id=mutiLogo class=logo alt="MUTI"><img id=hondaLogo class=logo alt="Hondasoc"><span>Motorcycle Pricing Management System</span><span class=right id=roleName></span><button class="ico ilog" onclick="openChanges()">Price history</button><button class="adminOnly ico iuser" onclick="accessPanel()">User access</button><button class="editOnly ico iarchive" onclick="backups()">Archive</button><button class="ico iout" onclick="signOut()">Sign out</button></header>
+<header><button id=menu aria-label="Toggle navigation" aria-controls=side onclick="sideOpen(document.body.classList.contains('collapsed'))">☰</button><img id=mutiLogo class=logo alt="MUTI"><img id=hondaLogo class=logo alt="Hondasoc"><span>Motorcycle Pricing Management System</span><span class=right id=roleName></span><button id=compareBtn disabled onclick="comparePrices()">Compare prices</button><button class="ico ilog" onclick="openChanges()">Price history</button><button class="adminOnly ico iuser" onclick="accessPanel()">User access</button><button class="editOnly ico iarchive" onclick="backups()">Archive</button><button class="ico iout" onclick="signOut()">Sign out</button></header>
 <div class=workspace>
 <aside id=side><h3>Region</h3><div class=regionbar id=regions></div><h3>Brand lists</h3><nav id=tabs></nav><select id=jump aria-label="Choose a brand or tool" onchange="selectList(isNaN(this.value)?this.value:Number(this.value))"></select></aside>
 <main>
@@ -299,7 +328,7 @@ main{padding-left:12px;padding-right:12px}
 <div id=marksBar><button class=changedTag id=changeCount onclick="filterMark('changed')"></button><button class=newTag id=newCount onclick="filterMark('new')"></button><button class=pushTag id=pushCount onclick="filterMark('push')"></button><button class=phaseTag id=phaseCount onclick="filterMark('phase')"></button><label><input type=checkbox id=onlyMarks onchange="markFilter='';render()"> Highlighted only</label></div></div></div>
 <div class=card id=pricePanel><div class=tools id=actions><button id=marked onclick="selectMarked()">Select highlighted</button><small id=selected></small><button id=clearPicks onclick="selectAll(false)">Clear selection</button><button class=right id=switchMany onclick="changeStatus()"></button><button class="ico iedit" id=editMany onclick="startBulk()">Edit selected</button></div>
 <div class=scroll><table><thead><tr><th><input id=allRows type=checkbox aria-label="Select all visible models" onchange="selectAll(this.checked)"></th><th>Model / Code</th><th class=remarks>Remarks</th><th class=promo>Promo Period</th><th id=srpHead>SRP</th><th id=supportHead>Support</th><th>LP code</th><th>Debit card</th><th>Credit card</th><th>COD</th><th>LCP</th><th title="Click an amount to edit">DP 1</th><th title="Click an amount to edit">DP 2</th><th>Action</th></tr></thead><tbody id=body></tbody></table></div><footer><span id=count></span><span id=status></span></footer></div>
-<div id=factorPanel class=card hidden><div class=factor-actions><label>Decimal places <select id=factorDecimals></select></label><label><input id=includeFactorNotes type=checkbox> Include original terms and conditions</label><button onclick="saveFactor()" class=on>Save settings</button><div id=factorLogos></div><span id=factorStatus></span></div><div class=scroll><table class=factor-table><thead><tr id=factorHead></tr></thead><tbody id=factorBody></tbody></table></div><div class=factor-note>Decimal places affect the Factorial display and PDF only. Calculations continue using full-precision factors. <ul id=factorNotes></ul></div></div>
+<div id=factorPanel class=card hidden><div class=factor-actions><label>Effective date <input type=date id=factorDate required></label><label>Decimal places <select id=factorDecimals></select></label><label><input id=includeFactorNotes type=checkbox> Include original terms and conditions</label><button onclick="saveFactor()" class=on>Save settings</button><div id=factorLogos></div><span id=factorStatus></span></div><div class=scroll><table class=factor-table><thead><tr id=factorHead></tr></thead><tbody id=factorBody></tbody></table></div><div class=factor-note>Decimal places affect the Factorial display and PDF only. Calculations continue using full-precision factors. <ul id=factorNotes></ul></div></div>
 <div id=auditPanel class=card hidden><div class=factor-note><b>ADMIT WRONG</b> · 1=A, 2=D, 3=M, 4=I, 5=T, 6=W, 7=R, 8=O, 9=N, 0=G. The workbook inserts C before the last 3 digits for 5- and 6-digit LP values and suppresses a final GG. This audit is for internal review only.</div><div class=scroll><table><thead><tr><th>Brand</th><th>Model / Code</th><th>Source LP</th><th>Source code</th><th>Current LP</th><th>Current code</th><th>Audit</th></tr></thead><tbody id=auditBody></tbody></table></div></div>
 </main></div>
 <dialog id=box><div class=bar><h2 id=heading></h2><button class=right onclick="$('box').close()">Close</button></div><div class=inner id=fields></div><footer><span id=error class=error></span><button class=right onclick="$('box').close()">Cancel</button><button class="ico isave" id=save onclick="commit()">Save changes</button></footer></dialog>
@@ -377,6 +406,7 @@ $('options').hidden=!isList;
  if(fact){
   let f=state.factorial[region],s=state.settings[region];
   $('title').textContent=region+' · Factorial';$('summary').textContent='Effective '+dt(f.date);
+  $('factorDate').value=f.date;
   $('factorDecimals').innerHTML=Array.from({length:10},(_,i)=>'<option '+(i===s.decimals?'selected':'')+' value="'+i+'">'+i+'</option>').join('');
   $('includeFactorNotes').checked=s.factorial_notes;$('factorLogos').innerHTML=logoRow('factor',s.logos);drawLogos();
   $('factorHead').innerHTML=['Brand',...terms.map(t=>t+' months')].map(t=>'<th>'+t+'</th>').join('');
@@ -419,7 +449,7 @@ $('options').hidden=!isList;
  if(!!r.inactive!==inactive)return "";let mark=marks[i];if(markFilter&&!mark.split('+').includes(markFilter))return '';if($('onlyMarks').checked&&mark==='none')return '';
  let tag=badge(mark);
  if(![r.model,r.remarks,r.code,r.promo,state.values[idx][i][1]].join(' ').toLowerCase().includes(q))return '';
- visible.push(i);shown++;let v=state.values[idx][i];return '<tr class="'+mark.split('+')[0]+(r.omit?' dim':'')+'"><td><input type=checkbox aria-label="Select '+esc(r.model)+'" '+(picks.has(i)?'checked':'')+' onchange="pick('+i+',this.checked)"></td><td><b>'+esc(r.model)+'</b>'+tag+'<br><small>'+(r.omit?'Excluded · ':'')+esc(r.code)+'</small>'+(v[6]!=null?'<div class="mobilePay editOnly"><button class=dp onclick="payment('+i+',0)">DP '+num(v[6])+' / '+num(v[14])+'</button></div>':'')+'</td><td class=remarks>'+esc(r.remarks)+'</td><td class=promo>'+esc(r.promo)+'</td>'+r.inputs.slice(0,2).map(n=>'<td>'+num(n)+'</td>').join('')+'<td><b>'+esc(v[1])+'</b><br><small>'+num(v[0])+'</small></td>'+[...v.slice(2,7),v[14]].map((n,k)=>'<td>'+(k>3&&n!=null&&!document.body.classList.contains('viewer')?'<button class=dp title="Edit downpayments" onclick="payment('+i+','+(k-4)+')">'+num(n)+'</button>':num(n))+'</td>').join('')+'<td><button class="ico iedit rowEdit" onclick="edit('+i+')">Edit</button></td></tr>'
+ visible.push(i);shown++;let v=state.values[idx][i];return '<tr class="'+(mark==='none'?'':'tagged')+(r.omit?' dim':'')+'"><td><input type=checkbox aria-label="Select '+esc(r.model)+'" '+(picks.has(i)?'checked':'')+' onchange="pick('+i+',this.checked)"></td><td><b>'+esc(r.model)+'</b>'+tag+'<br><small>'+(r.omit?'Excluded · ':'')+esc(r.code)+'</small>'+(v[6]!=null?'<div class="mobilePay editOnly"><button class=dp onclick="payment('+i+',0)">DP '+num(v[6])+' / '+num(v[14])+'</button></div>':'')+'</td><td class=remarks>'+esc(r.remarks)+'</td><td class=promo>'+esc(r.promo)+'</td>'+r.inputs.slice(0,2).map(n=>'<td>'+num(n)+'</td>').join('')+'<td><b>'+esc(v[1])+'</b><br><small>'+num(v[0])+'</small></td>'+[...v.slice(2,7),v[14]].map((n,k)=>'<td>'+(k>3&&n!=null&&!document.body.classList.contains('viewer')?'<button class=dp title="Edit downpayments" onclick="payment('+i+','+(k-4)+')">'+num(n)+'</button>':num(n))+'</td>').join('')+'<td><button class="ico iedit rowEdit" onclick="edit('+i+')">Edit</button></td></tr>'
  }).join('')||'<tr><td colspan=14>No matching models</td></tr>';
  picks=new Set(visible.filter(i=>picks.has(i)));syncSelection();
  $('count').textContent=shown+' of '+(inactive?archived:g.rows.length-archived)+' models'
@@ -521,10 +551,10 @@ async function commit(){
  }catch(e){$('error').textContent=e.message}finally{$('save').disabled=false}
 }
 async function saveFactor(){
- try{state=await api('save-settings',{region,settings:{logos:pair('factor'),decimals:Number($('factorDecimals').value),factorial_notes:$('includeFactorNotes').checked},version:state.version});render();$('factorStatus').textContent='Saved'}catch(e){$('factorStatus').textContent=e.message}
+ try{if(!$('factorDate').reportValidity())return;state=await api('save-settings',{region,settings:{factor_date:val('factorDate'),logos:pair('factor'),decimals:Number($('factorDecimals').value),factorial_notes:$('includeFactorNotes').checked},version:state.version});render();$('factorStatus').textContent='Saved'}catch(e){$('factorStatus').textContent=e.message}
 }
 function checkFactor(){
- if(idx==='factorial'&&(Number($('factorDecimals').value)!==state.settings[region].decimals||$('includeFactorNotes').checked!==state.settings[region].factorial_notes||JSON.stringify(pair('factor'))!==JSON.stringify(state.settings[region].logos||{muti:'top-right',hondasoc:'top-right'})))throw Error('Save Factorial display settings before printing or downloading.')
+ if(idx==='factorial'&&(val('factorDate')!==state.factorial[region].date||Number($('factorDecimals').value)!==state.settings[region].decimals||$('includeFactorNotes').checked!==state.settings[region].factorial_notes||JSON.stringify(pair('factor'))!==JSON.stringify(state.settings[region].logos||{muti:'top-right',hondasoc:'top-right'})))throw Error('Save Factorial display settings before printing or downloading.')
 }
 let viewingURL='',viewSerial=0;
 $('viewer').onclose=()=>{viewSerial++;$('docFrame').onload=null;$('docFrame').removeAttribute('src');if(viewingURL)URL.revokeObjectURL(viewingURL);viewingURL=''};
@@ -578,6 +608,9 @@ function syncSelection(){
  const all=$('allRows'),n=picks.size;
  const m=visible.filter(i=>state.marks[idx][i]!=='none').length;
  $('changeCount').title='Filter price changes';
+ for(const [id,k] of [['pushCount','push'],['changeCount','changed'],['newCount','new'],['phaseCount','phase']]){
+  const el=$(id);el.innerHTML=tagIcon(k)+esc(el.textContent)
+ }
  $('pushCount').setAttribute('aria-pressed',markFilter==='push');
  $('phaseCount').setAttribute('aria-pressed',markFilter==='phase');
  $('newCount').title='Filter new models';
@@ -641,8 +674,10 @@ function startBulk(){
 }
 const markNames={auto:'Automatic',changed:'Price Change',new:'New Model',push:'Push Model',phase:'Phase Out Model'};
 const flagKeys=['auto','changed','new','push'];
+const icons={changed:'M3 6h14l-3-3m3 3-3 3M17 14H3l3 3m-3-3 3-3',new:'M10 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2z',push:'M3 8h4l9-4v12l-9-4H3zM6 12l2 5h3l-2-4',phase:'M3 5h14v12H3zM2 2h16v3H2zM8 9h4'};
+function tagIcon(k){return '<svg aria-hidden="true" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[k]+'"/></svg>'}
 function badge(mark){
- return !mark||mark==='none'?'':'<br>'+mark.split('+').map(k=>'<span class="multiTag '+k+'Tag">'+markNames[k].toUpperCase()+'</span>').join('')
+ return !mark||mark==='none'?'':'<br>'+mark.split('+').map(k=>'<span class="multiTag '+k+'Tag">'+tagIcon(k)+markNames[k]+'</span>').join('')
 }
 function sheetView(mode){
  $('sheet').dataset.mode=mode;
@@ -758,6 +793,44 @@ async function saveDraft(){
 }
 
 let logOffset=0,logRequest=0,logTimer
+const priceFields=['LP','Debit card','Credit card','COD','LCP'];
+let compared=[];
+function comparePrices(){
+ const brands=[...new Set(state.comparison.map(x=>x.brand))];
+ const choices=['Different','Equal','Review','Luzon only','Mindanao only'];
+ dialog('Compare prices · Luzon and Mindanao',
+ '<div class=tools><input type=search id=compareQuery placeholder="Search model or code" aria-label="Search comparison" oninput="drawComparison()"><select id=compareBrand aria-label="Brand" onchange="drawComparison()"><option value="">All brands</option>'+brands.map(b=>'<option>'+esc(b)+'</option>').join('')+'</select><select id=compareStatus aria-label="Comparison status" onchange="drawComparison()"><option value="">All results</option>'+choices.map(v=>'<option value="'+v+'">'+v+' ('+state.comparison.filter(r=>r.status===v).length+')</option>').join('')+'</select><b id=compareTotal></b><button class="right on" onclick="exportComparison()">Download CSV</button></div>'+
+ '<p class=compareNote><b>Difference in PHP = Luzon − Mindanao.</b> Positive means Luzon costs more. A dash means no comparable price.</p><div id=compareRows class=scroll></div>'+
+ '<p class=compareNote>Active models, including phase-out stock. Matches use brand and code, or a unique name when both codes are blank. Review indicates conflicting codes or duplicate entries. Only confirmed matches have differences.</p>');
+ drawComparison()
+}
+function drawComparison(){
+ const query=val('compareQuery').toLowerCase(),brand=val('compareBrand'),status=val('compareStatus');
+ const rank={'Different':0,'Review':1,'Equal':2,'Luzon only':3,'Mindanao only':4};
+ compared=state.comparison.filter(r=>(!brand||brand===r.brand)&&(!status||status===r.status)&&[r.l,r.m].some(x=>x&&[x.brand,x.model,x.code].join(' ').toLowerCase().includes(query))).sort((a,b)=>rank[a.status]-rank[b.status]);
+ $('compareTotal').textContent=compared.length+' results';
+ const line=(x,name)=>'<td>'+name+(x?'<small>'+dt(x.date)+(x.phase?' · Phase out':'')+'</small>':'')+'</td>'+priceFields.map((_,j)=>'<td>'+num(x?.prices[j])+'</td>').join('');
+ $('compareRows').innerHTML=compared.length?'<table><thead><tr><th>Brand / Model / Code</th><th>Region</th>'+priceFields.map(k=>'<th>'+k+'</th>').join('')+'</tr></thead>'+compared.map(r=>{
+  const a=r.l||r.m,b=r.m;
+  const different=r.l&&b&&(a.code!==b.code||a.model!==b.model);
+  const description=x=>esc(x.model)+'<small>'+esc(x.code||'No code')+'</small>';
+  const style=({'Different':'changed','Equal':'new','Review':'phase'})[r.status]||'push';
+  return '<tbody><tr><td rowspan=3><strong>'+esc(r.brand)+'</strong><br>'+(different?'Luzon · ':'')+description(a)+(different?'Mindanao · '+description(b):'')+'<span class="multiTag '+style+'Tag">'+r.status+'</span>'+(r.method==='Name'?'<small>Matched by name</small>':'')+'</td>'+line(r.l,'Luzon')+'</tr><tr>'+line(r.m,'Mindanao')+'</tr><tr><td>Difference</td>'+r.delta.map(d=>'<td class="'+(d>0?'higher':d<0?'lower':'')+'">'+(d>0?'+':'')+num(d)+'</td>').join('')+'</tr></tbody>'
+ }).join('')+'</table>':'<p>No matching models.</p>';
+ $('compareRows').scrollTop=0
+}
+function exportComparison(){
+ const rows=[['Brand','Status','Match','Region','Model','Code','Effective date','Phase out',...priceFields]];
+ for(const r of compared){
+  for(const x of [r.l,r.m])if(x)rows.push([r.brand,r.status,r.method,x.region,x.model,x.code,x.date,x.phase?'Yes':'No',...x.prices]);
+  if(['Code','Name'].includes(r.method))rows.push([r.brand,r.status,r.method,'Luzon minus Mindanao',(r.l||r.m).model,r.l.code,'','',...r.delta])
+ }
+ const quote=v=>typeof v==='number'?v:'"'+(/^[\s]*[=+@-]/.test(v)?"'":"")+String(v??'').replaceAll('"','""')+'"';
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(row=>row.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+ link.download='Luzon_Mindanao_Prices.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),60000)
+}
+
 function openChanges(){
  const options=values=>values.map(v=>'<option>'+esc(v)+'</option>').join('')
  dialog('Price & downpayment history',
@@ -868,5 +941,5 @@ function drawLogos(){
  }
 }
 document.addEventListener('change',e=>{if(e.target.closest('.logoRow'))drawLogos()})
-api('load').then(s=>{state=s;$('printToggle').disabled=false;document.body.classList.add(s.role);$('roleName').textContent=s.role==='viewer'?'Read only':'';render()}).catch(e=>{document.querySelector('main').innerHTML='<div class=card style="padding:24px"><h1>Unable to load price lists</h1><p>'+esc(e.message)+'</p><button onclick="location.reload()">Retry</button></div>'})
+api('load').then(s=>{state=s;$('compareBtn').disabled=false;$('printToggle').disabled=false;document.body.classList.add(s.role);$('roleName').textContent=s.role==='viewer'?'Read only':'';render()}).catch(e=>{document.querySelector('main').innerHTML='<div class=card style="padding:24px"><h1>Unable to load price lists</h1><p>'+esc(e.message)+'</p><button onclick="location.reload()">Retry</button></div>'})
 </script>
