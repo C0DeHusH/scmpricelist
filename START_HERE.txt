@@ -1,5 +1,24 @@
 MUTI MOTORCYCLE PRICING MANAGEMENT SYSTEM  |  JANUARY 2027
 
+Printing and model tags
+Open Print & PDF > Arrange pages. All brands start on Auto.
+Choose a start page, Last or Auto for each brand list and save the order.
+Yamaha Push Model is a separate list. Multi-page lists stay together.
+Factorial fills an available page. If page counts change, reset conflicting
+assignments to Auto. Both regions uses each regional order in sequence.
+The PDF footer counts continuously across regions.
+
+Use Edit or Edit selected > Highlight to choose Price change (yellow),
+New model (green) or Push model (blue). Automatic compares saved prices.
+A manual highlight replaces the automatic label until changed or reset.
+
+Check Phase-out in Edit, or select several models and use Edit selected >
+Phase-out > Phase-out list > Apply to all selected. Review and save.
+Print & PDF > Print selection > Phase-out exports tagged models by brand.
+Inactive and excluded models stay out of both lists. Clear Phase-out to
+return a model to regular printing. Phase-out is independent of highlight.
+Archive PDFs use regular lists. JSON backups retain phase-out tags.
+
 New installation
 The app starts with 141 Mindanao models and 106 Luzon models.
 The archive starts empty. Sign in as admin using the configured password.

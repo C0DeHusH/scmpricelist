@@ -5,7 +5,7 @@ import math
 from datetime import date
 from .catalog import REGIONS
 from .engine import price,lp_code
-from .printing import pdf,highlight,print_stats,factorial_info,POSITIONS
+from .printing import pdf,highlight,print_stats,factorial_info,POSITIONS,arrange
 from .catalog import upgrade,read_json
 
 class ConflictError(Exception): pass
@@ -35,13 +35,15 @@ def validate_row(row):
     require(isinstance(row.get('inputs'),list) and len(row['inputs'])==5 and all(type(n) in (int,float) and math.isfinite(n) and abs(n)<1e9 for n in row['inputs']),'Enter five valid numeric internal inputs.')
     require(isinstance(row.get('f'),list) and len(row['f'])==7 and all(text(f,180) for f in row['f']),'Enter seven valid formulas.')
     require(type(row.get('cash')) is bool and type(row.get('nearest')) is bool,'Invalid installment options.')
-    require(row.get('highlight','auto') in ('auto','changed','new','none'),'Invalid highlight selection.')
+    require(row.get('highlight','auto') in ('auto','changed','new','push','none'),'Invalid highlight selection.')
     require(type(row.get('inactive',False)) is bool,'Invalid model status.')
+    require(type(row.get('phase_out',False)) is bool,'Invalid phase-out tag.')
     require(type(row.get('omit',False)) is bool,'Invalid print inclusion.')
 
 def validate_group(group):
     require(isinstance(group,dict),'Invalid brand list.')
     require(group.get('region') in REGIONS and text(group.get('brand'),100),'Unknown brand or region.')
+    require(type(group.get('print_start',0)) is int and -1<=group.get('print_start',0)<=5000,'Invalid starting page.')
     rates_ok(group.get('rates'))
     require(type(group.get('page_limit')) is int and 0<=group['page_limit']<=100,'Enter 0–100 pages (0 = automatic).')
     labels=group.get('input_labels')
@@ -95,9 +97,13 @@ def group_update(old,new):
         if i>=len(old['rows']):
             row['baseline']=None
             row['created_in_app']=True
+    # Page assignments are managed as a complete regional set.
+    new.pop('print_start',None)
+    if 'print_start' in old:new['print_start']=old['print_start']
+    new.pop('_phase_pdf',None)
     return new
 
-WRITES={'clear-archive','january','snapshot','restore','save','save-settings','logos','baseline'}
+WRITES={'arrange','clear-archive','january','snapshot','restore','save','save-settings','logos','baseline'}
 ACTIONS=WRITES|{'changes','live','review','versions','retrieve','edition','load','preview','plan','pdf','backup'}
 
 def process(store,action,obj,actor='system'):
@@ -129,6 +135,7 @@ def process(store,action,obj,actor='system'):
         index=obj.get('index',-1);region=obj.get('region','Mindanao')
         require(region in (*REGIONS,'Both'),'Unknown region.')
         groups=[g for g in data if g['region']==region or region=='Both']
+        if index=='phase':return pdf(groups,phase=True)
         if index==-1:return pdf(groups,include_factorial=True,region=None if region=='Both' else region,region_settings=state['settings'])
         if index=='factorial':
             require(region in REGIONS,'Select one region for Factorial.')
@@ -163,7 +170,20 @@ def process(store,action,obj,actor='system'):
             return dict(values=values,stats=print_stats(g),marks=[highlight(r,v) for r,v in zip(g['rows'],values)])
         before=copy.deepcopy(state)
         description={'logos':'Logo change','baseline':'New comparison','save-settings':'Factorial settings','restore':'Full restore'}.get(action,'List change')
-        if action=='january':
+        if action=='arrange':
+            region=obj.get('region')
+            require(region in REGIONS,'Unknown region.')
+            local=[g for g in data if g['region']==region]
+            starts=obj.get('starts')
+            require(isinstance(starts,list) and len(starts)==len(local),'Provide all regional assignments.')
+            blocks=[]
+            for g,start in zip(local,starts):
+                require(type(start) is int and -1<=start<=5000,'Invalid starting page.')
+                g['print_start']=start
+                blocks.append((g['brand'],[True]*print_stats(g)['pages'],start))
+            arrange(blocks+[('Factorial',[True],0)])
+            description=region+' print order'
+        elif action=='january':
             require(obj.get('confirm')=='JANUARY','Confirm January replacement.')
             state=upgrade(read_json('original.json'))
             data=state['groups']

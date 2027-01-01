@@ -108,7 +108,7 @@ def layout_for(g,num,notes):
 
 def highlight(row,values):
     choice=row.get('highlight','auto')
-    if choice in ('new','changed','none'):return choice
+    if choice in ('new','changed','push','none'):return choice
     if row.get('baseline') is None:return 'new'
     if row['baseline']!=[row['inputs'][0],*values]:return 'changed'
     return 'none'
@@ -122,6 +122,7 @@ def date_block(page,layout,iso,region):
 
 def plan_pages(g,scale=1.0,combine=False,row_height=ROW_HEIGHTS[0],prepared=None):
     pages=[];chunk=[];alternate=False
+    phase=g.get('_phase_pdf',False)
     both='\n'.join(dict.fromkeys((g['notes']+'\n'+g.get('extra','')).splitlines()))
     def begin():
         return layout_for(g,len(pages)+1,both if combine else g.get('extra',g['notes']) if alternate else g['notes'])
@@ -130,7 +131,7 @@ def plan_pages(g,scale=1.0,combine=False,row_height=ROW_HEIGHTS[0],prepared=None
     for row in g['rows']:
         if row.get('section') and not combine and g.get('extra'):
             finish();chunk=[];alternate=True
-        if row.get('omit') or row.get('inactive'):continue
+        if row.get('omit') or row.get('inactive') or row.get('phase_out',False)!=phase:continue
         if not chunk:
             layout=begin();y=layout['start']
         if prepared is not None and id(row) in prepared:
@@ -143,7 +144,7 @@ def plan_pages(g,scale=1.0,combine=False,row_height=ROW_HEIGHTS[0],prepared=None
             values=price(row,g['rates'])
             mark=highlight(row,values)
             remarks=wrap(row['remarks'],COLS[1]-9,8.5*scale)
-            if mark!='none':remarks.insert(0,'NEW MODEL' if mark=='new' else 'PRICE CHANGE')
+            if mark!='none':remarks.insert(0,{'new':'NEW MODEL','push':'PUSH MODEL','changed':'PRICE CHANGE'}[mark])
             promos=wrap(row.get('promo',''),COLS[2]-9,8.5*scale)
             height=4+10*max(len(model_lines),len(remarks),len(promos))
             if prepared is not None:
@@ -204,7 +205,7 @@ def price_pages(g):
         p.rect(X[8],y-26,COLS[8],26,DP_INK)
         p.rect(X[9],y-26,W-M-X[9],26,blue)
         cell(0,y-15,g['brand'].upper(),1,gold,10.6,'left')
-        cell(0,y-4,'Model / Code',1,white,8,'left')
+        cell(0,y-4,'PHASE-OUT PRICE LIST' if g.get('_phase_pdf') else 'Model / Code',1,white,8,'left')
         for j,title in enumerate(['Model / Code','Remarks','Promo Period','LP','Debit Card','Credit Card','COD','LCP','DP']):
             if j==0:continue
             cell(j,y-9,title,1,white,10.5 if j in (6,7,8) else 9.5,'left' if j<3 else 'center')
@@ -212,8 +213,8 @@ def price_pages(g):
         for j,t in enumerate(terms,9):cell(j,y-4,str(t),1,white,9.8,'center')
         for n,(lines,remarks,promos,v,h,mark) in enumerate(chunk):
             if mark!='none':
-                p.rect(M,y,TABLE,h,'.82 .96 .88' if mark=='new' else '1 .93 .66')
-                p.rect(M,y,2,h,'0 .45 .25' if mark=='new' else '.82 .45 0')
+                p.rect(M,y,TABLE,h,'.85 .92 1' if mark=='push' else '.82 .96 .88' if mark=='new' else '1 .93 .66')
+                p.rect(M,y,2,h,'0 .34 .78' if mark=='push' else '0 .45 .25' if mark=='new' else '.82 .45 0')
             elif n%2:p.rect(M,y,TABLE,h,stripe)
             p.rect(X[8],y,COLS[8],h,stripe if n%2 else white)
             for x in X[1:-1]:p.rect(x,y,.45,h,rule)
@@ -225,7 +226,7 @@ def price_pages(g):
             for col,arr in ((1,remarks),(2,promos)):
                 for j,line in enumerate(arr):
                     special=col==1 and j==0 and mark!='none'
-                    ink=('0 .32 .18' if mark=='new' else '.48 .23 0') if special else blue if col==1 else gray
+                    ink=(blue if mark=='push' else '0 .32 .18' if mark=='new' else '.48 .23 0') if special else blue if col==1 else gray
                     body_cell(col,3+(j-(len(arr)-1)/2)*10,line,int(special),ink,8 if special else 8.5,'left')
             # Align all four price columns on one baseline. Keep the internal LP code separate.
             body_cell(3,3.6,v[1],1,blue,9.5,'center')
@@ -281,15 +282,57 @@ def factorial_page(groups,include_notes=False,decimals=9,region='Mindanao',logos
                 p.txt(M+3,y,line,9)
     return p
 
-def pdf(groups,include_factorial=False,factorial_only=False,factorial_notes=False,decimals=9,region=None,region_settings=None):
+def arrange(blocks):
+    """Keep each list contiguous. Backtrack when an automatic list would leave a gap."""
+    blocks=[b for b in blocks if b[1]]
+    total=sum(len(items) for _,items,_ in blocks)
+    slots=[None]*total
+    automatic=[]
+    last=False
+    for name,items,start in blocks:
+        if start==0:
+            automatic.append(items)
+            continue
+        if start==-1:
+            if last:raise ValueError('Choose only one last list per region.')
+            last=True
+            start=total-len(items)+1
+        i=start-1
+        if i<0 or i+len(items)>total or any(x is not None for x in slots[i:i+len(items)]):
+            raise ValueError(f'{name} needs {len(items)} page(s) starting at {start}. Check for overlaps or choose Auto in Arrange pages.')
+        slots[i:i+len(items)]=items
+    def fill(remaining):
+        if not remaining:return True
+        i=slots.index(None)
+        tried=set()
+        for j,items in enumerate(remaining):
+            n=len(items)
+            if n in tried:continue
+            tried.add(n)
+            if i+n>total or any(x is not None for x in slots[i:i+n]):continue
+            slots[i:i+n]=items
+            if fill(remaining[:j]+remaining[j+1:]):return True
+            slots[i:i+n]=[None]*n
+        return False
+    if not fill(automatic):raise ValueError('The remaining lists cannot fit together. Set more lists to Auto in Arrange pages.')
+    return slots
+
+def pdf(groups,include_factorial=False,factorial_only=False,factorial_notes=False,decimals=9,region=None,region_settings=None,phase=False):
     pages=[]
-    if not factorial_only:
-        for g in groups:pages.extend(price_pages(g))
-    if include_factorial or factorial_only:
+    if phase:
+        for g in sorted(groups,key=lambda g:(g['brand'].casefold(),g['region'])):
+            pages.extend(price_pages(dict(g,_phase_pdf=True,page_limit=0)))
+        if not pages:raise ValueError('No printable phase-out models. Tag active models and clear Exclude from PDF.')
+    elif include_factorial or factorial_only:
         regions=[region] if region else list(dict.fromkeys(g.get('region','Mindanao') for g in groups))
         for reg in regions:
             opt=(region_settings or {}).get(reg,{})
-            pages.append(factorial_page([g for g in groups if g.get('region','Mindanao')==reg],opt.get('factorial_notes',factorial_notes),opt.get('decimals',decimals),reg,opt.get('logos')))
+            local=[g for g in groups if g.get('region','Mindanao')==reg]
+            factor=factorial_page(local,opt.get('factorial_notes',factorial_notes),opt.get('decimals',decimals),reg,opt.get('logos'))
+            blocks=[] if factorial_only else [(g['brand'],price_pages(g),g.get('print_start',0)) for g in local]
+            pages.extend(arrange(blocks+[('Factorial',[factor],0)]))
+    else:
+        for g in groups:pages.extend(price_pages(g))
     if not pages:raise ValueError('No printable models selected')
     streams=[]
     for n,p in enumerate(pages,1):

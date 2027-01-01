@@ -85,6 +85,8 @@ def upgrade(raw):
     for g in groups:
         g.setdefault('logos',{'default':{'muti':'top-right','hondasoc':'top-right' if g['region']=='Mindanao' and g['brand']=='Honda' else 'hidden'}})
         for row in g['rows']:
+            if g['brand'].endswith(' Push Model') and 'highlight' not in row and row.get('baseline',True) is not None:
+                row['highlight']='push'
             if 'baseline' not in row:
                 ref=sources.get((g['region'],g['brand'],row.get('source_row')))
                 row['baseline']=ref if ref else [row['inputs'][0],*price(row,g['rates'])]
