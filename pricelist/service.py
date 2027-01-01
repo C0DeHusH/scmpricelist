@@ -35,7 +35,11 @@ def validate_row(row):
     require(isinstance(row.get('inputs'),list) and len(row['inputs'])==5 and all(type(n) in (int,float) and math.isfinite(n) and abs(n)<1e9 for n in row['inputs']),'Enter five valid numeric internal inputs.')
     require(isinstance(row.get('f'),list) and len(row['f'])==7 and all(text(f,180) for f in row['f']),'Enter seven valid formulas.')
     require(type(row.get('cash')) is bool and type(row.get('nearest')) is bool,'Invalid installment options.')
-    require(row.get('highlight','auto') in ('auto','changed','new','push','none'),'Invalid highlight selection.')
+    flags=row.get('highlight','auto')
+    require(flags in ('auto','changed','new','push','none') or
+            (isinstance(flags,list) and len(flags)<=4 and
+             all(f in ('auto','changed','new','push') for f in flags) and
+             len(flags)==len(set(flags))), 'Invalid highlight selection.')
     require(type(row.get('inactive',False)) is bool,'Invalid model status.')
     require(type(row.get('phase_out',False)) is bool,'Invalid phase-out tag.')
     require(type(row.get('omit',False)) is bool,'Invalid print inclusion.')

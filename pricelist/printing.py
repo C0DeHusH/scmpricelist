@@ -106,12 +106,34 @@ def layout_for(g,num,notes):
                 start=M+33+max(39,len(lines)*9.8),
                 end=H-M-44 if bottom else BOTTOM)
 
+# Printable label, tint and text color for each independent tag.
+TAGS={
+    'changed':('PRICE CHANGE','1 .93 .66','.48 .23 0'),
+    'new':('NEW MODEL','.82 .96 .88','0 .32 .18'),
+    'push':('PUSH MODEL','.85 .92 1',blue),
+    'phase':('PHASE OUT MODEL','1 .90 .84','.58 .18 .04')
+}
+
 def highlight(row,values):
     choice=row.get('highlight','auto')
-    if choice in ('new','changed','push','none'):return choice
-    if row.get('baseline') is None:return 'new'
-    if row['baseline']!=[row['inputs'][0],*values]:return 'changed'
-    return 'none'
+    flags=set(choice if isinstance(choice,list) else [choice])
+    if choice=='push':flags.add('auto')
+    if 'auto' in flags:
+        if row.get('baseline') is None:flags.add('new')
+        elif row['baseline']!=[row['inputs'][0],*values]:flags.add('changed')
+    if row.get('phase_out'):flags.add('phase')
+    return '+'.join(tag for tag in TAGS if tag in flags) or 'none'
+
+def phase_list(groups):
+    # A single pagination pass, retaining each source list's own payment factors.
+    rows=[]
+    for g in sorted(groups,key=lambda g:(g['brand'].removesuffix(' Push Model').casefold(),g['region'],g['brand'])):
+        brand=g['brand'].removesuffix(' Push Model')
+        for r in g['rows']:
+            if r.get('phase_out') and not r.get('inactive') and not r.get('omit'):
+                rows.append(dict(r,_brand=brand,_region=g['region'],_date=g['date'],_rates=g['rates']))
+    return dict(_phase_pdf=True,brand='Brand',notes='',rows=rows,page_limit=0,
+                logos={'default':{'muti':'top-right','hondasoc':'hidden'}})
 
 def date_block(page,layout,iso,region):
     x=layout['date_x']
@@ -141,10 +163,14 @@ def plan_pages(g,scale=1.0,combine=False,row_height=ROW_HEIGHTS[0],prepared=None
             model_lines=[(s,1,navy,model_size) for s in wrap(row['model'],COLS[0]-9,model_size*scale,1)]
             code_size=8 if len(row['code'])>44 else 8.5
             model_lines.extend((s,0,gray,code_size) for s in wrap(row['code'],COLS[0]-9,code_size*scale))
-            values=price(row,g['rates'])
+            if phase:
+                stamp=row['_region']+'  /  '+date.fromisoformat(row['_date']).strftime('%d %b %Y')
+                model_lines.insert(0,(row['_brand'].upper(),1,blue,9))
+                model_lines.append((stamp,0,gray,8))
+            values=price(row,row['_rates'] if phase else g['rates'])
             mark=highlight(row,values)
             remarks=wrap(row['remarks'],COLS[1]-9,8.5*scale)
-            if mark!='none':remarks.insert(0,{'new':'NEW MODEL','push':'PUSH MODEL','changed':'PRICE CHANGE'}[mark])
+            if mark!='none':remarks[:0]=[TAGS[k][0] for k in mark.split('+')]
             promos=wrap(row.get('promo',''),COLS[2]-9,8.5*scale)
             height=4+10*max(len(model_lines),len(remarks),len(promos))
             if prepared is not None:
@@ -193,7 +219,11 @@ def price_pages(g):
         p=Page()
         p.logos(layout)
         p.bottom_logos=layout['bottom']
-        date_block(p,layout,g['date'],g['region'])
+        if g.get('_phase_pdf'):
+            p.txt(M,M+16,'Phase Out Models',18,1,navy)
+            p.txt(M,M+33,'MOTORCYCLE PRICE LIST    /    PHP      •      Region and effective date appear under each model. See the applicable brand list for terms.',9,0,blue,TABLE-60)
+        else:
+            date_block(p,layout,g['date'],g['region'])
         for j,line in enumerate(layout['lines']):
             title=line.upper().startswith(('PRICE LIST FOR','REBATE '))
             p.txt(layout['x'],M+7+j*9.8,line,8.2,int(title),blue if title else navy,layout['date_x']-layout['x']-8)
@@ -205,16 +235,18 @@ def price_pages(g):
         p.rect(X[8],y-26,COLS[8],26,DP_INK)
         p.rect(X[9],y-26,W-M-X[9],26,blue)
         cell(0,y-15,g['brand'].upper(),1,gold,10.6,'left')
-        cell(0,y-4,'PHASE-OUT PRICE LIST' if g.get('_phase_pdf') else 'Model / Code',1,white,8,'left')
+        cell(0,y-4,'Model / Code',1,white,8,'left')
         for j,title in enumerate(['Model / Code','Remarks','Promo Period','LP','Debit Card','Credit Card','COD','LCP','DP']):
             if j==0:continue
             cell(j,y-9,title,1,white,10.5 if j in (6,7,8) else 9.5,'left' if j<3 else 'center')
         p.txt(X[9],y-16,'MONTHLY INSTALLMENTS (MONTHS)',8.6,1,white,W-M-X[9],'center')
         for j,t in enumerate(terms,9):cell(j,y-4,str(t),1,white,9.8,'center')
         for n,(lines,remarks,promos,v,h,mark) in enumerate(chunk):
-            if mark!='none':
-                p.rect(M,y,TABLE,h,'.85 .92 1' if mark=='push' else '.82 .96 .88' if mark=='new' else '1 .93 .66')
-                p.rect(M,y,2,h,'0 .34 .78' if mark=='push' else '0 .45 .25' if mark=='new' else '.82 .45 0')
+            tags=mark.split('+') if mark!='none' else []
+            if tags:
+                p.rect(M,y,TABLE,h,TAGS[tags[0]][1])
+                for k,tag in enumerate(tags):
+                    p.rect(M,y+k*h/len(tags),2,h/len(tags),TAGS[tag][2])
             elif n%2:p.rect(M,y,TABLE,h,stripe)
             p.rect(X[8],y,COLS[8],h,stripe if n%2 else white)
             for x in X[1:-1]:p.rect(x,y,.45,h,rule)
@@ -225,9 +257,13 @@ def price_pages(g):
                 body_cell(0,3+(j-(len(lines)-1)/2)*10,line,b,c,size,'left')
             for col,arr in ((1,remarks),(2,promos)):
                 for j,line in enumerate(arr):
-                    special=col==1 and j==0 and mark!='none'
-                    ink=(blue if mark=='push' else '0 .32 .18' if mark=='new' else '.48 .23 0') if special else blue if col==1 else gray
-                    body_cell(col,3+(j-(len(arr)-1)/2)*10,line,int(special),ink,8 if special else 8.5,'left')
+                    offset=3+(j-(len(arr)-1)/2)*10
+                    if col==1 and j<len(tags):
+                        _,tint,ink=TAGS[tags[j]]
+                        p.rect(X[1]+1,mid+(offset-8)*scale,COLS[1]-2,10*scale,tint)
+                        body_cell(col,offset,line,1,ink,8,'left')
+                    else:
+                        body_cell(col,offset,line,0,blue if col==1 else gray,8.5,'left')
             # Align all four price columns on one baseline. Keep the internal LP code separate.
             body_cell(3,3.6,v[1],1,blue,9.5,'center')
             for j,value in enumerate(v[2:6],4):
@@ -320,8 +356,7 @@ def arrange(blocks):
 def pdf(groups,include_factorial=False,factorial_only=False,factorial_notes=False,decimals=9,region=None,region_settings=None,phase=False):
     pages=[]
     if phase:
-        for g in sorted(groups,key=lambda g:(g['brand'].casefold(),g['region'])):
-            pages.extend(price_pages(dict(g,_phase_pdf=True,page_limit=0)))
+        pages=price_pages(phase_list(groups))
         if not pages:raise ValueError('No printable phase-out models. Tag active models and clear Exclude from PDF.')
     elif include_factorial or factorial_only:
         regions=[region] if region else list(dict.fromkeys(g.get('region','Mindanao') for g in groups))

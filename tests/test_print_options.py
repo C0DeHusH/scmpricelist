@@ -1,5 +1,5 @@
 import unittest
-from pricelist.printing import arrange, pdf, plan_pages
+from pricelist.printing import arrange, pdf, plan_pages, phase_list, highlight
 from pricelist.catalog import upgrade, read_json
 from unittest.mock import patch
 
@@ -19,13 +19,33 @@ class PrintOptions(unittest.TestCase):
             g['rows'][1]['inactive']=True
             g['rows'][2]['omit']=True
             self.assertFalse(plan_pages(g))
-            pages=plan_pages(dict(g,_phase_pdf=True))
-            self.assertEqual(len(pages[0][1]),1)
-            self.assertEqual(pages[0][1][0][-1],'push')
-        from pricelist.printing import price_pages
-        with patch('pricelist.printing.price_pages',wraps=price_pages) as render:
-            pdf(groups[::-1],phase=True)
-            self.assertEqual([c.args[0]['brand'] for c in render.call_args_list],['Honda','Kawasaki'])
+        from pricelist.engine import price
+        merged=phase_list(groups[::-1])
+        self.assertEqual([r['_brand'] for r in merged['rows']],['Honda','Kawasaki'])
+        pages=plan_pages(merged)
+        self.assertEqual(len(pages),1)
+        self.assertEqual(len(pages[0][1]),2)
+        for g,entry in zip(groups,pages[0][1]):
+            self.assertEqual(entry[-1],'push+phase')
+            self.assertEqual(entry[3],price(g['rows'][0],g['rates']))
+        self.assertTrue(pdf(groups,phase=True).startswith(b'%PDF'))
+
+    def test_multi_tags(self):
+        from pricelist.engine import price
+        from pricelist.service import validate_row
+        g=upgrade(read_json('original.json'))['groups'][0]
+        r=g['rows'][0]
+        r.update(highlight=['auto','push'],phase_out=True)
+        r['inputs'][0]+=100
+        v=price(r,g['rates'])
+        validate_row(r)
+        self.assertEqual(highlight(r,v),'changed+push+phase')
+        r['highlight']=['auto','changed','new','push']
+        self.assertEqual(highlight(r,v),'changed+new+push+phase')
+        r['highlight']=[]
+        self.assertEqual(highlight(r,v),'phase')
+        r['highlight']=['invalid']
+        with self.assertRaises(ValueError):validate_row(r)
 
     def test_all_brands_default_to_auto(self):
         groups=upgrade(read_json('original.json'))['groups']

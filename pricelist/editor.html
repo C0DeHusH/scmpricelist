@@ -280,6 +280,12 @@ main{padding-left:12px;padding-right:12px}
 #pageGrid label{display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid #dee6ef}
 #pageGrid label select{width:130px;margin:0}
 #pageGrid small{margin-left:10px}
+#body .multiTag,.multiTag{display:inline-block;border-radius:4px;margin:3px 3px 0 0;padding:3px 6px;font-size:11px;font-weight:700;white-space:nowrap}
+.tagChecks{display:flex;gap:8px 16px;flex-wrap:wrap;padding:8px 0}
+.tagChecks label,#sheet .tagChecks label{display:flex;gap:5px;align-items:center;white-space:nowrap;font-size:13px}
+.tagChecks input[type=checkbox],#sheet input[type=checkbox]{width:15px;height:15px;min-width:15px;margin:0;accent-color:#15579d}
+#sheet .tagChecks{display:grid;gap:5px;text-align:left}
+#sheet .tagChecks label{font-size:12px}
 </style>
 <header><button id=menu aria-label="Toggle navigation" aria-controls=side onclick="sideOpen(document.body.classList.contains('collapsed'))">☰</button><img id=mutiLogo class=logo alt="MUTI"><img id=hondaLogo class=logo alt="Hondasoc"><span>Motorcycle Pricing Management System</span><span class=right id=roleName></span><button class="ico ilog" onclick="openChanges()">Price history</button><button class="adminOnly ico iuser" onclick="accessPanel()">User access</button><button class="editOnly ico iarchive" onclick="backups()">Archive</button><button class="ico iout" onclick="signOut()">Sign out</button></header>
 <div class=workspace>
@@ -356,7 +362,7 @@ $('options').hidden=!isList;
  if(!audit){
  const key=region+'-'+idx;
  if($('scope').dataset?.key!==key){
- $('scope').innerHTML='<option value="current">'+esc(fact?'Factorial':group().brand)+' · '+region+'</option><option value="region">All '+region+' lists</option><option value="both">Both regions</option><option value="phase">Phase-out · '+region+' by brand</option><option value="phaseBoth">Phase-out · Both regions by brand</option>';
+ $('scope').innerHTML='<option value="current">'+esc(fact?'Factorial':group().brand)+' · '+region+'</option><option value="region">All '+region+' lists</option><option value="both">Both regions</option><option value="phase">Phase Out Models · '+region+' by brand</option><option value="phaseBoth">Phase Out Models · Both regions by brand</option>';
  if($('scope').dataset)$('scope').dataset.key=key;
  }
  $('limitInfo').textContent=fact?'':('Page limit '+(group().page_limit||'Auto')+' · Change in List settings');
@@ -404,16 +410,16 @@ $('options').hidden=!isList;
  $('title').textContent=g.brand+' price list';$('summary').textContent=g.rows.filter(r=>!r.omit&&!r.inactive&&!r.phase_out).length+' printable models · '+stats.pages+(stats.pages===1?' page':' pages')+(stats.small?' · Reduced text '+stats.size_percent+'%':'');
  $('srpHead').textContent=g.input_labels[0];$('supportHead').textContent=g.input_labels[1];
  let marks=state.marks[idx];
- $('changeCount').textContent=marks.filter((m,i)=>!!g.rows[i].inactive===inactive&&m==='changed').length+' price changes';
- $('newCount').textContent=marks.filter((m,i)=>!!g.rows[i].inactive===inactive&&m==='new').length+' new models';
- $('pushCount').textContent=marks.filter((m,i)=>!!g.rows[i].inactive===inactive&&m==='push').length+' push models';
+ $('changeCount').textContent=marks.filter((m,i)=>!!g.rows[i].inactive===inactive&&m.split('+').includes('changed')).length+' price changes';
+ $('newCount').textContent=marks.filter((m,i)=>!!g.rows[i].inactive===inactive&&m.split('+').includes('new')).length+' new models';
+ $('pushCount').textContent=marks.filter((m,i)=>!!g.rows[i].inactive===inactive&&m.split('+').includes('push')).length+' push models';
  $('phaseCount').textContent=g.rows.filter(r=>!!r.inactive===inactive&&r.phase_out).length+' phase-out';
  for(const id of ['changeCount','newCount','pushCount'])$(id).textContent=$(id).textContent.replace(/^1 (price change|new model|push model)s$/,'1 $1');
  $('body').innerHTML=g.rows.map((r,i)=>{
- if(!!r.inactive!==inactive)return "";let mark=marks[i];if(markFilter==='phase'?!r.phase_out:markFilter&&mark!==markFilter)return '';if($('onlyMarks').checked&&mark==='none')return '';
- let tag=mark==='none'?'':'<br><b class="audit-label">'+markNames[mark].toUpperCase()+'</b>';
+ if(!!r.inactive!==inactive)return "";let mark=marks[i];if(markFilter&&!mark.split('+').includes(markFilter))return '';if($('onlyMarks').checked&&mark==='none')return '';
+ let tag=badge(mark);
  if(![r.model,r.remarks,r.code,r.promo,state.values[idx][i][1]].join(' ').toLowerCase().includes(q))return '';
- visible.push(i);shown++;let v=state.values[idx][i];return '<tr class="'+mark+(r.omit?' dim':'')+'"><td><input type=checkbox aria-label="Select '+esc(r.model)+'" '+(picks.has(i)?'checked':'')+' onchange="pick('+i+',this.checked)"></td><td><b>'+esc(r.model)+'</b>'+(r.phase_out?'<br><b class=phaseTag>PHASE-OUT</b>':'')+tag+'<br><small>'+(r.omit?'Excluded · ':'')+esc(r.code)+'</small>'+(v[6]!=null?'<div class="mobilePay editOnly"><button class=dp onclick="payment('+i+',0)">DP '+num(v[6])+' / '+num(v[14])+'</button></div>':'')+'</td><td class=remarks>'+esc(r.remarks)+'</td><td class=promo>'+esc(r.promo)+'</td>'+r.inputs.slice(0,2).map(n=>'<td>'+num(n)+'</td>').join('')+'<td><b>'+esc(v[1])+'</b><br><small>'+num(v[0])+'</small></td>'+[...v.slice(2,7),v[14]].map((n,k)=>'<td>'+(k>3&&n!=null&&!document.body.classList.contains('viewer')?'<button class=dp title="Edit downpayments" onclick="payment('+i+','+(k-4)+')">'+num(n)+'</button>':num(n))+'</td>').join('')+'<td><button class="ico iedit rowEdit" onclick="edit('+i+')">Edit</button></td></tr>'
+ visible.push(i);shown++;let v=state.values[idx][i];return '<tr class="'+mark.split('+')[0]+(r.omit?' dim':'')+'"><td><input type=checkbox aria-label="Select '+esc(r.model)+'" '+(picks.has(i)?'checked':'')+' onchange="pick('+i+',this.checked)"></td><td><b>'+esc(r.model)+'</b>'+tag+'<br><small>'+(r.omit?'Excluded · ':'')+esc(r.code)+'</small>'+(v[6]!=null?'<div class="mobilePay editOnly"><button class=dp onclick="payment('+i+',0)">DP '+num(v[6])+' / '+num(v[14])+'</button></div>':'')+'</td><td class=remarks>'+esc(r.remarks)+'</td><td class=promo>'+esc(r.promo)+'</td>'+r.inputs.slice(0,2).map(n=>'<td>'+num(n)+'</td>').join('')+'<td><b>'+esc(v[1])+'</b><br><small>'+num(v[0])+'</small></td>'+[...v.slice(2,7),v[14]].map((n,k)=>'<td>'+(k>3&&n!=null&&!document.body.classList.contains('viewer')?'<button class=dp title="Edit downpayments" onclick="payment('+i+','+(k-4)+')">'+num(n)+'</button>':num(n))+'</td>').join('')+'<td><button class="ico iedit rowEdit" onclick="edit('+i+')">Edit</button></td></tr>'
  }).join('')||'<tr><td colspan=14>No matching models</td></tr>';
  picks=new Set(visible.filter(i=>picks.has(i)));syncSelection();
  $('count').textContent=shown+' of '+(inactive?archived:g.rows.length-archived)+' models'
@@ -422,12 +428,19 @@ const field=(id,label,x,type='text')=>'<label>'+esc(label)+'<input type="'+type+
 const check=(id,label,x)=>'<label><input type=checkbox id="'+id+'" '+(x?'checked':'')+'> '+esc(label)+'</label>';
 function openBox(title,html){$('heading').textContent=title;$('fields').innerHTML=html;$('error').textContent='';if(!$('box').open)$('box').showModal();$('box').scrollTop=0;drawLogos()}
 function labelFields(g){return '<div class=grid>'+g.input_labels.map((l,j)=>field('label'+j,aliases[j]+' display name',l)).join('')+'</div>'}
-function markField(value){
- return '<label>Highlight in editor and PDF <select id="highlight">'+Object.entries({auto:'Automatic',changed:'Price change · yellow',new:'New model · green',push:'Push model · blue',none:'No highlight'}).map(([k,t])=>'<option value="'+k+'" '+(k===value?'selected':'')+'>'+t+'</option>').join('')+'</select></label>'
+function flagList(value){
+ const a=Array.isArray(value)?value:value==='push'?['auto','push']:[value??'auto'];
+ return flagKeys.filter(k=>a.includes(k))
 }
+function markField(value,prefix='highlight'){
+ const a=flagList(value);
+ return '<div class="tagChecks">'+flagKeys.map(k=>'<label><input type=checkbox id="'+prefix+'_'+k+'" '+(a.includes(k)?'checked ':'')+(prefix==='highlight'?'':'onchange="scheduleLive()"')+'> '+markNames[k]+'</label>').join('')+'</div>'
+}
+function readFlags(prefix){return flagKeys.filter(k=>$(prefix+'_'+k).checked)}
+function flagText(a){return a.map(k=>markNames[k]).join(' + ')||'No highlights'}
 async function resetMarks(){
  let i=idx;
- if(!confirm('Use current prices as the comparison for '+region+' '+group().brand+'? This clears all highlight labels for this list. The workbook LP audit is preserved.'))return;
+ if(!confirm('Use current prices as the comparison for '+region+' '+group().brand+'? This resets highlights to Automatic. Phase-out status stays unchanged. The workbook LP audit is preserved.'))return;
  try{state=await api('baseline',{version:state.version,index:i});$('onlyMarks').checked=false;render()}catch(e){alert(e.message)}
 }
 function brandLogos(){
@@ -460,11 +473,11 @@ function edit(i,copy=false){
  if(i<0){r.model=r.code=r.remarks=r.promo='';r.inputs=[0,0,0,0,0];r.f=['SRP-SUPPORT+C+D','ROUNDUP(LP*1.02,0)','ROUNDUP(LP*1.03,0)','LP+1000','COD+1100','1000','5000'];r.cash=r.nearest=r.omit=false}
  if(copy)r.model+=' (copy)';
  openBox((current<0?'Add model':'Edit model')+' · '+g.brand+' · '+region,
- '<div class=effectiveEdit>'+field('modelDate','Brand effective date',g.date,'date')+'<small>Applies to every page of this brand in '+esc(region)+'. Keep the current date or choose a new one.</small></div><h3>Printed details</h3><div class=grid>'+field('model','Model description',r.model)+field('code','Model code',r.code)+field('remarks','Remarks',r.remarks)+field('promo','Promo Period',r.promo)+'</div><p>'+markField(current<0?'auto':r.highlight||'auto')+'</p><p>'+check('phaseOut','Phase-out · print only in the separate phase-out list',current>=0&&r.phase_out)+'</p><h3>Internal inputs · PHP</h3><div class=grid>'+g.input_labels.map((l,j)=>field('i'+j,l+' ('+aliases[j]+')',r.inputs[j],'number')).join('')+'</div><details class=label-editor><summary>Customize internal input names for this brand</summary>'+labelFields(g)+'<small>Formulas still use the fixed aliases shown above.</small></details><h3>Prices and formulas</h3><div class="grid formulas">'+['LP','Debit card','Credit card','COD','LCP','DP 1','DP 2'].map((l,j)=>field('f'+j,l,r.f[j])).join('')+'</div><div class=checks>'+check('cash','No installment offer',r.cash)+check('nearest','Round DP 2 payments to nearest peso',r.nearest)+check('omit','Exclude from all PDFs',r.omit)+'</div><aside>Use numbers or formulas with SRP, SUPPORT, C, D, E and earlier results LP, DEBIT, CREDIT, COD, LCP, DP. Use + - * /, SUM, MIN, MAX, ROUND, ROUNDUP or ROUNDDOWN. Example: ROUNDUP(LP*1.02,0).</aside><h3>Live preview · PHP</h3><div id=preview></div>'+(current>=0?'<p><button onclick="edit(current,true)">Copy saved model as new</button></p>':'<p><small>Review the starting formulas before saving a new model.</small></p>'));
+ '<div class=effectiveEdit>'+field('modelDate','Brand effective date',g.date,'date')+'<small>Applies to every page of this brand in '+esc(region)+'. Keep the current date or choose a new one.</small></div><h3>Printed details</h3><div class=grid>'+field('model','Model description',r.model)+field('code','Model code',r.code)+field('remarks','Remarks',r.remarks)+field('promo','Promo Period',r.promo)+'</div><h3>Model tags</h3><small>Select any combination. Automatic adds New Model or Price Change when applicable.</small>'+markField(current<0?'auto':r.highlight)+'<p>'+check('phaseOut','Phase Out Model · print only in the combined phase-out list',current>=0&&r.phase_out)+'</p><h3>Internal inputs · PHP</h3><div class=grid>'+g.input_labels.map((l,j)=>field('i'+j,l+' ('+aliases[j]+')',r.inputs[j],'number')).join('')+'</div><details class=label-editor><summary>Customize internal input names for this brand</summary>'+labelFields(g)+'<small>Formulas still use the fixed aliases shown above.</small></details><h3>Prices and formulas</h3><div class="grid formulas">'+['LP','Debit card','Credit card','COD','LCP','DP 1','DP 2'].map((l,j)=>field('f'+j,l,r.f[j])).join('')+'</div><div class=checks>'+check('cash','No installment offer',r.cash)+check('nearest','Round DP 2 payments to nearest peso',r.nearest)+check('omit','Exclude from all PDFs',r.omit)+'</div><aside>Use numbers or formulas with SRP, SUPPORT, C, D, E and earlier results LP, DEBIT, CREDIT, COD, LCP, DP. Use + - * /, SUM, MIN, MAX, ROUND, ROUNDUP or ROUNDDOWN. Example: ROUNDUP(LP*1.02,0).</aside><h3>Live preview · PHP</h3><div id=preview></div>'+(current>=0?'<p><button onclick="edit(current,true)">Copy saved model as new</button></p>':'<p><small>Review the starting formulas before saving a new model.</small></p>'));
  preview()
 }
 const val=id=>$(id).value.trim(),number=id=>{if(!val(id)||!Number.isFinite(Number(val(id))))throw Error('Enter a number or zero for each input');return Number(val(id))};
-function readRow(){return {phase_out:$('phaseOut').checked,highlight:$('highlight').value||'auto',model:val('model'),code:val('code'),remarks:val('remarks'),promo:val('promo'),inputs:Array.from({length:5},(_,j)=>number('i'+j)),f:terms.map((_,j)=>val('f'+j)),cash:$('cash').checked,nearest:$('nearest').checked,omit:$('omit').checked}}
+function readRow(){return {phase_out:$('phaseOut').checked,highlight:readFlags('highlight'),model:val('model'),code:val('code'),remarks:val('remarks'),promo:val('promo'),inputs:Array.from({length:5},(_,j)=>number('i'+j)),f:terms.map((_,j)=>val('f'+j)),cash:$('cash').checked,nearest:$('nearest').checked,omit:$('omit').checked}}
 async function preview(){
  if(mode!=='model'||!$('box').open)return;let id=++seq;
  for(let j=4;j<7;j++)$('f'+j).disabled=$('cash').checked;
@@ -524,7 +537,7 @@ async function showFile(printNow=false){
  try{
  checkFactor();
  const selection=$('scope').value,r=['both','phaseBoth'].includes(selection)?'Both':region,i=selection==='current'?idx:selection.startsWith('phase')?'phase':-1;
- const title=i==='phase'?r+' · Phase-out price list':selection==='current'?region+' · '+(idx==='factorial'?'Factorial':group().brand):selection==='both'?'Both regions':region;
+ const title=i==='phase'?r+' · Phase Out Models':selection==='current'?region+' · '+(idx==='factorial'?'Factorial':group().brand):selection==='both'?'Both regions':region;
  const id=++viewSerial;
  $('viewer').showModal();$('viewTitle').textContent=title;$('viewMessage').textContent='Preparing PDF…';$('sendPrint').disabled=true;
  for(let k of ['getFile','openFile'])$(k).removeAttribute('href');
@@ -626,10 +639,10 @@ const cells=r=>[...r.inputs,r.promo,r.remarks,r.model,r.code];
 function startBulk(){
  ids=[...picks].sort((a,b)=>a-b);draft=structuredClone(group());grid()
 }
-const markNames={auto:'Automatic',changed:'Price change',new:'New model',push:'Push model',none:'No highlight'};
-const markOptions=choice=>Object.entries(markNames).map(([key,name])=>'<option value="'+key+'" '+(choice===key?'selected':'')+'>'+name+'</option>').join('');
+const markNames={auto:'Automatic',changed:'Price Change',new:'New Model',push:'Push Model',phase:'Phase Out Model'};
+const flagKeys=['auto','changed','new','push'];
 function badge(mark){
- return !mark||mark==='none'?'':'<br><span class="flag '+mark+'Tag">'+esc(markNames[mark])+'</span>'
+ return !mark||mark==='none'?'':'<br>'+mark.split('+').map(k=>'<span class="multiTag '+k+'Tag">'+markNames[k].toUpperCase()+'</span>').join('')
 }
 function sheetView(mode){
  $('sheet').dataset.mode=mode;
@@ -655,7 +668,7 @@ function scheduleLive(){
  $('liveMsg').textContent='Recalculating…';
  delay=setTimeout(async()=>{
   try{
-   const rows=ids.map(i=>({...draft.rows[i],highlight:val('flag'+i),inputs:aliases.map((_,k)=>{const x=val('cell'+i+'_'+k);return x?Number(x):null})}));
+   const rows=ids.map(i=>({...draft.rows[i],highlight:readFlags('flag'+i),phase_out:$('phase'+i).checked,inputs:aliases.map((_,k)=>{const x=val('cell'+i+'_'+k);return x?Number(x):null})}));
    const result=await api('live',{rows,rates:draft.rates});
    if(t!==tick||!$('sheet'))return;
    let errors=0,changed=0;
@@ -674,16 +687,16 @@ function grid(){
  stopLive();
  const cols=columns();
  const editor=(i,k)=>'<td class="'+(k===0?'srp':k<5?'inputs':'details')+'"><input aria-label="'+esc(cols[k])+'" id="cell'+i+'_'+k+'" value="'+esc(cells(draft.rows[i])[k])+'" '+(k<5?'type=number step=any oninput="scheduleLive()"':'maxlength=1000')+'></td>';
- const status=i=>'<label><input type=checkbox id="phase'+i+'" '+(draft.rows[i].phase_out?'checked':'')+'> Phase-out</label><select aria-label="Model status"  id="availability'+i+'"><option value="active">Active</option><option value="inactive" '+(draft.rows[i].inactive?'selected':'')+'>Inactive</option></select>';
- const row=i=>'<tr><td><b>'+esc(group().rows[i].model)+'</b><br><small>'+esc(group().rows[i].code)+'</small><span id="badge'+i+'">'+badge(state.marks[idx][i])+'</span><div class=problem id="note'+i+'"></div></td><td>'+status(i)+'</td>'+editor(i,0)+priceKeys.map(k=>'<td class=calc id="out'+i+'_'+k+'">'+displayPrice(i,k,state.values[idx][i][k])+'</td>').join('')+'<td><select id="flag'+i+'" aria-label="Highlight" onchange="scheduleLive()">'+markOptions(draft.rows[i].highlight||'auto')+'</select></td>'+cols.slice(1).map((_,j)=>editor(i,j+1)).join('')+'</tr>';
+ const status=i=>'<label><input type=checkbox onchange="scheduleLive()" id="phase'+i+'" '+(draft.rows[i].phase_out?'checked':'')+'> Phase-out</label><select aria-label="Model status"  id="availability'+i+'"><option value="active">Active</option><option value="inactive" '+(draft.rows[i].inactive?'selected':'')+'>Inactive</option></select>';
+ const row=i=>'<tr><td><b>'+esc(group().rows[i].model)+'</b><br><small>'+esc(group().rows[i].code)+'</small><span id="badge'+i+'">'+badge(state.marks[idx][i])+'</span><div class=problem id="note'+i+'"></div></td><td>'+status(i)+'</td>'+editor(i,0)+priceKeys.map(k=>'<td class=calc id="out'+i+'_'+k+'">'+displayPrice(i,k,state.values[idx][i][k])+'</td>').join('')+'<td>'+markField(draft.rows[i].highlight,'flag'+i)+'</td>'+cols.slice(1).map((_,j)=>editor(i,j+1)).join('')+'</tr>';
  dialog('Edit '+ids.length+' models · '+region+' / '+draft.brand,
- '<div class=tools><select id=column aria-label="Field" onchange="ops();showField()">'+cols.slice(0,7).map((s,i)=>'<option value="'+i+'">'+esc(s)+'</option>').join('')+'<option value="9">Model status</option><option value="10">Highlight</option><option value="11">Phase-out</option></select><select id=operation aria-label="Operation"></select><input id=amount aria-label="Value" placeholder="Enter value"><button onclick="fillRows()">Apply to all selected</button><label class=right>Brand effective date <input type=date id=batchDate value="'+draft.date+'"></label></div><div id=views class=tools><button class=on data-mode=prices onclick="sheetView(this.dataset.mode)">Prices &amp; LP code</button><button data-mode=inputs onclick="sheetView(this.dataset.mode)">Other inputs</button><button data-mode=details onclick="sheetView(this.dataset.mode)">Model &amp; promo</button><small><b id=liveMsg aria-live=polite>Live prices · PHP</b> &nbsp; <span class=was>Previous</span> → <b class=now>Revised</b></small></div><div class=scroll><table id=sheet data-mode=prices><thead><tr><th>Model / Code</th><th>Status</th><th class=srp>'+esc(cols[0])+'</th>'+priceNames.map(n=>'<th class=calc>'+n+'</th>').join('')+'<th>Highlight</th>'+cols.slice(1).map((c,j)=>'<th class="'+(j<4?'inputs':'details')+'">'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+ids.map(row).join('')+'</tbody></table></div><small>Automatic highlights follow the comparison baseline. Inactive models stay out of PDFs. The date applies to the entire list.</small>','Review changes',review);
+ '<div class=tools><select id=column aria-label="Field" onchange="ops();showField()">'+cols.slice(0,7).map((s,i)=>'<option value="'+i+'">'+esc(s)+'</option>').join('')+'<option value="9">Model status</option><option value="10">Highlights</option><option value="11">Phase-out</option></select><select id=operation aria-label="Operation"></select><input id=amount aria-label="Value" placeholder="Enter value"><button onclick="fillRows()">Apply to all selected</button><label class=right>Brand effective date <input type=date id=batchDate value="'+draft.date+'"></label></div><div id=views class=tools><button class=on data-mode=prices onclick="sheetView(this.dataset.mode)">Prices &amp; LP code</button><button data-mode=inputs onclick="sheetView(this.dataset.mode)">Other inputs</button><button data-mode=details onclick="sheetView(this.dataset.mode)">Model &amp; promo</button><small><b id=liveMsg aria-live=polite>Live prices · PHP</b> &nbsp; <span class=was>Previous</span> → <b class=now>Revised</b></small></div><div class=scroll><table id=sheet data-mode=prices><thead><tr><th>Model / Code</th><th>Status</th><th class=srp>'+esc(cols[0])+'</th>'+priceNames.map(n=>'<th class=calc>'+n+'</th>').join('')+'<th>Highlight</th>'+cols.slice(1).map((c,j)=>'<th class="'+(j<4?'inputs':'details')+'">'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+ids.map(row).join('')+'</tbody></table></div><small>Automatic highlights follow the comparison baseline. Inactive models stay out of PDFs. The date applies to the entire list.</small>','Review changes',review);
  ops();scheduleLive()
 }
 function ops(){
  $('amount').hidden=+val('column')>=9;
  if(val('column')==='11'){$('operation').innerHTML='<option value=yes>Phase-out list</option><option value=no>Regular list</option>';return}
- if(val('column')==='10'){$('operation').innerHTML=markOptions('auto');return}
+ if(val('column')==='10'){$('operation').innerHTML=flagKeys.flatMap(k=>['Add','Remove'].map(verb=>'<option value="'+verb+'_'+k+'">'+verb+' '+markNames[k]+'</option>')).join('')+'<option value="clear">Clear highlights</option>';return}
  if($('amount').hidden){$('operation').innerHTML='<option value=active>Active</option><option value=inactive>Inactive</option>';return}
  $('operation').innerHTML='<option value=set>Set to</option>'+($('column').value<5?'<option value=add>Add / subtract ₱</option><option value=pct>Change by %</option>':'<option value=clear>Clear field</option>');
  $('amount').value=''
@@ -691,8 +704,8 @@ function ops(){
 function fillRows(){
  try{
  let k=+$('column').value,op=val('operation'),x=val('amount');
- if(k===11){ids.forEach(i=>$('phase'+i).checked=op==='yes');$('issue').textContent='';return}
- if(k===10){ids.forEach(i=>$('flag'+i).value=op);$('issue').textContent='';scheduleLive();return}
+ if(k===11){ids.forEach(i=>$('phase'+i).checked=op==='yes');$('issue').textContent='';scheduleLive();return}
+ if(k===10){const [verb,key]=op.split('_');ids.forEach(i=>flagKeys.forEach(tag=>{if(op==='clear'||tag===key)$('flag'+i+'_'+tag).checked=verb==='Add'}));$('issue').textContent='';scheduleLive();return}
  if(k===9){ids.forEach(i=>$('availability'+i).value=op);$('issue').textContent='';return}
  if(op!=='clear'&&!x)throw Error('Enter a value first.');
  const values=ids.map(i=>{
@@ -713,10 +726,10 @@ async function review(){
  if(!next[7].trim()&&prev[7].trim())throw Error('Enter a model name.');
  r.inputs=next.slice(0,5);[r.promo,r.remarks,r.model,r.code]=next.slice(5);
  const diff=next.map((x,k)=>x===prev[k]?'':esc(columns()[k])+': '+esc(prev[k]|| (prev[k]===0?'0':'—'))+' → '+esc(x|| (x===0?'0':'—'))).filter(Boolean);
- const flag=val('flag'+i),oldFlag=group().rows[i].highlight||'auto';
- if(flag!==oldFlag){
-  diff.push('Highlight: '+markNames[oldFlag]+' → '+markNames[flag]);r.highlight=flag
- }else if(!Object.hasOwn(group().rows[i],'highlight'))delete r.highlight;
+ const flag=readFlags('flag'+i),oldFlag=group().rows[i].highlight;
+ if(flag.join()!==flagList(oldFlag).join()){
+  diff.push('Highlights: '+flagText(flagList(oldFlag))+' → '+flagText(flag));r.highlight=flag
+ }else if(oldFlag===undefined)delete r.highlight;
  else r.highlight=oldFlag;
  const phased=$('phase'+i).checked;
  if(phased!==!!group().rows[i].phase_out){r.phase_out=phased;diff.push(phased?'Move to phase-out list':'Return to regular list')}

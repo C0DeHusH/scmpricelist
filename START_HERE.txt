@@ -8,15 +8,21 @@ Factorial fills an available page. If page counts change, reset conflicting
 assignments to Auto. Both regions uses each regional order in sequence.
 The PDF footer counts continuously across regions.
 
-Use Edit or Edit selected > Highlight to choose Price change (yellow),
-New model (green) or Push model (blue). Automatic compares saved prices.
-A manual highlight replaces the automatic label until changed or reset.
+In Edit, check any combination of Price Change, New Model and Push Model.
+Automatic adds a price change or new model tag from the comparison baseline.
+Keep Automatic selected to detect price changes alongside manual tags.
+For bulk edits use Edit selected > Highlights, choose Add or Remove and
+apply to all selected. Review and save. Each tag has its own filter.
 
-Check Phase-out in Edit, or select several models and use Edit selected >
-Phase-out > Phase-out list > Apply to all selected. Review and save.
-Print & PDF > Print selection > Phase-out exports tagged models by brand.
-Inactive and excluded models stay out of both lists. Clear Phase-out to
-return a model to regular printing. Phase-out is independent of highlight.
+Check Phase Out Model in Edit to move a model to the phase-out list while
+keeping other tags. In Edit selected use Phase-out > Phase-out list >
+Apply to all selected. Review and save. Inactive or excluded models stay
+out of both lists. Clear Phase Out Model to return to the regular list.
+
+Print & PDF > Print selection > Phase Out Models combines brands in
+alphabetical order. A new page starts only when the next model will not fit.
+Each row shows the brand, region and effective date. Refer to the source
+brand list for its full printed terms. Each model retains its own pricing.
 Archive PDFs use regular lists. JSON backups retain phase-out tags.
 
 New installation
